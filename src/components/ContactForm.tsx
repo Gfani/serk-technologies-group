@@ -84,82 +84,111 @@ export default function ContactForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-4">
       {status === 'error' && (
-        <div className="p-3 bg-red-50 border border-red-200 rounded flex items-center gap-3 text-red-700 text-sm">
-          <AlertCircle className="w-4 h-4 shrink-0" />
+        <div
+          role="alert"
+          aria-live="polite"
+          className="p-3 bg-red-50 border border-red-200 rounded flex items-center gap-3 text-red-700 text-sm"
+        >
+          <AlertCircle className="w-4 h-4 shrink-0" aria-hidden="true" />
           <span>{errorMessage}</span>
         </div>
       )}
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold text-[#101513] uppercase tracking-wider mb-1.5">
+          <label
+            htmlFor="contact-fullName"
+            className="block text-xs font-semibold text-[#101513] uppercase tracking-wider mb-1.5"
+          >
             Full Name <span className="text-red-500">*</span>
           </label>
           <input
+            id="contact-fullName"
             type="text"
             name="fullName"
+            autoComplete="name"
             required
             value={formData.fullName}
             onChange={handleChange}
             placeholder="Abebe Bikila"
-            className="w-full px-3.5 py-2.5 border border-[#DEE6E0] rounded bg-white text-sm text-[#101513] focus:outline-none focus:ring-1 focus:ring-[#0D4634] focus:border-[#0D4634]"
+            className="w-full px-3.5 py-2.5 border border-[#DEE6E0] rounded bg-white text-sm text-[#101513] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4634] focus-visible:border-[#0D4634]"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-[#101513] uppercase tracking-wider mb-1.5">
+          <label
+            htmlFor="contact-email"
+            className="block text-xs font-semibold text-[#101513] uppercase tracking-wider mb-1.5"
+          >
             Work Email <span className="text-red-500">*</span>
           </label>
           <input
+            id="contact-email"
             type="email"
             name="email"
+            autoComplete="email"
+            spellCheck={false}
             required
             value={formData.email}
             onChange={handleChange}
             placeholder="abebe@enterprise.com"
-            className="w-full px-3.5 py-2.5 border border-[#DEE6E0] rounded bg-white text-sm text-[#101513] focus:outline-none focus:ring-1 focus:ring-[#0D4634] focus:border-[#0D4634]"
+            className="w-full px-3.5 py-2.5 border border-[#DEE6E0] rounded bg-white text-sm text-[#101513] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4634] focus-visible:border-[#0D4634]"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold text-[#101513] uppercase tracking-wider mb-1.5">
+          <label
+            htmlFor="contact-phone"
+            className="block text-xs font-semibold text-[#101513] uppercase tracking-wider mb-1.5"
+          >
             Phone / WhatsApp Number
           </label>
           <input
+            id="contact-phone"
             type="tel"
             name="phone"
+            autoComplete="tel"
             value={formData.phone}
             onChange={handleChange}
             placeholder="+251 9XX XXX XXX"
-            className="w-full px-3.5 py-2.5 border border-[#DEE6E0] rounded bg-white text-sm text-[#101513] focus:outline-none focus:ring-1 focus:ring-[#0D4634] focus:border-[#0D4634]"
+            className="w-full px-3.5 py-2.5 border border-[#DEE6E0] rounded bg-white text-sm text-[#101513] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4634] focus-visible:border-[#0D4634]"
           />
         </div>
         <div>
-          <label className="block text-xs font-semibold text-[#101513] uppercase tracking-wider mb-1.5">
+          <label
+            htmlFor="contact-organization"
+            className="block text-xs font-semibold text-[#101513] uppercase tracking-wider mb-1.5"
+          >
             Organization / Company
           </label>
           <input
+            id="contact-organization"
             type="text"
             name="organization"
+            autoComplete="organization"
             value={formData.organization}
             onChange={handleChange}
             placeholder="Enterprise or Institution Name"
-            className="w-full px-3.5 py-2.5 border border-[#DEE6E0] rounded bg-white text-sm text-[#101513] focus:outline-none focus:ring-1 focus:ring-[#0D4634] focus:border-[#0D4634]"
+            className="w-full px-3.5 py-2.5 border border-[#DEE6E0] rounded bg-white text-sm text-[#101513] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4634] focus-visible:border-[#0D4634]"
           />
         </div>
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
         <div>
-          <label className="block text-xs font-semibold text-[#101513] uppercase tracking-wider mb-1.5">
+          <label
+            htmlFor="contact-interest"
+            className="block text-xs font-semibold text-[#101513] uppercase tracking-wider mb-1.5"
+          >
             Primary Interest
           </label>
           <select
+            id="contact-interest"
             name="interest"
             value={formData.interest}
             onChange={handleChange}
-            className="w-full px-3.5 py-2.5 border border-[#DEE6E0] rounded bg-white text-sm text-[#101513] focus:outline-none focus:ring-1 focus:ring-[#0D4634] focus:border-[#0D4634]"
+            className="w-full px-3.5 py-2.5 border border-[#DEE6E0] rounded bg-white text-sm text-[#101513] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4634] focus-visible:border-[#0D4634]"
           >
             <option value="General Enterprise Inquiry">General Enterprise Inquiry</option>
             <option value="Hospital & Clinical Management System (HMS)">Hospital & Clinical Management System (HMS)</option>
@@ -171,14 +200,18 @@ export default function ContactForm({
           </select>
         </div>
         <div>
-          <label className="block text-xs font-semibold text-[#101513] uppercase tracking-wider mb-1.5">
+          <label
+            htmlFor="contact-inquiryType"
+            className="block text-xs font-semibold text-[#101513] uppercase tracking-wider mb-1.5"
+          >
             Inquiry Nature
           </label>
           <select
+            id="contact-inquiryType"
             name="inquiryType"
             value={formData.inquiryType}
             onChange={handleChange}
-            className="w-full px-3.5 py-2.5 border border-[#DEE6E0] rounded bg-white text-sm text-[#101513] focus:outline-none focus:ring-1 focus:ring-[#0D4634] focus:border-[#0D4634]"
+            className="w-full px-3.5 py-2.5 border border-[#DEE6E0] rounded bg-white text-sm text-[#101513] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4634] focus-visible:border-[#0D4634]"
           >
             <option value="DEMO_REQUEST">Request a Live System Demo</option>
             <option value="PROJECT_DISCOVERY">Schedule Technical Discovery</option>
@@ -189,34 +222,38 @@ export default function ContactForm({
       </div>
 
       <div>
-        <label className="block text-xs font-semibold text-[#101513] uppercase tracking-wider mb-1.5">
+        <label
+          htmlFor="contact-message"
+          className="block text-xs font-semibold text-[#101513] uppercase tracking-wider mb-1.5"
+        >
           Project Requirements & Scope <span className="text-red-500">*</span>
         </label>
         <textarea
+          id="contact-message"
           name="message"
           required
           rows={4}
           value={formData.message}
           onChange={handleChange}
-          placeholder="Briefly describe your team's current challenges, timeline, and operational objectives..."
-          className="w-full px-3.5 py-2.5 border border-[#DEE6E0] rounded bg-white text-sm text-[#101513] focus:outline-none focus:ring-1 focus:ring-[#0D4634] focus:border-[#0D4634]"
+          placeholder="Briefly describe your team's current challenges, timeline, and operational objectives…"
+          className="w-full px-3.5 py-2.5 border border-[#DEE6E0] rounded bg-white text-sm text-[#101513] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4634] focus-visible:border-[#0D4634]"
         ></textarea>
       </div>
 
       <button
         type="submit"
         disabled={status === 'loading'}
-        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded font-medium text-sm text-white bg-[#0D4634] hover:bg-[#2D735A] transition-colors disabled:opacity-60"
+        className="w-full sm:w-auto inline-flex items-center justify-center gap-2 px-7 py-3 rounded font-medium text-sm text-white bg-[#0D4634] hover:bg-[#2D735A] active:scale-[0.97] transition-[background-color,transform] duration-150 ease-out disabled:opacity-60"
       >
         {status === 'loading' ? (
           <>
-            <Loader2 className="w-4 h-4 animate-spin" />
-            <span>Submitting Request...</span>
+            <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+            <span>Submitting Request…</span>
           </>
         ) : (
           <>
             <span>Submit Enterprise Inquiry</span>
-            <Send className="w-4 h-4" />
+            <Send className="w-4 h-4" aria-hidden="true" />
           </>
         )}
       </button>

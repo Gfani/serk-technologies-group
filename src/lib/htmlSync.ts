@@ -101,10 +101,10 @@ export function syncProjectsToHtml(projects: ProjectItem[]): boolean {
           ? 'width: 100%; height: 200px; object-fit: cover; display: block;'
           : 'max-width: 100%; max-height: 184px; width: auto; height: auto; object-fit: contain; display: block;';
 
-        return `        <div style="background: #FFFFFF; border: 1px solid #DEE6E0; border-radius: 8px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.02); transition: transform 0.2s ease, box-shadow 0.2s ease;">
+        return `        <div style="background: #FFFFFF; border: 1px solid #DEE6E0; border-radius: 8px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.02); transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1);">
             <div>
                 <div style="${imgWrapperStyle}">
-                    <img src="${img}" alt="${p.name}" style="${imgStyle}">
+                    <img src="${img}" alt="${p.name}" loading="lazy" style="${imgStyle}">
                 </div>
                 <span class="serk-badge ${badge.cls}"><span>${badge.text}</span></span>
                 <h3 style="font-size: 1.28rem; font-weight: 600; color: #101513; margin: 12px 0 8px 0; line-height: 1.3;">${p.name}</h3>
@@ -248,9 +248,9 @@ export function syncGalleryToHtml(
         ? 'width: 100%; height: 220px; object-fit: cover; display: block;'
         : 'max-width: 100%; max-height: 184px; width: auto; height: auto; object-fit: contain; display: block;';
       return `    <!-- Gallery Item: ${item.title} -->
-    <div style="background: #FFFFFF; border: 1px solid #DEE6E0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: transform 0.2s ease;">
+    <div style="background: #FFFFFF; border: 1px solid #DEE6E0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1);">
         <div style="${imgWrapStyle}">
-            <img src="${item.imageUrl}" alt="${item.altText || item.title}" style="${imgStyle}">
+            <img src="${item.imageUrl}" alt="${item.altText || item.title}" loading="lazy" style="${imgStyle}">
         </div>
         <div style="padding: 22px;">
             <span class="serk-badge serk-badge-production" style="margin-bottom: 10px;"><span>${cat.toUpperCase()} · ${slotNum}</span></span>
@@ -568,6 +568,27 @@ export function syncSiteContentToHtml(content: any): boolean {
         }
       }
 
+      // 11. Normalize .serk-btn-primary & .serk-footer-social-btn transitions & brand colors
+      if (html.includes('.serk-btn-primary {')) {
+        const updatedBtn = html
+          .replace(
+            /\.serk-btn-primary\s*\{[^}]*\}/g,
+            '.serk-btn-primary { background-color: #0D4634 !important; color: #FFFFFF !important; font-size: 13.5px; font-weight: 600; padding: 10px 20px; border-radius: 6px; text-decoration: none !important; display: inline-flex; align-items: center; border: 1px solid #0D4634; transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 140ms cubic-bezier(0.23, 1, 0.32, 1); }'
+          )
+          .replace(
+            /\.serk-btn-primary:hover\s*\{[^}]*\}/g,
+            '.serk-btn-primary:hover { background-color: #2D735A !important; border-color: #2D735A; color: #FFFFFF !important; }'
+          )
+          .replace(
+            /transition: all 0\.2s ease;/g,
+            'transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1);'
+          );
+        if (updatedBtn !== html) {
+          html = updatedBtn;
+          changed = true;
+        }
+      }
+
       if (changed) {
         fs.writeFileSync(filePath, html, 'utf-8');
       }
@@ -640,7 +661,8 @@ html, body {
   color: #FFFFFF !important;
   border-radius: var(--serk-theme-radius) !important;
   border-color: var(--serk-theme-primary) !important;
-  transition: background-color 0.2s ease, border-color 0.2s ease !important;
+  transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 140ms cubic-bezier(0.23, 1, 0.32, 1) !important;
+  touch-action: manipulation;
 }
 .elementor-button *, .serk-btn-primary * {
   color: #FFFFFF !important;
@@ -650,11 +672,18 @@ html, body {
   border-color: var(--serk-theme-secondary) !important;
   color: #FFFFFF !important;
 }
+.elementor-button:active, .serk-btn-primary:active, button.primary:active, .serk-btn-mobile:active {
+  transform: scale(0.97);
+}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--serk-theme-accent) !important;
+  outline-offset: 2px !important;
+}
 
 /* Category Filter Pills & Badges */
 .serk-cat-pill {
   border-radius: var(--serk-theme-radius) !important;
-  transition: all 0.2s ease;
+  transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .serk-cat-pill.active {
   background-color: rgba(227, 171, 114, 0.15) !important;
@@ -738,11 +767,23 @@ main[style*="background: #FCFCFE"] {
 }
 .elementor-heading-title, h1, h2, h3, h4, h5, h6 {
   color: var(--serk-theme-text) !important;
+  text-wrap: balance;
 }
-p, span:not(.serk-badge *), li {
+p:not(.serk-dark-sec *):not(.elementor-location-footer *),
+span:not(.serk-badge *):not(.elementor-button *):not(.serk-dark-sec *):not(.elementor-location-footer *),
+li:not(.serk-dark-sec *):not(.elementor-location-footer *) {
   color: var(--serk-theme-text-muted) !important;
 }
 `
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 
 /* ========================================================
@@ -809,6 +850,27 @@ export function syncThemeToHtml(theme: ThemeConfig): boolean {
           changed = true;
         } else if (html.includes('</body>')) {
           html = html.replace('</body>', `\t${scriptTag}\n</body>`);
+          changed = true;
+        }
+      }
+
+      // 11. Normalize .serk-btn-primary & .serk-footer-social-btn transitions & brand colors
+      if (html.includes('.serk-btn-primary {')) {
+        const updatedBtn = html
+          .replace(
+            /\.serk-btn-primary\s*\{[^}]*\}/g,
+            '.serk-btn-primary { background-color: #0D4634 !important; color: #FFFFFF !important; font-size: 13.5px; font-weight: 600; padding: 10px 20px; border-radius: 6px; text-decoration: none !important; display: inline-flex; align-items: center; border: 1px solid #0D4634; transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 140ms cubic-bezier(0.23, 1, 0.32, 1); }'
+          )
+          .replace(
+            /\.serk-btn-primary:hover\s*\{[^}]*\}/g,
+            '.serk-btn-primary:hover { background-color: #2D735A !important; border-color: #2D735A; color: #FFFFFF !important; }'
+          )
+          .replace(
+            /transition: all 0\.2s ease;/g,
+            'transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1);'
+          );
+        if (updatedBtn !== html) {
+          html = updatedBtn;
           changed = true;
         }
       }

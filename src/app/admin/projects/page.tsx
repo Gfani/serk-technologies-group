@@ -410,8 +410,10 @@ export default function AdminProjectsPage() {
 
                 <div className="flex flex-col sm:flex-row gap-4 items-start">
                   {/* Flexible Live Card Preview */}
-                  <div
+                  <button
+                    type="button"
                     onClick={() => fileInputRef.current?.click()}
+                    aria-label="Upload card logo or screenshot image"
                     style={{
                       minHeight: '180px',
                       maxHeight: '220px',
@@ -420,7 +422,7 @@ export default function AdminProjectsPage() {
                           ? '18px 24px'
                           : '0px',
                     }}
-                    className="w-full sm:w-1/2 bg-[#F7FAF8] border-2 border-dashed border-[#DEE6E0] hover:border-[#E3AB72] rounded-lg flex flex-col items-center justify-center cursor-pointer transition-colors relative overflow-hidden"
+                    className="w-full sm:w-1/2 bg-[#F7FAF8] border-2 border-dashed border-[#DEE6E0] hover:border-[#E3AB72] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E3AB72] rounded-lg flex flex-col items-center justify-center cursor-pointer transition-colors relative overflow-hidden"
                   >
                     {imagePreview ? (
                       <img
@@ -446,21 +448,21 @@ export default function AdminProjectsPage() {
                       />
                     ) : (
                       <div className="text-center space-y-1 text-[#5B6761] p-4">
-                        <Upload className="w-6 h-6 mx-auto text-[#E3AB72]" />
+                        <Upload className="w-6 h-6 mx-auto text-[#E3AB72]" aria-hidden="true" />
                         <span className="text-xs font-medium block">Click or drop image</span>
                         <span className="text-[10px] text-gray-400 block">
                           Any ratio: wide logo, square icon, or screenshot
                         </span>
                       </div>
                     )}
-                    <input
-                      ref={fileInputRef}
-                      type="file"
-                      accept="image/*"
-                      onChange={handleImageSelect}
-                      className="hidden"
-                    />
-                  </div>
+                  </button>
+                  <input
+                    ref={fileInputRef}
+                    type="file"
+                    accept="image/*"
+                    onChange={handleImageSelect}
+                    className="hidden"
+                  />
 
                   <div className="w-full sm:w-1/2 space-y-2">
                     <input

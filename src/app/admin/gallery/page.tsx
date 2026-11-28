@@ -189,8 +189,8 @@ export default function AdminGalleryPage() {
             >
               {uploading ? (
                 <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
-                  <span>Uploading...</span>
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                  <span>Uploading…</span>
                 </>
               ) : (
                 <span>Upload to CDN</span>
@@ -231,10 +231,12 @@ export default function AdminGalleryPage() {
                 <span className="text-[10px] text-[#5B6761]">{item.category}</span>
               </div>
               <button
+                type="button"
+                aria-label={`Delete ${item.title}`}
                 onClick={() => handleDelete(item.id)}
-                className="p-1.5 text-red-600 hover:text-red-700 hover:bg-red-50 rounded"
+                className="p-1.5 text-red-600 hover:text-red-700 hover:bg-red-50 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
               >
-                <Trash2 className="w-4 h-4" />
+                <Trash2 className="w-4 h-4" aria-hidden="true" />
               </button>
             </div>
           </div>

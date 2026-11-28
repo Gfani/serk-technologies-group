@@ -59,7 +59,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       <div className="min-h-screen bg-[#F4F7F5] flex items-center justify-center">
         <div className="text-center space-y-3">
           <div className="w-8 h-8 border-2 border-[#0D4634] border-t-transparent rounded-full animate-spin mx-auto"></div>
-          <p className="text-xs font-semibold text-[#5B6761]">Validating Admin Session...</p>
+          <p className="text-xs font-semibold text-[#5B6761]">Validating Admin Session…</p>
         </div>
       </div>
     );

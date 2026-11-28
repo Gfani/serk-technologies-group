@@ -11,7 +11,7 @@ export default function ProductsCatalog({ projects }: { projects: ProjectItem[] 
   const [searchQuery, setSearchQuery] = useState<string>('');
 
   const categories = [
-    { label: 'All (23)', value: 'All' },
+    { label: `All (${projects.length})`, value: 'All' },
     { label: 'Sector Intelligence', value: 'sector-intelligence' },
     { label: 'AI & Security', value: 'ai-security' },
     { label: 'Enterprise & Operations', value: 'enterprise-operations' },
@@ -57,22 +57,24 @@ export default function ProductsCatalog({ projects }: { projects: ProjectItem[] 
         <div className="grid grid-cols-1 md:grid-cols-12 gap-4">
           {/* Search Box */}
           <div className="md:col-span-8 relative">
-            <Search className="w-4 h-4 text-[#5B6761] absolute left-3.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-4 h-4 text-[#5B6761] absolute left-3.5 top-1/2 -translate-y-1/2" aria-hidden="true" />
             <input
               type="text"
+              aria-label="Search platforms by name, capability, or industry"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Search platforms by name, capability, or industry (e.g., BOQ, Clinic, Tax)..."
-              className="w-full pl-10 pr-4 py-2.5 border border-[#DEE6E0] rounded text-sm text-[#101513] focus:outline-none focus:ring-1 focus:ring-[#E3AB72] focus:border-[#E3AB72]"
+              placeholder="Search platforms by name, capability, or industry (e.g., BOQ, Clinic, Tax)…"
+              className="w-full pl-10 pr-4 py-2.5 border border-[#DEE6E0] rounded text-sm text-[#101513] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E3AB72] focus-visible:border-[#E3AB72]"
             />
           </div>
 
           {/* Maturity Filter */}
           <div className="md:col-span-4 relative">
             <select
+              aria-label="Filter by maturity stage"
               value={selectedMaturity}
               onChange={(e) => setSelectedMaturity(e.target.value)}
-              className="w-full px-3.5 py-2.5 border border-[#DEE6E0] rounded text-sm text-[#101513] focus:outline-none focus:ring-1 focus:ring-[#E3AB72] focus:border-[#E3AB72]"
+              className="w-full px-3.5 py-2.5 border border-[#DEE6E0] rounded text-sm text-[#101513] bg-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E3AB72] focus-visible:border-[#E3AB72]"
             >
               {maturityOptions.map((opt) => (
                 <option key={opt.value} value={opt.value}>

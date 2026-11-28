@@ -33,7 +33,7 @@ export default function ProductCard({ project }: { project: ProjectItem }) {
         flexDirection: 'column',
         justifyContent: 'space-between',
         boxShadow: '0 1px 3px rgba(0,0,0,0.02)',
-        transition: 'transform 0.2s ease, box-shadow 0.2s ease',
+        transition: 'transform 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1)',
       }}
     >
       <div>
@@ -57,6 +57,7 @@ export default function ProductCard({ project }: { project: ProjectItem }) {
           <img
             src={img}
             alt={project.name}
+            loading="lazy"
             style={
               isCover
                 ? { width: '100%', height: '200px', objectFit: 'cover', display: 'block' }

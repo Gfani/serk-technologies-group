@@ -7,10 +7,24 @@ interface Props {
 }
 
 export default function AnimatedHeaderBanner({ title }: Props) {
-  const [displayedText, setDisplayedText] = useState('');
+  const [displayedText, setDisplayedText] = useState(title);
   const [isDeleting, setIsDeleting] = useState(false);
+  const [prefersReduced, setPrefersReduced] = useState(false);
 
   useEffect(() => {
+    if (typeof window !== 'undefined' && window.matchMedia) {
+      const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
+      setPrefersReduced(mq.matches);
+      if (mq.matches) {
+        setDisplayedText(title);
+        return;
+      }
+    }
+    setDisplayedText('');
+  }, [title]);
+
+  useEffect(() => {
+    if (prefersReduced) return;
     let timeout: NodeJS.Timeout;
     const typingSpeed = 85;
     const pauseFull = 2400;
@@ -39,14 +53,19 @@ export default function AnimatedHeaderBanner({ title }: Props) {
     }
 
     return () => clearTimeout(timeout);
-  }, [displayedText, isDeleting, title]);
+  }, [displayedText, isDeleting, title, prefersReduced]);
 
   return (
     <div className="w-full bg-white border-b border-[#DEE6E0] py-9 px-4 text-center">
       <div className="max-w-6xl mx-auto">
-        <h1 className="text-3xl md:text-5xl font-bold font-serif text-[#E3AB72] tracking-tight inline-flex items-center justify-center">
+        <h1
+          aria-label={title}
+          className="text-3xl md:text-5xl font-bold font-serif text-[#E3AB72] tracking-tight inline-flex items-center justify-center"
+        >
           <span>{displayedText}</span>
-          <span className="text-[#E3AB72] font-light ml-1 animate-pulse">|</span>
+          {!prefersReduced && (
+            <span className="text-[#E3AB72] font-light ml-1 animate-pulse" aria-hidden="true">|</span>
+          )}
         </h1>
       </div>
     </div>

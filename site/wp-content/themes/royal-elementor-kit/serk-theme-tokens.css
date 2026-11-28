@@ -36,7 +36,8 @@ html, body {
   color: #FFFFFF !important;
   border-radius: var(--serk-theme-radius) !important;
   border-color: var(--serk-theme-primary) !important;
-  transition: background-color 0.2s ease, border-color 0.2s ease !important;
+  transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 140ms cubic-bezier(0.23, 1, 0.32, 1) !important;
+  touch-action: manipulation;
 }
 .elementor-button *, .serk-btn-primary * {
   color: #FFFFFF !important;
@@ -46,11 +47,18 @@ html, body {
   border-color: var(--serk-theme-secondary) !important;
   color: #FFFFFF !important;
 }
+.elementor-button:active, .serk-btn-primary:active, button.primary:active, .serk-btn-mobile:active {
+  transform: scale(0.97);
+}
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--serk-theme-accent) !important;
+  outline-offset: 2px !important;
+}
 
 /* Category Filter Pills & Badges */
 .serk-cat-pill {
   border-radius: var(--serk-theme-radius) !important;
-  transition: all 0.2s ease;
+  transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), color 180ms cubic-bezier(0.23, 1, 0.32, 1);
 }
 .serk-cat-pill.active {
   background-color: rgba(227, 171, 114, 0.15) !important;
@@ -87,11 +95,23 @@ html, body {
 }
 .elementor-heading-title, h1, h2, h3, h4, h5, h6 {
   color: var(--serk-theme-text) !important;
+  text-wrap: balance;
 }
-p, span:not(.serk-badge *), li {
+p:not(.serk-dark-sec *):not(.elementor-location-footer *),
+span:not(.serk-badge *):not(.elementor-button *):not(.serk-dark-sec *):not(.elementor-location-footer *),
+li:not(.serk-dark-sec *):not(.elementor-location-footer *) {
   color: var(--serk-theme-text-muted) !important;
 }
 
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
 
 /* ========================================================
    STRICT PERMANENT ENTERPRISE DARK FOOTER PROTECTION

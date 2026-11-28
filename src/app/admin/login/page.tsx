@@ -65,35 +65,48 @@ export default function AdminLoginPage() {
 
         <form onSubmit={handleLogin} className="space-y-5">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#101513] mb-1.5">
+            <label
+              htmlFor="admin-email"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#101513] mb-1.5"
+            >
               Admin Email
             </label>
             <div className="relative">
-              <Mail className="w-4 h-4 text-[#5B6761] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Mail className="w-4 h-4 text-[#5B6761] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
+                id="admin-email"
+                name="email"
                 type="email"
+                autoComplete="email"
+                spellCheck={false}
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="admin@serkgroup.com"
-                className="w-full pl-9 pr-3.5 py-2.5 border border-[#DEE6E0] rounded text-sm text-[#101513] focus:outline-none focus:ring-1 focus:ring-[#0D4634] focus:border-[#0D4634]"
+                className="w-full pl-9 pr-3.5 py-2.5 border border-[#DEE6E0] rounded text-sm text-[#101513] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4634] focus-visible:border-[#0D4634]"
               />
             </div>
           </div>
 
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-[#101513] mb-1.5">
+            <label
+              htmlFor="admin-password"
+              className="block text-xs font-semibold uppercase tracking-wider text-[#101513] mb-1.5"
+            >
               Password
             </label>
             <div className="relative">
-              <Lock className="w-4 h-4 text-[#5B6761] absolute left-3 top-1/2 -translate-y-1/2" />
+              <Lock className="w-4 h-4 text-[#5B6761] absolute left-3 top-1/2 -translate-y-1/2" aria-hidden="true" />
               <input
+                id="admin-password"
+                name="password"
                 type="password"
+                autoComplete="current-password"
                 required
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 placeholder="••••••••••••"
-                className="w-full pl-9 pr-3.5 py-2.5 border border-[#DEE6E0] rounded text-sm text-[#101513] focus:outline-none focus:ring-1 focus:ring-[#0D4634] focus:border-[#0D4634]"
+                className="w-full pl-9 pr-3.5 py-2.5 border border-[#DEE6E0] rounded text-sm text-[#101513] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0D4634] focus-visible:border-[#0D4634]"
               />
             </div>
           </div>
@@ -101,12 +114,12 @@ export default function AdminLoginPage() {
           <button
             type="submit"
             disabled={status === 'loading'}
-            className="w-full py-3 rounded text-sm font-semibold text-white bg-[#0D4634] hover:bg-[#2D735A] transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+            className="w-full py-3 rounded text-sm font-semibold text-white bg-[#0D4634] hover:bg-[#2D735A] active:scale-[0.97] transition-[background-color,transform] duration-150 ease-out disabled:opacity-50 flex items-center justify-center gap-2"
           >
             {status === 'loading' ? (
               <>
-                <Loader2 className="w-4 h-4 animate-spin" />
-                <span>Authenticating...</span>
+                <Loader2 className="w-4 h-4 animate-spin" aria-hidden="true" />
+                <span>Authenticating…</span>
               </>
             ) : (
               <span>Sign In to Dashboard</span>
