@@ -409,6 +409,23 @@ export function syncSiteContentToHtml(content: any): boolean {
             changed = true;
           }
         }
+        if (Array.isArray(content.partners) && content.partners.length > 0) {
+          const publishedPartners = content.partners.filter((p: any) => p.isPublished !== false);
+          const clientBoxes = publishedPartners
+            .map(
+              (p: any) =>
+                `        <div class="serk-client-box"><img src="${p.logoUrl}" alt="${p.alt || p.name}" loading="lazy" /></div>`
+            )
+            .join('\n');
+          const updatedClients = html.replace(
+            /<div class="serk-clients-grid">[\s\S]*?<\/div>\s*(?=<a href="\/partners\/")/,
+            `<div class="serk-clients-grid">\n${clientBoxes}\n      </div>\n\n      `
+          );
+          if (updatedClients !== html) {
+            html = updatedClients;
+            changed = true;
+          }
+        }
       }
 
       // 6. About Us Page Updates

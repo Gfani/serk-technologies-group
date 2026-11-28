@@ -74,7 +74,32 @@ export async function getStoredSiteContent(): Promise<SiteContent> {
     });
     if (record && record.value) {
       const parsed = JSON.parse(record.value);
-      return mergeWithDefaults(parsed);
+      const merged = mergeWithDefaults(parsed);
+
+      // One-time migration from legacy default partners (Zoscales/Hibret/etc.) to the 4 core partners
+      try {
+        const migrated = await prisma.siteSetting.findUnique({
+          where: { key: 'partners_v2_migrated' },
+        });
+        if (!migrated) {
+          const hasLegacy = Array.isArray(merged.partners) && merged.partners.some((p) => p.id === 'partner-zoscales');
+          if (hasLegacy) {
+            merged.partners = DEFAULT_SITE_CONTENT.partners;
+            await prisma.siteSetting.upsert({
+              where: { key: 'site-content' },
+              update: { value: JSON.stringify(merged, null, 2) },
+              create: { key: 'site-content', value: JSON.stringify(merged, null, 2) },
+            });
+          }
+          await prisma.siteSetting.upsert({
+            where: { key: 'partners_v2_migrated' },
+            update: { value: 'true' },
+            create: { key: 'partners_v2_migrated', value: 'true' },
+          });
+        }
+      } catch (mErr) {}
+
+      return merged;
     }
   } catch (err) {
     // DB not reachable, fall back

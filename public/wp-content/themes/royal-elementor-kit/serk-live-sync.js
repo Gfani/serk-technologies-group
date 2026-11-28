@@ -146,6 +146,17 @@
         });
       }
 
+      // Homepage Clients Bar live sync
+      if ((path === '/' || path === '/index.html') && Array.isArray(content.partners)) {
+        var clientsGrid = document.querySelector('.serk-clients-grid');
+        if (clientsGrid) {
+          var pubHomePartners = content.partners.filter(function(p) { return p.isPublished !== false; });
+          clientsGrid.innerHTML = pubHomePartners.map(function(p) {
+            return '<div class="serk-client-box"><img src="' + (p.logoUrl || '') + '" alt="' + (p.alt || p.name) + '" loading="lazy" /></div>';
+          }).join('');
+        }
+      }
+
       // Partners page live sync
       if (path.indexOf('/partners') !== -1 && Array.isArray(content.partners)) {
         var partnerGrid = document.querySelector('div[style*="display: grid"][style*="minmax(320px"]');
