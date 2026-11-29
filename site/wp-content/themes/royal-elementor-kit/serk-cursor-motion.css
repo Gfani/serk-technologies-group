@@ -437,6 +437,120 @@ section[data-id="e959569"],
   color: #111111 !important;
 }
 
+/* Figma Architectural Footer Layout (Matches SERK Cursor Motion / BusyBox) */
+.serk-cm-footer {
+  background: #101010 !important;
+  color: #FFFFFF !important;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.serk-cm-footer-top {
+  min-height: 220px;
+  padding: 40px max(5vw, 24px) 28px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 32px;
+  box-sizing: border-box;
+}
+
+.serk-cm-footer-top strong {
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: clamp(72px, 13vw, 190px);
+  line-height: 0.95;
+  letter-spacing: -0.07em;
+  color: #FFFFFF;
+}
+
+.serk-cm-footer-top p {
+  color: #BDBDBD !important;
+  font-size: 17px;
+  line-height: 1.5;
+  margin: 40px 2vw 0 0;
+}
+
+.serk-cm-footer-grid {
+  padding: 20px max(5vw, 24px) 64px;
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: 44px;
+  box-sizing: border-box;
+}
+
+.serk-cm-footer-grid > div {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.serk-cm-footer-grid h4 {
+  color: #FFFFFF !important;
+  font-size: 11px !important;
+  font-weight: 700 !important;
+  letter-spacing: 0.08em;
+  margin: 0 0 8px 0 !important;
+}
+
+.serk-cm-footer-grid a:not(.serk-footer-social-btn) {
+  color: #BDBDBD !important;
+  font-size: 13px !important;
+  text-decoration: none !important;
+}
+
+.serk-cm-footer-grid a:not(.serk-footer-social-btn):hover {
+  color: #FFFFFF !important;
+}
+
+.serk-cm-footer .serk-footer-social-btn {
+  padding: 10px 16px;
+  font-size: 12px;
+  font-weight: 600;
+  text-decoration: none !important;
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.serk-cm-copyright {
+  padding: 18px max(5vw, 24px);
+  background: #000000 !important;
+  color: #9A9A9A !important;
+  font-size: 11px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  border-top: 1px solid #222222;
+}
+
+.serk-cm-copyright a {
+  color: #9A9A9A !important;
+  text-decoration: none !important;
+  margin: 0 6px;
+}
+
+.serk-cm-copyright a:hover {
+  color: #FFFFFF !important;
+}
+
+@media (max-width: 768px) {
+  .serk-cm-footer-top {
+    flex-direction: column;
+    min-height: auto;
+  }
+  .serk-cm-footer-top p {
+    margin: 8px 0 0 0;
+  }
+  .serk-cm-footer-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 32px 20px;
+  }
+}
+
 /* 7. Reduced Motion & Touch Devices */
 @media (prefers-reduced-motion: reduce), (pointer: coarse) {
   .serk-cursor-halo {
