@@ -308,7 +308,99 @@ body:not(.home) .serk-btn-primary:hover {
   }
 }
 
-/* 6. Reduced Motion & Touch Devices */
+/* 6. Explicit Contrast & Neutral Figma Dark Footer Overrides (Fixes invisible headings & green footer) */
+.serk-cm-hero h1,
+.serk-cm-hero h2,
+.serk-cm-hero h3,
+.serk-cm-solutions h2,
+.serk-cm-solutions h3,
+.serk-cm-directory h2,
+.serk-cm-insights h2,
+.serk-cm-insights h3,
+.serk-cm-insights h3 a,
+.serk-cm-cta h2,
+.serk-anim-header h1,
+.serk-anim-header h2 {
+  color: #FFFFFF !important;
+}
+
+.serk-cm-solutions p,
+.serk-cm-insights p,
+.serk-cm-cta p {
+  color: #CFCFCF !important;
+}
+
+.serk-cm-clients h2,
+.serk-cm-sec:not(.serk-cm-solutions):not(.serk-cm-directory):not(.serk-cm-insights) h2,
+.serk-cm-difference h2,
+.serk-cm-difference h3 {
+  color: #101513 !important;
+}
+
+.serk-cm-cta {
+  background: #000000 !important;
+  border-top: 1px solid #393939 !important;
+}
+
+.elementor-1175,
+div[data-elementor-id="1175"],
+.elementor-element-5b611c4,
+section[data-id="5b611c4"],
+.serk-global-footer {
+  background-color: #101010 !important;
+  background: #101010 !important;
+  color: #BDBDBD !important;
+}
+
+.elementor-element-e959569,
+section[data-id="e959569"],
+.serk-footer-bottom {
+  background-color: #000000 !important;
+  background: #000000 !important;
+  border-top: 1px solid #262626 !important;
+}
+
+.elementor-1175 h4,
+.elementor-1175 .serk-footer-heading,
+.elementor-1175 .serk-footer-heading-visitus,
+.elementor-element-5b611c4 h4,
+.elementor-element-5b611c4 .elementor-heading-title,
+.elementor-element-5b611c4 .serk-footer-heading-visitus,
+.serk-global-footer h4 {
+  color: #FFFFFF !important;
+}
+
+.elementor-1175 .serk-footer-address,
+.elementor-element-5b611c4 .serk-footer-address,
+.elementor-1175 p,
+.elementor-element-5b611c4 p,
+.elementor-1175 .serk-footer-link,
+.elementor-element-5b611c4 .serk-footer-link,
+.elementor-1175 a:not(.serk-footer-social-btn),
+.elementor-element-5b611c4 a:not(.serk-footer-social-btn),
+.serk-footer-link {
+  color: #BDBDBD !important;
+}
+
+.elementor-1175 a:not(.serk-footer-social-btn):hover,
+.elementor-element-5b611c4 a:not(.serk-footer-social-btn):hover,
+.serk-footer-link:hover {
+  color: #FFFFFF !important;
+}
+
+.serk-footer-social-btn {
+  background-color: #FFFFFF !important;
+  border: 1px solid #FFFFFF !important;
+  color: #111111 !important;
+  border-radius: 0 !important;
+}
+
+.serk-footer-social-btn:hover {
+  background-color: #ECECE8 !important;
+  color: #111111 !important;
+}
+
+/* 7. Reduced Motion & Touch Devices */
 @media (prefers-reduced-motion: reduce), (pointer: coarse) {
   .serk-cursor-halo {
     display: none !important;
