@@ -38,14 +38,14 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
     : [];
 
   return (
-    <div className="w-full bg-[#F5F5F5] min-h-screen">
+    <div className="w-full bg-serk-mist min-h-screen">
       <PageHeaderBanner title="Products & Platforms" as="p" />
       <div className="max-w-[1240px] mx-auto px-6 sm:px-8 py-12 lg:py-16">
         {/* Breadcrumb */}
         <div className="mb-8">
           <Link
             href="/products"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-[#111111] hover:underline"
+            className="inline-flex items-center gap-2 text-xs font-semibold text-serk-ink hover:underline"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to Products & Platforms Directory</span>
@@ -53,41 +53,41 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
         </div>
 
         {/* Header Hero Card */}
-        <div className="bg-white border border-[#D8D8D8] p-8 sm:p-12 mb-10">
+        <div className="bg-serk-surface border border-serk-border p-8 sm:p-12 mb-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-8 space-y-4">
               <div className="flex flex-wrap items-center gap-3">
-                <span className="text-xs font-bold uppercase tracking-wider text-[#555555] bg-[#F5F5F5] px-2.5 py-1 ">
+                <span className="text-xs font-bold uppercase tracking-wider text-serk-slate bg-serk-mist px-2.5 py-1 ">
                   {project.category}
                 </span>
                 <MaturityBadge stage={project.maturity} />
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#111111]">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-serk-ink">
                 {project.name}
               </h1>
 
-              <p className="text-lg text-[#555555] leading-relaxed">
+              <p className="text-lg text-serk-slate leading-relaxed">
                 {project.summary}
               </p>
 
               {project.audience && (
-                <div className="pt-2 text-xs text-[#555555]">
-                  <strong className="text-[#111111]">Primary Audience & Operators:</strong>{' '}
+                <div className="pt-2 text-xs text-serk-slate">
+                  <strong className="text-serk-ink">Primary Audience & Operators:</strong>{' '}
                   {project.audience}
                 </div>
               )}
             </div>
 
-            <div className="lg:col-span-4 bg-[#F5F5F5] border border-[#D8D8D8] p-6 space-y-4">
-              <h3 className="text-sm font-bold text-[#111111]">Deployment & Trial</h3>
-              <p className="text-xs text-[#555555] leading-relaxed">
+            <div className="lg:col-span-4 bg-serk-mist border border-serk-border p-6 space-y-4">
+              <h3 className="text-sm font-bold text-serk-ink">Deployment & Trial</h3>
+              <p className="text-xs text-serk-slate leading-relaxed">
                 Schedule a technical discovery session or request sandbox credentials for this
                 platform.
               </p>
               <Link
                 href={`/contact?interest=${encodeURIComponent(project.name)}`}
-                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold text-white bg-[#111111] hover:bg-[#333333] transition-colors"
+                className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 text-xs font-semibold text-[var(--serk-theme-on-primary)] bg-serk-primary hover:bg-serk-secondary hover:text-[var(--serk-theme-on-secondary)] transition-colors"
               >
                 <span>{project.publicCta || 'Request Platform Demo'}</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -101,9 +101,9 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
           {/* Left Column: Full Description & Capabilities */}
           <div className="lg:col-span-8 space-y-8">
             {/* Description */}
-            <div className="bg-white border border-[#D8D8D8] p-8">
-              <h2 className="text-xl font-bold text-[#111111] mb-4">System Overview</h2>
-              <div className="text-sm sm:text-base text-[#555555] leading-relaxed space-y-4">
+            <div className="bg-serk-surface border border-serk-border p-8">
+              <h2 className="text-xl font-bold text-serk-ink mb-4">System Overview</h2>
+              <div className="text-sm sm:text-base text-serk-slate leading-relaxed space-y-4">
                 <p>
                   {project.description ||
                     `${project.name} is engineered to address high-friction workflows with sovereign software architecture. Built from the ground up to ensure seamless multi-platform responsiveness, rigorous data integrity, and adherence to international industry compliance.`}
@@ -113,18 +113,18 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
 
             {/* Current Capabilities */}
             {capabilitiesList.length > 0 && (
-              <div className="bg-white border border-[#D8D8D8] p-8">
-                <h2 className="text-xl font-bold text-[#111111] mb-4">
+              <div className="bg-serk-surface border border-serk-border p-8">
+                <h2 className="text-xl font-bold text-serk-ink mb-4">
                   Verified Operational Capabilities
                 </h2>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {capabilitiesList.map((cap, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-3 p-3 bg-[#F5F5F5] border border-[#D8D8D8]"
+                      className="flex items-start gap-3 p-3 bg-serk-mist border border-serk-border"
                     >
-                      <CheckCircle2 className="w-4 h-4 text-[#111111] shrink-0 mt-0.5" />
-                      <span className="text-xs font-medium text-[#111111]">{cap}</span>
+                      <CheckCircle2 className="w-4 h-4 text-serk-ink shrink-0 mt-0.5" />
+                      <span className="text-xs font-medium text-serk-ink">{cap}</span>
                     </div>
                   ))}
                 </div>
@@ -133,11 +133,11 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
 
             {/* Planned Capabilities */}
             {plannedList.length > 0 && (
-              <div className="bg-white border border-[#D8D8D8] p-8">
-                <h2 className="text-xl font-bold text-[#111111] mb-2">
+              <div className="bg-serk-surface border border-serk-border p-8">
+                <h2 className="text-xl font-bold text-serk-ink mb-2">
                   Engineering Roadmap & Planned Features
                 </h2>
-                <p className="text-xs text-[#555555] mb-6">
+                <p className="text-xs text-serk-slate mb-6">
                   Features currently under active development in our engineering pipeline.
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -157,34 +157,34 @@ export default async function ProductDetailPage({ params }: { params: { slug: st
 
           {/* Right Column: Governance & Specifications */}
           <div className="lg:col-span-4 space-y-6">
-            <div className="bg-white border border-[#D8D8D8] p-6 space-y-4">
-              <h3 className="text-sm font-bold text-[#111111] border-b border-[#D8D8D8] pb-3">
+            <div className="bg-serk-surface border border-serk-border p-6 space-y-4">
+              <h3 className="text-sm font-bold text-serk-ink border-b border-serk-border pb-3">
                 Governance & Sovereignty
               </h3>
 
               <div className="space-y-3 text-xs">
                 <div>
-                  <span className="text-[#555555] block">Maturity Status:</span>
-                  <span className="font-bold text-[#111111]">{project.maturity}</span>
+                  <span className="text-serk-slate block">Maturity Status:</span>
+                  <span className="font-bold text-serk-ink">{project.maturity}</span>
                 </div>
                 <div>
-                  <span className="text-[#555555] block">Deployment Mode:</span>
-                  <span className="font-bold text-[#111111]">
+                  <span className="text-serk-slate block">Deployment Mode:</span>
+                  <span className="font-bold text-serk-ink">
                     On-Premise / Private Cloud / Hybrid
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#555555] block">Database Engine:</span>
-                  <span className="font-bold text-[#111111]">PostgreSQL / Encrypted Ledger</span>
+                  <span className="text-serk-slate block">Database Engine:</span>
+                  <span className="font-bold text-serk-ink">PostgreSQL / Encrypted Ledger</span>
                 </div>
                 <div>
-                  <span className="text-[#555555] block">Codebase Ownership:</span>
-                  <span className="font-bold text-[#111111]">100% SERK Sovereign IP</span>
+                  <span className="text-serk-slate block">Codebase Ownership:</span>
+                  <span className="font-bold text-serk-ink">100% SERK Sovereign IP</span>
                 </div>
               </div>
             </div>
 
-            <div className="bg-[#111111] text-white p-6 space-y-3">
+            <div className="bg-serk-primary text-white p-6 space-y-3">
               <ShieldCheck className="w-6 h-6 text-[#777777]" />
               <h4 className="text-sm font-bold">Audit & Compliance Support</h4>
               <p className="text-xs text-[#CDE5DC] leading-relaxed">

@@ -1,7 +1,6 @@
 import React from 'react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
-import ThemeInjector from '@/components/ThemeInjector';
 import { getThemeSettings } from '@/lib/db';
 
 export default async function SiteLayout({
@@ -20,7 +19,6 @@ export default async function SiteLayout({
       }}
     >
       <link rel="stylesheet" href="/wp-content/themes/royal-elementor-kit/serk-cursor-motion.css" />
-      <ThemeInjector theme={theme} />
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-[#111111] focus:text-white focus:text-xs focus:font-semibold focus:shadow-lg"

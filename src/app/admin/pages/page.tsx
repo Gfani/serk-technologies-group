@@ -168,8 +168,8 @@ export default function AdminUniversalContentEditor() {
     return (
       <div className="flex items-center justify-center min-h-[500px]">
         <div className="flex flex-col items-center gap-3">
-          <RefreshCw className="w-8 h-8 animate-spin text-[#0D4634]" />
-          <p className="text-sm font-medium text-[#5B6761]">Loading SERK Management Engine...</p>
+          <RefreshCw className="w-8 h-8 animate-spin text-[#111111]" />
+          <p className="text-sm font-medium text-[#595959]">Loading SERK Management Engine...</p>
         </div>
       </div>
     );
@@ -178,38 +178,32 @@ export default function AdminUniversalContentEditor() {
   return (
     <div className="space-y-6 pb-20">
       {/* Top Header & Sticky Save Action Bar */}
-      <div className="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#DEE6E0] -mx-6 -mt-6 px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
+      <div className="sticky top-0 z-30 bg-white border-b border-[#D8D8D8] -mx-4 sm:mx-0 px-4 sm:px-6 py-4 flex flex-col md:flex-row md:items-center justify-between gap-4 shadow-xs">
         <div>
-          <div className="flex items-center gap-2">
-            <span className="inline-flex items-center px-2 py-0.5 rounded text-xs font-semibold bg-[#E3AB72]/15 text-[#9A5B20] border border-[#E3AB72]/30">
-              Universal Web Controller
-            </span>
-            <span className="text-xs text-[#5B6761]">• Instant Live Reflect</span>
-          </div>
-          <h1 className="text-xl md:text-2xl font-bold text-[#101513] tracking-tight mt-1">
+          <h1 className="text-xl md:text-2xl font-bold text-[#111111] tracking-tight mt-1">
             Site Content & Structure Editor
           </h1>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
           <a
             href="/"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-[#101513] bg-[#F8FAFC] border border-[#DEE6E0] rounded-lg hover:bg-[#F1F5F9] transition"
+            className="inline-flex items-center gap-1.5 px-3 py-2 text-sm font-medium text-[#111111] bg-[#F8FAFC] border border-[#D8D8D8] rounded-none hover:bg-[#F1F5F9] transition"
           >
-            <Eye className="w-4 h-4 text-[#5B6761]" />
+            <Eye className="w-4 h-4 text-[#595959]" />
             <span>View Live Site</span>
-            <ExternalLink className="w-3.5 h-3.5 text-[#5B6761]" />
+            <ExternalLink className="w-3.5 h-3.5 text-[#595959]" />
           </a>
 
           <button
             onClick={handleSave}
             disabled={saving}
-            className={`inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold text-white rounded-lg transition shadow-sm ${
+            className={`inline-flex items-center gap-2 px-5 py-2 text-sm font-semibold text-white rounded-none transition shadow-none ${
               saved
                 ? 'bg-emerald-600 hover:bg-emerald-700'
-                : 'bg-[#0D4634] hover:bg-[#2D735A]'
+                : 'bg-[#111111] hover:bg-[#333333]'
             } disabled:opacity-50`}
           >
             {saving ? (
@@ -233,7 +227,7 @@ export default function AdminUniversalContentEditor() {
       </div>
 
       {/* Main Navigation Tabs */}
-      <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#DEE6E0]">
+      <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#D8D8D8]">
         {[
           { id: 'branding', label: 'Branding & Logos', icon: ImageIcon },
           { id: 'partners', label: 'Partners & Clients', icon: Users, badge: content.partners?.length || 0 },
@@ -249,18 +243,18 @@ export default function AdminUniversalContentEditor() {
             <button
               key={tab.id}
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-lg whitespace-nowrap transition ${
+              className={`flex items-center gap-2 px-4 py-2.5 text-sm font-semibold rounded-none whitespace-nowrap transition ${
                 isActive
-                  ? 'bg-[#101513] text-white shadow-xs'
-                  : 'text-[#5B6761] hover:text-[#101513] hover:bg-[#F8FAFC]'
+                  ? 'bg-[#111111] text-white shadow-xs'
+                  : 'text-[#595959] hover:text-[#111111] hover:bg-[#F8FAFC]'
               }`}
             >
-              <Icon className={`w-4 h-4 ${isActive ? 'text-[#E3AB72]' : 'text-[#5B6761]'}`} />
+              <Icon className={`w-4 h-4 ${isActive ? 'text-[#555555]' : 'text-[#595959]'}`} />
               <span>{tab.label}</span>
               {tab.badge !== undefined && (
                 <span
                   className={`text-xs px-1.5 py-0.5 rounded-full font-bold ${
-                    isActive ? 'bg-[#E3AB72] text-[#101513]' : 'bg-[#F1F5F9] text-[#5B6761]'
+                    isActive ? 'bg-[#555555] text-[#111111]' : 'bg-[#F1F5F9] text-[#595959]'
                   }`}
                 >
                   {tab.badge}
@@ -276,28 +270,28 @@ export default function AdminUniversalContentEditor() {
           ======================================================== */}
       {activeTab === 'branding' && (
         <div className="space-y-6">
-          <div className="bg-white p-6 rounded-xl border border-[#DEE6E0] shadow-2xs">
-            <h2 className="text-lg font-bold text-[#101513] mb-1 flex items-center gap-2">
-              <ImageIcon className="w-5 h-5 text-[#0D4634]" />
+          <div className="bg-white p-6 rounded-none border border-[#D8D8D8] shadow-2xs">
+            <h2 className="text-lg font-bold text-[#111111] mb-1 flex items-center gap-2">
+              <ImageIcon className="w-5 h-5 text-[#111111]" />
               Enterprise Branding & Official Logos
             </h2>
-            <p className="text-sm text-[#5B6761] mb-6">
+            <p className="text-sm text-[#595959] mb-6">
               Replace logos and brand assets across all header navigation bars, mobile menus, and enterprise footers instantly.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {/* Header Wide Logo */}
-              <div className="border border-[#DEE6E0] rounded-xl p-5 bg-[#FCFCFE] flex flex-col justify-between">
+              <div className="border border-[#D8D8D8] rounded-none p-5 bg-[#FCFCFE] flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <label className="text-xs font-bold text-[#101513] uppercase tracking-wider">
+                    <label className="text-xs font-bold text-[#111111] uppercase tracking-wider">
                       Header Primary Logo (Wide)
                     </label>
-                    <span className="text-xs text-[#5B6761]">Appears on top nav</span>
+                    <span className="text-xs text-[#595959]">Appears on top nav</span>
                   </div>
 
                   {/* Preview Box */}
-                  <div className="h-28 bg-white border border-[#DEE6E0] rounded-lg flex items-center justify-center p-4 mb-4 shadow-2xs">
+                  <div className="h-28 bg-white border border-[#D8D8D8] rounded-none flex items-center justify-center p-4 mb-4 shadow-2xs">
                     {content.branding?.headerLogoUrl ? (
                       <img
                         src={content.branding.headerLogoUrl}
@@ -309,7 +303,7 @@ export default function AdminUniversalContentEditor() {
                     )}
                   </div>
 
-                  <label className="block text-xs font-medium text-[#5B6761] mb-1">
+                  <label className="block text-xs font-medium text-[#595959] mb-1">
                     Image URL or Path
                   </label>
                   <input
@@ -321,14 +315,14 @@ export default function AdminUniversalContentEditor() {
                         branding: { ...content.branding, headerLogoUrl: e.target.value },
                       })
                     }
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg mb-3 bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none mb-3 bg-white"
                     placeholder="/wp-content/uploads/serk/serk-logo-wide.png"
                   />
                 </div>
 
                 <div>
-                  <label className="relative inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 text-sm font-semibold text-[#101513] bg-white border border-[#DEE6E0] rounded-lg hover:bg-[#F8FAFC] cursor-pointer transition shadow-2xs">
-                    <Upload className="w-4 h-4 text-[#0D4634]" />
+                  <label className="relative inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 text-sm font-semibold text-[#111111] bg-white border border-[#D8D8D8] rounded-none hover:bg-[#F8FAFC] cursor-pointer transition shadow-2xs">
+                    <Upload className="w-4 h-4 text-[#111111]" />
                     <span>
                       {uploadingLogo === 'header' ? 'Uploading to Cloudinary...' : 'Upload New Header Logo'}
                     </span>
@@ -354,17 +348,17 @@ export default function AdminUniversalContentEditor() {
               </div>
 
               {/* Footer Logo Mark */}
-              <div className="border border-[#DEE6E0] rounded-xl p-5 bg-[#101513] text-white flex flex-col justify-between">
+              <div className="border border-[#D8D8D8] rounded-none p-5 bg-[#111111] text-white flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between mb-3">
-                    <label className="text-xs font-bold text-[#E3AB72] uppercase tracking-wider">
+                    <label className="text-xs font-bold text-[#555555] uppercase tracking-wider">
                       Footer Emblem / Logo Mark
                     </label>
-                    <span className="text-xs text-[#9AB4A9]">Appears on dark footer</span>
+                    <span className="text-xs text-[#BBBBBB]">Appears on dark footer</span>
                   </div>
 
                   {/* Dark Preview Box */}
-                  <div className="h-28 bg-[#0B0E0C] border border-[#23332A] rounded-lg flex items-center justify-center p-4 mb-4">
+                  <div className="h-28 bg-[#0C0C0C] border border-[#383838] rounded-none flex items-center justify-center p-4 mb-4">
                     {content.branding?.footerMarkUrl ? (
                       <img
                         src={content.branding.footerMarkUrl}
@@ -376,7 +370,7 @@ export default function AdminUniversalContentEditor() {
                     )}
                   </div>
 
-                  <label className="block text-xs font-medium text-[#9AB4A9] mb-1">
+                  <label className="block text-xs font-medium text-[#BBBBBB] mb-1">
                     Image URL or Path
                   </label>
                   <input
@@ -388,14 +382,14 @@ export default function AdminUniversalContentEditor() {
                         branding: { ...content.branding, footerMarkUrl: e.target.value },
                       })
                     }
-                    className="w-full px-3 py-2 text-sm border border-[#23332A] rounded-lg mb-3 bg-[#151D19] text-white"
+                    className="w-full px-3 py-2 text-sm border border-[#383838] rounded-none mb-3 bg-[#171717] text-white"
                     placeholder="/wp-content/uploads/serk/serk-logo-mark.png"
                   />
                 </div>
 
                 <div>
-                  <label className="relative inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#0D4634] border border-[#23332A] rounded-lg hover:bg-[#2D735A] cursor-pointer transition shadow-2xs">
-                    <Upload className="w-4 h-4 text-[#E3AB72]" />
+                  <label className="relative inline-flex items-center justify-center w-full gap-2 px-4 py-2.5 text-sm font-semibold text-white bg-[#111111] border border-[#383838] rounded-none hover:bg-[#333333] cursor-pointer transition shadow-2xs">
+                    <Upload className="w-4 h-4 text-[#555555]" />
                     <span>
                       {uploadingLogo === 'footer' ? 'Uploading to Cloudinary...' : 'Upload New Footer Mark'}
                     </span>
@@ -422,9 +416,9 @@ export default function AdminUniversalContentEditor() {
             </div>
 
             {/* Brand Meta Text */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-6 border-t border-[#DEE6E0]">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 pt-6 border-t border-[#D8D8D8]">
               <div>
-                <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                   Company Official Name
                 </label>
                 <input
@@ -436,12 +430,12 @@ export default function AdminUniversalContentEditor() {
                       branding: { ...content.branding, companyName: e.target.value },
                     })
                   }
-                  className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                  className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                   Brand Alt Text (SEO & Accessibility)
                 </label>
                 <input
@@ -453,12 +447,12 @@ export default function AdminUniversalContentEditor() {
                       branding: { ...content.branding, brandAltText: e.target.value },
                     })
                   }
-                  className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                  className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                   Brand Slogan / Tagline
                 </label>
                 <input
@@ -470,7 +464,7 @@ export default function AdminUniversalContentEditor() {
                       branding: { ...content.branding, tagline: e.target.value },
                     })
                   }
-                  className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                  className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                 />
               </div>
             </div>
@@ -483,14 +477,14 @@ export default function AdminUniversalContentEditor() {
           ======================================================== */}
       {activeTab === 'partners' && (
         <div className="space-y-6">
-          <div className="flex items-center justify-between bg-white p-6 rounded-xl border border-[#DEE6E0] shadow-2xs">
+          <div className="flex items-center justify-between bg-white p-6 rounded-none border border-[#D8D8D8] shadow-2xs">
             <div>
-              <h2 className="text-lg font-bold text-[#101513] flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#0D4634]" />
+              <h2 className="text-lg font-bold text-[#111111] flex items-center gap-2">
+                <Users className="w-5 h-5 text-[#111111]" />
                 Institutional Partners & Clients ({content.partners?.length || 0})
               </h2>
-              <p className="text-sm text-[#5B6761] mt-0.5">
-                Manage all partner cards, strategic investors, banks, and ecosystem accelerators displayed on <code className="text-xs bg-[#F1F5F9] px-1 py-0.5 rounded">/partners</code>.
+              <p className="text-sm text-[#595959] mt-0.5">
+                Manage all partner cards, strategic investors, banks, and ecosystem accelerators displayed on <code className="text-xs bg-[#F1F5F9] px-1 py-0.5 rounded-none">/partners</code>.
               </p>
             </div>
 
@@ -509,7 +503,7 @@ export default function AdminUniversalContentEditor() {
                   isPublished: true,
                 });
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#0D4634] hover:bg-[#2D735A] rounded-lg transition shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#111111] hover:bg-[#333333] rounded-none transition shadow-2xs"
             >
               <Plus className="w-4 h-4" />
               <span>Add Partner</span>
@@ -518,14 +512,14 @@ export default function AdminUniversalContentEditor() {
 
           {/* Add / Edit Partner Form Modal */}
           {showAddPartner && (
-            <div className="bg-[#FCFCFE] p-6 rounded-xl border-2 border-[#E3AB72] shadow-md space-y-4">
-              <div className="flex items-center justify-between border-b border-[#DEE6E0] pb-3">
-                <h3 className="text-base font-bold text-[#101513]">
+            <div className="bg-[#FCFCFE] p-6 rounded-none border-2 border-[#555555] shadow-none space-y-4">
+              <div className="flex items-center justify-between border-b border-[#D8D8D8] pb-3">
+                <h3 className="text-base font-bold text-[#111111]">
                   {editingPartnerId ? 'Edit Partner Details' : 'Add New Institutional Partner'}
                 </h3>
                 <button
                   onClick={() => setShowAddPartner(false)}
-                  className="text-xs font-bold text-[#5B6761] hover:text-[#101513]"
+                  className="text-xs font-bold text-[#595959] hover:text-[#111111]"
                 >
                   Cancel
                 </button>
@@ -533,46 +527,46 @@ export default function AdminUniversalContentEditor() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Partner / Institution Name
                   </label>
                   <input
                     type="text"
                     value={newPartner.name || ''}
                     onChange={(e) => setNewPartner({ ...newPartner, name: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                     placeholder="e.g. Ethiopian Airlines / Zoscales Partners"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Category Badge (e.g. PRIVATE EQUITY, FINANCIAL INSTITUTION)
                   </label>
                   <input
                     type="text"
                     value={newPartner.category || ''}
                     onChange={(e) => setNewPartner({ ...newPartner, category: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                     placeholder="PRIVATE EQUITY & GROWTH"
                   />
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Description & Narrative
                   </label>
                   <textarea
                     rows={2}
                     value={newPartner.description || ''}
                     onChange={(e) => setNewPartner({ ...newPartner, description: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                     placeholder="Summary of institutional collaboration and technical scope."
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Partner Logo URL or Upload
                   </label>
                   <div className="flex gap-2 mb-2">
@@ -580,10 +574,10 @@ export default function AdminUniversalContentEditor() {
                       type="text"
                       value={newPartner.logoUrl || ''}
                       onChange={(e) => setNewPartner({ ...newPartner, logoUrl: e.target.value })}
-                      className="flex-1 px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                      className="flex-1 px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                     />
-                    <label className="px-3 py-2 bg-white border border-[#DEE6E0] rounded-lg cursor-pointer hover:bg-[#F1F5F9] text-xs font-bold flex items-center gap-1">
-                      <Upload className="w-3.5 h-3.5 text-[#0D4634]" />
+                    <label className="px-3 py-2 bg-white border border-[#D8D8D8] rounded-none cursor-pointer hover:bg-[#F1F5F9] text-xs font-bold flex items-center gap-1">
+                      <Upload className="w-3.5 h-3.5 text-[#111111]" />
                       <span>Upload</span>
                       <input
                         type="file"
@@ -600,15 +594,15 @@ export default function AdminUniversalContentEditor() {
                     </label>
                   </div>
                   <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-semibold text-[#5B6761]">Display Mode:</span>
-                    <div className="inline-flex rounded border border-[#DEE6E0] bg-[#F4F7F5] p-0.5">
+                    <span className="text-[11px] font-semibold text-[#595959]">Display Mode:</span>
+                    <div className="inline-flex rounded-none border border-[#D8D8D8] bg-[#F5F5F5] p-0.5">
                       <button
                         type="button"
                         onClick={() => setNewPartner({ ...newPartner, imageFit: 'contain' })}
-                        className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
+                        className={`px-2 py-0.5 rounded-none text-[11px] font-semibold ${
                           (newPartner.imageFit || 'contain') === 'contain'
-                            ? 'bg-[#0D4634] text-white'
-                            : 'text-[#5B6761]'
+                            ? 'bg-[#111111] text-white'
+                            : 'text-[#595959]'
                         }`}
                       >
                         Fit / Logo
@@ -616,10 +610,10 @@ export default function AdminUniversalContentEditor() {
                       <button
                         type="button"
                         onClick={() => setNewPartner({ ...newPartner, imageFit: 'cover' })}
-                        className={`px-2 py-0.5 rounded text-[11px] font-semibold ${
+                        className={`px-2 py-0.5 rounded-none text-[11px] font-semibold ${
                           newPartner.imageFit === 'cover'
-                            ? 'bg-[#0D4634] text-white'
-                            : 'text-[#5B6761]'
+                            ? 'bg-[#111111] text-white'
+                            : 'text-[#595959]'
                         }`}
                       >
                         Fill / Photo
@@ -633,7 +627,7 @@ export default function AdminUniversalContentEditor() {
                         maxHeight: '140px',
                         padding: (newPartner.imageFit || 'contain') === 'contain' ? '14px 18px' : '0px',
                       }}
-                      className="bg-[#F7FAF8] border border-[#DEE6E0] rounded-lg flex items-center justify-center overflow-hidden"
+                      className="bg-[#F7FAF8] border border-[#D8D8D8] rounded-none flex items-center justify-center overflow-hidden"
                     >
                       <img
                         src={newPartner.logoUrl}
@@ -649,27 +643,27 @@ export default function AdminUniversalContentEditor() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Official Website URL
                   </label>
                   <input
                     type="text"
                     value={newPartner.websiteUrl || ''}
                     onChange={(e) => setNewPartner({ ...newPartner, websiteUrl: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                     placeholder="https://example.com"
                   />
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Collaboration Footer Text
                   </label>
                   <input
                     type="text"
                     value={newPartner.collabText || ''}
                     onChange={(e) => setNewPartner({ ...newPartner, collabText: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                     placeholder="Active Portfolio Collaboration • Verified Partner"
                   />
                 </div>
@@ -678,7 +672,7 @@ export default function AdminUniversalContentEditor() {
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   onClick={() => setShowAddPartner(false)}
-                  className="px-4 py-2 text-sm font-semibold text-[#5B6761] hover:text-[#101513] bg-white border border-[#DEE6E0] rounded-lg"
+                  className="px-4 py-2 text-sm font-semibold text-[#595959] hover:text-[#111111] bg-white border border-[#D8D8D8] rounded-none"
                 >
                   Cancel
                 </button>
@@ -710,7 +704,7 @@ export default function AdminUniversalContentEditor() {
                     setShowAddPartner(false);
                     setEditingPartnerId(null);
                   }}
-                  className="px-5 py-2 text-sm font-semibold text-white bg-[#0D4634] hover:bg-[#2D735A] rounded-lg shadow-2xs"
+                  className="px-5 py-2 text-sm font-semibold text-white bg-[#111111] hover:bg-[#333333] rounded-none shadow-2xs"
                 >
                   {editingPartnerId ? 'Update Partner' : 'Save Partner to List'}
                 </button>
@@ -723,31 +717,31 @@ export default function AdminUniversalContentEditor() {
             {content.partners?.map((partner, index) => (
               <div
                 key={partner.id || index}
-                className="bg-white border border-[#DEE6E0] rounded-xl p-5 flex flex-col justify-between shadow-2xs hover:shadow-xs transition"
+                className="bg-white border border-[#D8D8D8] rounded-none p-5 flex flex-col justify-between shadow-2xs hover:shadow-xs transition"
               >
                 <div>
-                  <div className="h-16 bg-[#F8FAFC] border border-[#E2E8F0] rounded-lg flex items-center justify-center p-3 mb-3">
+                  <div className="h-16 bg-[#F8FAFC] border border-[#E2E8F0] rounded-none flex items-center justify-center p-3 mb-3">
                     <img
                       src={partner.logoUrl}
                       alt={partner.name}
                       className="max-h-10 max-w-full object-contain"
                     />
                   </div>
-                  <span className="inline-block px-2 py-0.5 rounded text-[11px] font-bold bg-[#E3AB72]/15 text-[#9A5B20] border border-[#E3AB72]/30 mb-2">
+                  <span className="inline-block px-2 py-0.5 rounded-none text-[11px] font-bold bg-[#555555]/15 text-[#4D4D4D] border border-[#555555]/30 mb-2">
                     {partner.category}
                   </span>
-                  <h3 className="text-base font-bold text-[#101513] mb-1">{partner.name}</h3>
-                  <p className="text-xs text-[#5B6761] line-clamp-3 mb-3">{partner.description}</p>
+                  <h3 className="text-base font-bold text-[#111111] mb-1">{partner.name}</h3>
+                  <p className="text-xs text-[#595959] line-clamp-3 mb-3">{partner.description}</p>
                 </div>
 
                 <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-between">
-                  <span className="text-[11px] font-medium text-[#5B6761]">
+                  <span className="text-[11px] font-medium text-[#595959]">
                     {partner.websiteUrl && partner.websiteUrl !== '#' ? (
                       <a
                         href={partner.websiteUrl}
                         target="_blank"
                         rel="noreferrer"
-                        className="text-[#0D4634] hover:underline"
+                        className="text-[#111111] hover:underline"
                       >
                         Visit Site &rarr;
                       </a>
@@ -763,7 +757,7 @@ export default function AdminUniversalContentEditor() {
                         setEditingPartnerId(partner.id);
                         setShowAddPartner(true);
                       }}
-                      className="p-1.5 text-[#5B6761] hover:text-[#0D4634] hover:bg-[#F1F5F9] rounded-md transition"
+                      className="p-1.5 text-[#595959] hover:text-[#111111] hover:bg-[#F1F5F9] rounded-none transition"
                       title="Edit Partner"
                     >
                       <Edit3 className="w-4 h-4" />
@@ -777,7 +771,7 @@ export default function AdminUniversalContentEditor() {
                           });
                         }
                       }}
-                      className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-md transition"
+                      className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-none transition"
                       title="Delete Partner"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -795,14 +789,14 @@ export default function AdminUniversalContentEditor() {
           ======================================================== */}
       {activeTab === 'industries' && (
         <div className="space-y-6">
-          <div className="flex items-center justify-between bg-white p-6 rounded-xl border border-[#DEE6E0] shadow-2xs">
+          <div className="flex items-center justify-between bg-white p-6 rounded-none border border-[#D8D8D8] shadow-2xs">
             <div>
-              <h2 className="text-lg font-bold text-[#101513] flex items-center gap-2">
-                <Building className="w-5 h-5 text-[#0D4634]" />
+              <h2 className="text-lg font-bold text-[#111111] flex items-center gap-2">
+                <Building className="w-5 h-5 text-[#111111]" />
                 Industry Sectors ({content.industriesList?.length || 0})
               </h2>
-              <p className="text-sm text-[#5B6761] mt-0.5">
-                Specialized domain vertical solutions displayed on <code className="text-xs bg-[#F1F5F9] px-1 py-0.5 rounded">/industries</code> (Hotels, Hospitals, Contractors, etc.).
+              <p className="text-sm text-[#595959] mt-0.5">
+                Specialized domain vertical solutions displayed on <code className="text-xs bg-[#F1F5F9] px-1 py-0.5 rounded-none">/industries</code> (Hotels, Hospitals, Contractors, etc.).
               </p>
             </div>
 
@@ -822,7 +816,7 @@ export default function AdminUniversalContentEditor() {
                   isPublished: true,
                 });
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#0D4634] hover:bg-[#2D735A] rounded-lg transition shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#111111] hover:bg-[#333333] rounded-none transition shadow-2xs"
             >
               <Plus className="w-4 h-4" />
               <span>Add Industry</span>
@@ -831,14 +825,14 @@ export default function AdminUniversalContentEditor() {
 
           {/* Add / Edit Industry Modal */}
           {showAddIndustry && (
-            <div className="bg-[#FCFCFE] p-6 rounded-xl border-2 border-[#E3AB72] shadow-md space-y-4">
-              <div className="flex items-center justify-between border-b border-[#DEE6E0] pb-3">
-                <h3 className="text-base font-bold text-[#101513]">
+            <div className="bg-[#FCFCFE] p-6 rounded-none border-2 border-[#555555] shadow-none space-y-4">
+              <div className="flex items-center justify-between border-b border-[#D8D8D8] pb-3">
+                <h3 className="text-base font-bold text-[#111111]">
                   {editingIndustryId ? 'Edit Industry Sector' : 'Add New Industry Sector'}
                 </h3>
                 <button
                   onClick={() => setShowAddIndustry(false)}
-                  className="text-xs font-bold text-[#5B6761] hover:text-[#101513]"
+                  className="text-xs font-bold text-[#595959] hover:text-[#111111]"
                 >
                   Cancel
                 </button>
@@ -846,44 +840,44 @@ export default function AdminUniversalContentEditor() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Industry Sector Title
                   </label>
                   <input
                     type="text"
                     value={newIndustry.name || ''}
                     onChange={(e) => setNewIndustry({ ...newIndustry, name: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                     placeholder="Hotels, Resorts & Guesthouses"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Category Tag (e.g. Hospitality, Healthcare, Construction)
                   </label>
                   <input
                     type="text"
                     value={newIndustry.category || ''}
                     onChange={(e) => setNewIndustry({ ...newIndustry, category: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                   />
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Description Paragraph
                   </label>
                   <textarea
                     rows={2}
                     value={newIndustry.description || ''}
                     onChange={(e) => setNewIndustry({ ...newIndustry, description: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Cover Photo URL or Upload
                   </label>
                   <div className="flex gap-2">
@@ -891,10 +885,10 @@ export default function AdminUniversalContentEditor() {
                       type="text"
                       value={newIndustry.imageUrl || ''}
                       onChange={(e) => setNewIndustry({ ...newIndustry, imageUrl: e.target.value })}
-                      className="flex-1 px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                      className="flex-1 px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                     />
-                    <label className="px-3 py-2 bg-white border border-[#DEE6E0] rounded-lg cursor-pointer hover:bg-[#F1F5F9] text-xs font-bold flex items-center gap-1">
-                      <Upload className="w-3.5 h-3.5 text-[#0D4634]" />
+                    <label className="px-3 py-2 bg-white border border-[#D8D8D8] rounded-none cursor-pointer hover:bg-[#F1F5F9] text-xs font-bold flex items-center gap-1">
+                      <Upload className="w-3.5 h-3.5 text-[#111111]" />
                       <span>Upload</span>
                       <input
                         type="file"
@@ -913,7 +907,7 @@ export default function AdminUniversalContentEditor() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     CTA Button Label & URL
                   </label>
                   <div className="flex gap-2">
@@ -921,19 +915,19 @@ export default function AdminUniversalContentEditor() {
                       type="text"
                       value={newIndustry.ctaLabel || 'Consult Specialist'}
                       onChange={(e) => setNewIndustry({ ...newIndustry, ctaLabel: e.target.value })}
-                      className="w-1/2 px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                      className="w-1/2 px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                     />
                     <input
                       type="text"
                       value={newIndustry.ctaUrl || '/contact_us/'}
                       onChange={(e) => setNewIndustry({ ...newIndustry, ctaUrl: e.target.value })}
-                      className="w-1/2 px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                      className="w-1/2 px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                     />
                   </div>
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Bullet Points (Enter one per line)
                   </label>
                   <textarea
@@ -945,7 +939,7 @@ export default function AdminUniversalContentEditor() {
                         bullets: e.target.value.split('\n').filter((l) => l.trim().length > 0),
                       })
                     }
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white font-mono text-xs"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white font-mono text-xs"
                     placeholder="Direct booking engines and front-desk reservation management&#10;Restaurant & bar POS linked directly to room folio"
                   />
                 </div>
@@ -954,7 +948,7 @@ export default function AdminUniversalContentEditor() {
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   onClick={() => setShowAddIndustry(false)}
-                  className="px-4 py-2 text-sm font-semibold text-[#5B6761] hover:text-[#101513] bg-white border border-[#DEE6E0] rounded-lg"
+                  className="px-4 py-2 text-sm font-semibold text-[#595959] hover:text-[#111111] bg-white border border-[#D8D8D8] rounded-none"
                 >
                   Cancel
                 </button>
@@ -987,7 +981,7 @@ export default function AdminUniversalContentEditor() {
                     setShowAddIndustry(false);
                     setEditingIndustryId(null);
                   }}
-                  className="px-5 py-2 text-sm font-semibold text-white bg-[#0D4634] hover:bg-[#2D735A] rounded-lg shadow-2xs"
+                  className="px-5 py-2 text-sm font-semibold text-white bg-[#111111] hover:bg-[#333333] rounded-none shadow-2xs"
                 >
                   {editingIndustryId ? 'Update Sector' : 'Save Sector'}
                 </button>
@@ -1000,20 +994,20 @@ export default function AdminUniversalContentEditor() {
             {content.industriesList?.map((ind, idx) => (
               <div
                 key={ind.id || idx}
-                className="bg-white border border-[#DEE6E0] rounded-xl p-5 flex flex-col justify-between shadow-2xs"
+                className="bg-white border border-[#D8D8D8] rounded-none p-5 flex flex-col justify-between shadow-2xs"
               >
                 <div>
                   {ind.imageUrl && (
-                    <div className="h-32 rounded-lg overflow-hidden mb-3 border border-[#DEE6E0]">
+                    <div className="h-32 rounded-none overflow-hidden mb-3 border border-[#D8D8D8]">
                       <img src={ind.imageUrl} alt={ind.name} className="w-full h-full object-cover" />
                     </div>
                   )}
-                  <span className="text-[11px] font-bold text-[#101513] uppercase tracking-wider block mb-1">
+                  <span className="text-[11px] font-bold text-[#111111] uppercase tracking-wider block mb-1">
                     {ind.category}
                   </span>
-                  <h3 className="text-base font-bold text-[#101513] mb-2">{ind.name}</h3>
-                  <p className="text-xs text-[#5B6761] mb-3">{ind.description}</p>
-                  <ul className="text-xs text-[#5B6761] space-y-1 mb-4 list-disc pl-4">
+                  <h3 className="text-base font-bold text-[#111111] mb-2">{ind.name}</h3>
+                  <p className="text-xs text-[#595959] mb-3">{ind.description}</p>
+                  <ul className="text-xs text-[#595959] space-y-1 mb-4 list-disc pl-4">
                     {ind.bullets?.map((b, bIdx) => (
                       <li key={bIdx}>{b}</li>
                     ))}
@@ -1021,7 +1015,7 @@ export default function AdminUniversalContentEditor() {
                 </div>
 
                 <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#0D4634]">
+                  <span className="text-xs font-semibold text-[#111111]">
                     CTA: {ind.ctaLabel}
                   </span>
 
@@ -1032,7 +1026,7 @@ export default function AdminUniversalContentEditor() {
                         setEditingIndustryId(ind.id);
                         setShowAddIndustry(true);
                       }}
-                      className="p-1.5 text-[#5B6761] hover:text-[#0D4634] hover:bg-[#F1F5F9] rounded-md transition"
+                      className="p-1.5 text-[#595959] hover:text-[#111111] hover:bg-[#F1F5F9] rounded-none transition"
                     >
                       <Edit3 className="w-4 h-4" />
                     </button>
@@ -1045,7 +1039,7 @@ export default function AdminUniversalContentEditor() {
                           });
                         }
                       }}
-                      className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-md transition"
+                      className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-none transition"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -1062,14 +1056,14 @@ export default function AdminUniversalContentEditor() {
           ======================================================== */}
       {activeTab === 'services' && (
         <div className="space-y-6">
-          <div className="flex items-center justify-between bg-white p-6 rounded-xl border border-[#DEE6E0] shadow-2xs">
+          <div className="flex items-center justify-between bg-white p-6 rounded-none border border-[#D8D8D8] shadow-2xs">
             <div>
-              <h2 className="text-lg font-bold text-[#101513] flex items-center gap-2">
-                <Cpu className="w-5 h-5 text-[#0D4634]" />
+              <h2 className="text-lg font-bold text-[#111111] flex items-center gap-2">
+                <Cpu className="w-5 h-5 text-[#111111]" />
                 Services & Core Solutions ({content.servicesList?.length || 0})
               </h2>
-              <p className="text-sm text-[#5B6761] mt-0.5">
-                Manage all technological service offerings, engineering capabilities, and AI systems on <code className="text-xs bg-[#F1F5F9] px-1 py-0.5 rounded">/services</code>.
+              <p className="text-sm text-[#595959] mt-0.5">
+                Manage all technological service offerings, engineering capabilities, and AI systems on <code className="text-xs bg-[#F1F5F9] px-1 py-0.5 rounded-none">/services</code>.
               </p>
             </div>
 
@@ -1089,7 +1083,7 @@ export default function AdminUniversalContentEditor() {
                   isPublished: true,
                 });
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#0D4634] hover:bg-[#2D735A] rounded-lg transition shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#111111] hover:bg-[#333333] rounded-none transition shadow-2xs"
             >
               <Plus className="w-4 h-4" />
               <span>Add Service</span>
@@ -1098,14 +1092,14 @@ export default function AdminUniversalContentEditor() {
 
           {/* Add / Edit Service Modal */}
           {showAddService && (
-            <div className="bg-[#FCFCFE] p-6 rounded-xl border-2 border-[#E3AB72] shadow-md space-y-4">
-              <div className="flex items-center justify-between border-b border-[#DEE6E0] pb-3">
-                <h3 className="text-base font-bold text-[#101513]">
+            <div className="bg-[#FCFCFE] p-6 rounded-none border-2 border-[#555555] shadow-none space-y-4">
+              <div className="flex items-center justify-between border-b border-[#D8D8D8] pb-3">
+                <h3 className="text-base font-bold text-[#111111]">
                   {editingServiceId ? 'Edit Service Capability' : 'Add New Service Capability'}
                 </h3>
                 <button
                   onClick={() => setShowAddService(false)}
-                  className="text-xs font-bold text-[#5B6761] hover:text-[#101513]"
+                  className="text-xs font-bold text-[#595959] hover:text-[#111111]"
                 >
                   Cancel
                 </button>
@@ -1113,44 +1107,44 @@ export default function AdminUniversalContentEditor() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Service Title
                   </label>
                   <input
                     type="text"
                     value={newService.title || ''}
                     onChange={(e) => setNewService({ ...newService, title: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                     placeholder="AI Estimator & Quantity Extraction"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Category Tag
                   </label>
                   <input
                     type="text"
                     value={newService.category || ''}
                     onChange={(e) => setNewService({ ...newService, category: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                   />
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Description
                   </label>
                   <textarea
                     rows={2}
                     value={newService.description || ''}
                     onChange={(e) => setNewService({ ...newService, description: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Graphic / Photo URL or Upload
                   </label>
                   <div className="flex gap-2">
@@ -1158,10 +1152,10 @@ export default function AdminUniversalContentEditor() {
                       type="text"
                       value={newService.imageUrl || ''}
                       onChange={(e) => setNewService({ ...newService, imageUrl: e.target.value })}
-                      className="flex-1 px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                      className="flex-1 px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                     />
-                    <label className="px-3 py-2 bg-white border border-[#DEE6E0] rounded-lg cursor-pointer hover:bg-[#F1F5F9] text-xs font-bold flex items-center gap-1">
-                      <Upload className="w-3.5 h-3.5 text-[#0D4634]" />
+                    <label className="px-3 py-2 bg-white border border-[#D8D8D8] rounded-none cursor-pointer hover:bg-[#F1F5F9] text-xs font-bold flex items-center gap-1">
+                      <Upload className="w-3.5 h-3.5 text-[#111111]" />
                       <span>Upload</span>
                       <input
                         type="file"
@@ -1180,7 +1174,7 @@ export default function AdminUniversalContentEditor() {
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     CTA Button Label & URL
                   </label>
                   <div className="flex gap-2">
@@ -1188,19 +1182,19 @@ export default function AdminUniversalContentEditor() {
                       type="text"
                       value={newService.ctaLabel || 'Learn More'}
                       onChange={(e) => setNewService({ ...newService, ctaLabel: e.target.value })}
-                      className="w-1/2 px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                      className="w-1/2 px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                     />
                     <input
                       type="text"
                       value={newService.ctaUrl || '/contact_us/'}
                       onChange={(e) => setNewService({ ...newService, ctaUrl: e.target.value })}
-                      className="w-1/2 px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                      className="w-1/2 px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                     />
                   </div>
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Capabilities / Highlights (One per line)
                   </label>
                   <textarea
@@ -1212,7 +1206,7 @@ export default function AdminUniversalContentEditor() {
                         bullets: e.target.value.split('\n').filter((l) => l.trim().length > 0),
                       })
                     }
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white font-mono text-xs"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white font-mono text-xs"
                   />
                 </div>
               </div>
@@ -1220,7 +1214,7 @@ export default function AdminUniversalContentEditor() {
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   onClick={() => setShowAddService(false)}
-                  className="px-4 py-2 text-sm font-semibold text-[#5B6761] hover:text-[#101513] bg-white border border-[#DEE6E0] rounded-lg"
+                  className="px-4 py-2 text-sm font-semibold text-[#595959] hover:text-[#111111] bg-white border border-[#D8D8D8] rounded-none"
                 >
                   Cancel
                 </button>
@@ -1253,7 +1247,7 @@ export default function AdminUniversalContentEditor() {
                     setShowAddService(false);
                     setEditingServiceId(null);
                   }}
-                  className="px-5 py-2 text-sm font-semibold text-white bg-[#0D4634] hover:bg-[#2D735A] rounded-lg shadow-2xs"
+                  className="px-5 py-2 text-sm font-semibold text-white bg-[#111111] hover:bg-[#333333] rounded-none shadow-2xs"
                 >
                   {editingServiceId ? 'Update Service' : 'Save Service'}
                 </button>
@@ -1266,16 +1260,16 @@ export default function AdminUniversalContentEditor() {
             {content.servicesList?.map((srv, idx) => (
               <div
                 key={srv.id || idx}
-                className="bg-white border border-[#DEE6E0] rounded-xl p-5 flex flex-col justify-between shadow-2xs"
+                className="bg-white border border-[#D8D8D8] rounded-none p-5 flex flex-col justify-between shadow-2xs"
               >
                 <div>
-                  <span className="text-[11px] font-bold text-[#101513] uppercase tracking-wider block mb-1">
+                  <span className="text-[11px] font-bold text-[#111111] uppercase tracking-wider block mb-1">
                     {srv.category}
                   </span>
-                  <h3 className="text-base font-bold text-[#101513] mb-2">{srv.title}</h3>
-                  <p className="text-xs text-[#5B6761] mb-3">{srv.description}</p>
+                  <h3 className="text-base font-bold text-[#111111] mb-2">{srv.title}</h3>
+                  <p className="text-xs text-[#595959] mb-3">{srv.description}</p>
                   {srv.bullets && srv.bullets.length > 0 && (
-                    <ul className="text-xs text-[#5B6761] space-y-1 mb-4 list-disc pl-4">
+                    <ul className="text-xs text-[#595959] space-y-1 mb-4 list-disc pl-4">
                       {srv.bullets.map((b, bIdx) => (
                         <li key={bIdx}>{b}</li>
                       ))}
@@ -1284,7 +1278,7 @@ export default function AdminUniversalContentEditor() {
                 </div>
 
                 <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-between">
-                  <span className="text-xs font-semibold text-[#0D4634]">{srv.ctaLabel}</span>
+                  <span className="text-xs font-semibold text-[#111111]">{srv.ctaLabel}</span>
 
                   <div className="flex items-center gap-2">
                     <button
@@ -1293,7 +1287,7 @@ export default function AdminUniversalContentEditor() {
                         setEditingServiceId(srv.id);
                         setShowAddService(true);
                       }}
-                      className="p-1.5 text-[#5B6761] hover:text-[#0D4634] hover:bg-[#F1F5F9] rounded-md transition"
+                      className="p-1.5 text-[#595959] hover:text-[#111111] hover:bg-[#F1F5F9] rounded-none transition"
                     >
                       <Edit3 className="w-4 h-4" />
                     </button>
@@ -1306,7 +1300,7 @@ export default function AdminUniversalContentEditor() {
                           });
                         }
                       }}
-                      className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-md transition"
+                      className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-none transition"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -1323,14 +1317,14 @@ export default function AdminUniversalContentEditor() {
           ======================================================== */}
       {activeTab === 'insights' && (
         <div className="space-y-6">
-          <div className="flex items-center justify-between bg-white p-6 rounded-xl border border-[#DEE6E0] shadow-2xs">
+          <div className="flex items-center justify-between bg-white p-6 rounded-none border border-[#D8D8D8] shadow-2xs">
             <div>
-              <h2 className="text-lg font-bold text-[#101513] flex items-center gap-2">
-                <Lightbulb className="w-5 h-5 text-[#0D4634]" />
+              <h2 className="text-lg font-bold text-[#111111] flex items-center gap-2">
+                <Lightbulb className="w-5 h-5 text-[#111111]" />
                 Technical Insights & Articles ({content.insightsList?.length || 0})
               </h2>
-              <p className="text-sm text-[#5B6761] mt-0.5">
-                Perspectives, AI research, and architecture breakdowns published on <code className="text-xs bg-[#F1F5F9] px-1 py-0.5 rounded">/insight</code>.
+              <p className="text-sm text-[#595959] mt-0.5">
+                Perspectives, AI research, and architecture breakdowns published on <code className="text-xs bg-[#F1F5F9] px-1 py-0.5 rounded-none">/insight</code>.
               </p>
             </div>
 
@@ -1349,7 +1343,7 @@ export default function AdminUniversalContentEditor() {
                   isPublished: true,
                 });
               }}
-              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#0D4634] hover:bg-[#2D735A] rounded-lg transition shadow-2xs"
+              className="inline-flex items-center gap-1.5 px-4 py-2 text-sm font-semibold text-white bg-[#111111] hover:bg-[#333333] rounded-none transition shadow-2xs"
             >
               <Plus className="w-4 h-4" />
               <span>Add Insight</span>
@@ -1358,14 +1352,14 @@ export default function AdminUniversalContentEditor() {
 
           {/* Add / Edit Insight Modal */}
           {showAddInsight && (
-            <div className="bg-[#FCFCFE] p-6 rounded-xl border-2 border-[#E3AB72] shadow-md space-y-4">
-              <div className="flex items-center justify-between border-b border-[#DEE6E0] pb-3">
-                <h3 className="text-base font-bold text-[#101513]">
+            <div className="bg-[#FCFCFE] p-6 rounded-none border-2 border-[#555555] shadow-none space-y-4">
+              <div className="flex items-center justify-between border-b border-[#D8D8D8] pb-3">
+                <h3 className="text-base font-bold text-[#111111]">
                   {editingInsightId ? 'Edit Insight Article' : 'Publish New Insight Article'}
                 </h3>
                 <button
                   onClick={() => setShowAddInsight(false)}
-                  className="text-xs font-bold text-[#5B6761] hover:text-[#101513]"
+                  className="text-xs font-bold text-[#595959] hover:text-[#111111]"
                 >
                   Cancel
                 </button>
@@ -1373,7 +1367,7 @@ export default function AdminUniversalContentEditor() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Article Title
                   </label>
                   <input
@@ -1384,60 +1378,60 @@ export default function AdminUniversalContentEditor() {
                       const slug = title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
                       setNewInsight({ ...newInsight, title, slug: newInsight.slug || slug });
                     }}
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     URL Slug
                   </label>
                   <input
                     type="text"
                     value={newInsight.slug || ''}
                     onChange={(e) => setNewInsight({ ...newInsight, slug: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Category Tag
                   </label>
                   <input
                     type="text"
                     value={newInsight.category || ''}
                     onChange={(e) => setNewInsight({ ...newInsight, category: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Publication Date
                   </label>
                   <input
                     type="text"
                     value={newInsight.date || ''}
                     onChange={(e) => setNewInsight({ ...newInsight, date: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                   />
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Excerpt / Executive Summary
                   </label>
                   <textarea
                     rows={2}
                     value={newInsight.excerpt || ''}
                     onChange={(e) => setNewInsight({ ...newInsight, excerpt: e.target.value })}
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                   />
                 </div>
 
                 <div className="md:col-span-2">
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Cover Illustration / Diagram URL
                   </label>
                   <div className="flex gap-2">
@@ -1445,10 +1439,10 @@ export default function AdminUniversalContentEditor() {
                       type="text"
                       value={newInsight.coverImage || ''}
                       onChange={(e) => setNewInsight({ ...newInsight, coverImage: e.target.value })}
-                      className="flex-1 px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                      className="flex-1 px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                     />
-                    <label className="px-3 py-2 bg-white border border-[#DEE6E0] rounded-lg cursor-pointer hover:bg-[#F1F5F9] text-xs font-bold flex items-center gap-1">
-                      <Upload className="w-3.5 h-3.5 text-[#0D4634]" />
+                    <label className="px-3 py-2 bg-white border border-[#D8D8D8] rounded-none cursor-pointer hover:bg-[#F1F5F9] text-xs font-bold flex items-center gap-1">
+                      <Upload className="w-3.5 h-3.5 text-[#111111]" />
                       <span>Upload</span>
                       <input
                         type="file"
@@ -1470,7 +1464,7 @@ export default function AdminUniversalContentEditor() {
               <div className="flex justify-end gap-2 pt-2">
                 <button
                   onClick={() => setShowAddInsight(false)}
-                  className="px-4 py-2 text-sm font-semibold text-[#5B6761] hover:text-[#101513] bg-white border border-[#DEE6E0] rounded-lg"
+                  className="px-4 py-2 text-sm font-semibold text-[#595959] hover:text-[#111111] bg-white border border-[#D8D8D8] rounded-none"
                 >
                   Cancel
                 </button>
@@ -1502,7 +1496,7 @@ export default function AdminUniversalContentEditor() {
                     setShowAddInsight(false);
                     setEditingInsightId(null);
                   }}
-                  className="px-5 py-2 text-sm font-semibold text-white bg-[#0D4634] hover:bg-[#2D735A] rounded-lg shadow-2xs"
+                  className="px-5 py-2 text-sm font-semibold text-white bg-[#111111] hover:bg-[#333333] rounded-none shadow-2xs"
                 >
                   {editingInsightId ? 'Update Insight' : 'Save Insight'}
                 </button>
@@ -1515,22 +1509,22 @@ export default function AdminUniversalContentEditor() {
             {content.insightsList?.map((ins, idx) => (
               <div
                 key={ins.id || idx}
-                className="bg-white border border-[#DEE6E0] rounded-xl p-5 flex flex-col justify-between shadow-2xs"
+                className="bg-white border border-[#D8D8D8] rounded-none p-5 flex flex-col justify-between shadow-2xs"
               >
                 <div>
-                  <div className="h-28 bg-[#F8FAFC] border border-[#DEE6E0] rounded-lg flex items-center justify-center overflow-hidden mb-3">
+                  <div className="h-28 bg-[#F8FAFC] border border-[#D8D8D8] rounded-none flex items-center justify-center overflow-hidden mb-3">
                     <img src={ins.coverImage} alt={ins.title} className="w-full h-full object-cover" />
                   </div>
-                  <div className="flex items-center justify-between text-[11px] text-[#5B6761] mb-1">
-                    <span className="font-bold text-[#9A5B20]">{ins.category}</span>
+                  <div className="flex items-center justify-between text-[11px] text-[#595959] mb-1">
+                    <span className="font-bold text-[#4D4D4D]">{ins.category}</span>
                     <span>{ins.date}</span>
                   </div>
-                  <h3 className="text-sm font-bold text-[#101513] mb-2">{ins.title}</h3>
-                  <p className="text-xs text-[#5B6761] line-clamp-3 mb-3">{ins.excerpt}</p>
+                  <h3 className="text-sm font-bold text-[#111111] mb-2">{ins.title}</h3>
+                  <p className="text-xs text-[#595959] line-clamp-3 mb-3">{ins.excerpt}</p>
                 </div>
 
                 <div className="pt-3 border-t border-[#F1F5F9] flex items-center justify-between">
-                  <span className="text-xs text-[#0D4634] font-medium font-mono">/{ins.slug}/</span>
+                  <span className="text-xs text-[#111111] font-medium font-mono">/{ins.slug}/</span>
 
                   <div className="flex items-center gap-2">
                     <button
@@ -1539,7 +1533,7 @@ export default function AdminUniversalContentEditor() {
                         setEditingInsightId(ins.id);
                         setShowAddInsight(true);
                       }}
-                      className="p-1.5 text-[#5B6761] hover:text-[#0D4634] hover:bg-[#F1F5F9] rounded-md transition"
+                      className="p-1.5 text-[#595959] hover:text-[#111111] hover:bg-[#F1F5F9] rounded-none transition"
                     >
                       <Edit3 className="w-4 h-4" />
                     </button>
@@ -1552,7 +1546,7 @@ export default function AdminUniversalContentEditor() {
                           });
                         }
                       }}
-                      className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-md transition"
+                      className="p-1.5 text-red-500 hover:text-red-700 hover:bg-red-50 rounded-none transition"
                     >
                       <Trash2 className="w-4 h-4" />
                     </button>
@@ -1570,7 +1564,7 @@ export default function AdminUniversalContentEditor() {
       {activeTab === 'pages' && (
         <div className="space-y-6">
           {/* Sub Navigation Bar for Pages */}
-          <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#DEE6E0]">
+          <div className="flex items-center gap-2 overflow-x-auto pb-2 border-b border-[#D8D8D8]">
             {[
               { id: 'about', label: 'About Us' },
               { id: 'contact', label: 'Contact Us' },
@@ -1582,10 +1576,10 @@ export default function AdminUniversalContentEditor() {
               <button
                 key={p.id}
                 onClick={() => setSelectedPage(p.id as any)}
-                className={`px-3 py-1.5 text-xs font-bold rounded-md transition ${
+                className={`px-3 py-1.5 text-xs font-bold rounded-none transition ${
                   selectedPage === p.id
-                    ? 'bg-[#E3AB72]/20 text-[#9A5B20] border border-[#E3AB72]'
-                    : 'text-[#5B6761] hover:text-[#101513] bg-white border border-[#DEE6E0]'
+                    ? 'bg-[#555555]/20 text-[#4D4D4D] border border-[#555555]'
+                    : 'text-[#595959] hover:text-[#111111] bg-white border border-[#D8D8D8]'
                 }`}
               >
                 {p.label}
@@ -1595,11 +1589,11 @@ export default function AdminUniversalContentEditor() {
 
           {/* Subpage: ABOUT US */}
           {selectedPage === 'about' && (
-            <div className="bg-white p-6 rounded-xl border border-[#DEE6E0] shadow-2xs space-y-4">
-              <h2 className="text-lg font-bold text-[#101513]">About Us Page Content (/about_us)</h2>
+            <div className="bg-white p-6 rounded-none border border-[#D8D8D8] shadow-2xs space-y-4">
+              <h2 className="text-lg font-bold text-[#111111]">About Us Page Content (/about_us)</h2>
 
               <div>
-                <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                   Main Hero Title (H1)
                 </label>
                 <input
@@ -1614,12 +1608,12 @@ export default function AdminUniversalContentEditor() {
                       },
                     })
                   }
-                  className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                  className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                   Story Narrative Paragraph 1
                 </label>
                 <textarea
@@ -1634,13 +1628,13 @@ export default function AdminUniversalContentEditor() {
                       },
                     })
                   }
-                  className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                  className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                 />
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Our Mission Statement
                   </label>
                   <textarea
@@ -1655,12 +1649,12 @@ export default function AdminUniversalContentEditor() {
                         },
                       })
                     }
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Our Vision Statement
                   </label>
                   <textarea
@@ -1675,7 +1669,7 @@ export default function AdminUniversalContentEditor() {
                         },
                       })
                     }
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                   />
                 </div>
               </div>
@@ -1684,12 +1678,12 @@ export default function AdminUniversalContentEditor() {
 
           {/* Subpage: CONTACT US */}
           {selectedPage === 'contact' && (
-            <div className="bg-white p-6 rounded-xl border border-[#DEE6E0] shadow-2xs space-y-4">
-              <h2 className="text-lg font-bold text-[#101513]">Contact Us Page & Direct Channels (/contact_us)</h2>
+            <div className="bg-white p-6 rounded-none border border-[#D8D8D8] shadow-2xs space-y-4">
+              <h2 className="text-lg font-bold text-[#111111]">Contact Us Page & Direct Channels (/contact_us)</h2>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Contact Headline (H1)
                   </label>
                   <input
@@ -1704,12 +1698,12 @@ export default function AdminUniversalContentEditor() {
                         },
                       })
                     }
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Office Location / Address
                   </label>
                   <input
@@ -1725,12 +1719,12 @@ export default function AdminUniversalContentEditor() {
                         },
                       })
                     }
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Office Phone Number
                   </label>
                   <input
@@ -1742,12 +1736,12 @@ export default function AdminUniversalContentEditor() {
                         siteInfo: { ...content.siteInfo, phone: e.target.value },
                       })
                     }
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Company Email
                   </label>
                   <input
@@ -1759,7 +1753,7 @@ export default function AdminUniversalContentEditor() {
                         siteInfo: { ...content.siteInfo, email: e.target.value },
                       })
                     }
-                    className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                    className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                   />
                 </div>
               </div>
@@ -1768,11 +1762,11 @@ export default function AdminUniversalContentEditor() {
 
           {/* Subpage: HOMEPAGE */}
           {selectedPage === 'home' && (
-            <div className="bg-white p-6 rounded-xl border border-[#DEE6E0] shadow-2xs space-y-4">
-              <h2 className="text-lg font-bold text-[#101513]">Homepage Hero & Impact Metrics (/)</h2>
+            <div className="bg-white p-6 rounded-none border border-[#D8D8D8] shadow-2xs space-y-4">
+              <h2 className="text-lg font-bold text-[#111111]">Homepage Hero & Impact Metrics (/)</h2>
 
               <div>
-                <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                   Hero Headline (H1)
                 </label>
                 <input
@@ -1787,12 +1781,12 @@ export default function AdminUniversalContentEditor() {
                       },
                     })
                   }
-                  className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                  className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                   Hero Subtitle Paragraph
                 </label>
                 <textarea
@@ -1807,13 +1801,13 @@ export default function AdminUniversalContentEditor() {
                       },
                     })
                   }
-                  className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                  className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                 />
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-[#DEE6E0]">
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-4 border-t border-[#D8D8D8]">
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Stat 1 (Value & Label)
                   </label>
                   <input
@@ -1828,7 +1822,7 @@ export default function AdminUniversalContentEditor() {
                         },
                       })
                     }
-                    className="w-full px-3 py-1.5 text-sm font-bold border border-[#DEE6E0] rounded-lg mb-1"
+                    className="w-full px-3 py-1.5 text-sm font-bold border border-[#D8D8D8] rounded-none mb-1"
                   />
                   <input
                     type="text"
@@ -1842,12 +1836,12 @@ export default function AdminUniversalContentEditor() {
                         },
                       })
                     }
-                    className="w-full px-3 py-1.5 text-xs border border-[#DEE6E0] rounded-lg"
+                    className="w-full px-3 py-1.5 text-xs border border-[#D8D8D8] rounded-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Stat 2 (Value & Label)
                   </label>
                   <input
@@ -1862,7 +1856,7 @@ export default function AdminUniversalContentEditor() {
                         },
                       })
                     }
-                    className="w-full px-3 py-1.5 text-sm font-bold border border-[#DEE6E0] rounded-lg mb-1"
+                    className="w-full px-3 py-1.5 text-sm font-bold border border-[#D8D8D8] rounded-none mb-1"
                   />
                   <input
                     type="text"
@@ -1876,12 +1870,12 @@ export default function AdminUniversalContentEditor() {
                         },
                       })
                     }
-                    className="w-full px-3 py-1.5 text-xs border border-[#DEE6E0] rounded-lg"
+                    className="w-full px-3 py-1.5 text-xs border border-[#D8D8D8] rounded-none"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                  <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                     Stat 3 (Value & Label)
                   </label>
                   <input
@@ -1896,7 +1890,7 @@ export default function AdminUniversalContentEditor() {
                         },
                       })
                     }
-                    className="w-full px-3 py-1.5 text-sm font-bold border border-[#DEE6E0] rounded-lg mb-1"
+                    className="w-full px-3 py-1.5 text-sm font-bold border border-[#D8D8D8] rounded-none mb-1"
                   />
                   <input
                     type="text"
@@ -1910,7 +1904,7 @@ export default function AdminUniversalContentEditor() {
                         },
                       })
                     }
-                    className="w-full px-3 py-1.5 text-xs border border-[#DEE6E0] rounded-lg"
+                    className="w-full px-3 py-1.5 text-xs border border-[#D8D8D8] rounded-none"
                   />
                 </div>
               </div>
@@ -1919,10 +1913,10 @@ export default function AdminUniversalContentEditor() {
 
           {/* Subpages: Products / Services / Ventures */}
           {(selectedPage === 'products' || selectedPage === 'services' || selectedPage === 'ventures') && (
-            <div className="bg-white p-6 rounded-xl border border-[#DEE6E0] shadow-2xs space-y-4">
-              <h2 className="text-lg font-bold text-[#101513] capitalize">{selectedPage} Page Headers</h2>
+            <div className="bg-white p-6 rounded-none border border-[#D8D8D8] shadow-2xs space-y-4">
+              <h2 className="text-lg font-bold text-[#111111] capitalize">{selectedPage} Page Headers</h2>
               <div>
-                <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                   Page Title (H1)
                 </label>
                 <input
@@ -1937,12 +1931,12 @@ export default function AdminUniversalContentEditor() {
                       },
                     })
                   }
-                  className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                  className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                 />
               </div>
 
               <div>
-                <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                   Intro Subtitle
                 </label>
                 <textarea
@@ -1957,7 +1951,7 @@ export default function AdminUniversalContentEditor() {
                       },
                     })
                   }
-                  className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                  className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                 />
               </div>
             </div>
@@ -1970,8 +1964,8 @@ export default function AdminUniversalContentEditor() {
           ======================================================== */}
       {activeTab === 'categories' && (
         <div className="space-y-6">
-          <div className="bg-white p-6 rounded-xl border border-[#DEE6E0] shadow-2xs">
-            <h2 className="text-lg font-bold text-[#101513] mb-4">Core Architectural Pillars</h2>
+          <div className="bg-white p-6 rounded-none border border-[#D8D8D8] shadow-2xs">
+            <h2 className="text-lg font-bold text-[#111111] mb-4">Core Architectural Pillars</h2>
             <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
               <div className="space-y-1">
                 {Object.keys(content.categories || {}).map((catKey) => {
@@ -1980,10 +1974,10 @@ export default function AdminUniversalContentEditor() {
                     <button
                       key={catKey}
                       onClick={() => setSelectedCategory(catKey)}
-                      className={`w-full text-left px-3 py-2 rounded-lg text-xs font-bold transition flex items-center justify-between ${
+                      className={`w-full text-left px-3 py-2 rounded-none text-xs font-bold transition flex items-center justify-between ${
                         selectedCategory === catKey
-                          ? 'bg-[#101513] text-white'
-                          : 'text-[#5B6761] hover:bg-[#F8FAFC]'
+                          ? 'bg-[#111111] text-white'
+                          : 'text-[#595959] hover:bg-[#F8FAFC]'
                       }`}
                     >
                       <span className="truncate">{cat.title}</span>
@@ -1993,11 +1987,11 @@ export default function AdminUniversalContentEditor() {
                 })}
               </div>
 
-              <div className="md:col-span-3 border border-[#DEE6E0] rounded-lg p-5 bg-[#FCFCFE] space-y-4">
+              <div className="md:col-span-3 border border-[#D8D8D8] rounded-none p-5 bg-[#FCFCFE] space-y-4">
                 {content.categories?.[selectedCategory] && (
                   <>
                     <div>
-                      <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                      <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                         Category Title
                       </label>
                       <input
@@ -2015,12 +2009,12 @@ export default function AdminUniversalContentEditor() {
                             },
                           })
                         }
-                        className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                        className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                      <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                         Subtitle
                       </label>
                       <input
@@ -2038,12 +2032,12 @@ export default function AdminUniversalContentEditor() {
                             },
                           })
                         }
-                        className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                        className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                       />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold text-[#101513] uppercase tracking-wider mb-1">
+                      <label className="block text-xs font-bold text-[#111111] uppercase tracking-wider mb-1">
                         Detailed Description
                       </label>
                       <textarea
@@ -2061,7 +2055,7 @@ export default function AdminUniversalContentEditor() {
                             },
                           })
                         }
-                        className="w-full px-3 py-2 text-sm border border-[#DEE6E0] rounded-lg bg-white"
+                        className="w-full px-3 py-2 text-sm border border-[#D8D8D8] rounded-none bg-white"
                       />
                     </div>
                   </>

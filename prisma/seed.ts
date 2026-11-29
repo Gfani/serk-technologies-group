@@ -9,11 +9,14 @@ async function main() {
 
   // 1. Seed Theme Settings
   console.log('1. Seeding default theme tokens...');
-  await prisma.themeSettings.upsert({
-    where: { id: 'default' },
-    update: DEFAULT_THEME,
-    create: DEFAULT_THEME,
-  });
+  const legacyTheme = await prisma.themeSettings.findUnique({ where: { id: 'default' } });
+  if (!legacyTheme) {
+    await prisma.siteSetting.upsert({
+      where: { key: 'theme-settings' },
+      update: {},
+      create: { key: 'theme-settings', value: JSON.stringify(DEFAULT_THEME) },
+    });
+  }
 
   // 2. Seed Default Admin User
   console.log('2. Seeding default admin user...');

@@ -8,14 +8,14 @@
 :root {
   /* Dynamic Active Theme Tokens */
   --serk-theme-bg: #FFFFFF;
-  --serk-theme-card-bg: #FFFFFF;
-  --serk-theme-primary: #0D4634;
-  --serk-theme-secondary: #2D735A;
-  --serk-theme-accent: #E3AB72;
-  --serk-theme-text: #101513;
-  --serk-theme-text-muted: #5B6761;
-  --serk-theme-border: #DEE6E0;
-  --serk-theme-radius: 8px;
+  --serk-theme-card-bg: #F5F5F5;
+  --serk-theme-primary: #111111;
+  --serk-theme-secondary: #333333;
+  --serk-theme-accent: #555555;
+  --serk-theme-text: #111111;
+  --serk-theme-text-muted: #555555;
+  --serk-theme-border: #D8D8D8;
+  --serk-theme-radius: 0px;
 
   /* Core Brand Tokens mapped to theme tokens */
   --serk-ink: var(--serk-theme-text, #101513);
@@ -33,9 +33,9 @@
   --serk-warning: #5B6761;
 
   /* Typography (Preserved exactly) */
-  --serk-font-serif: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --serk-font-sans: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
-  --serk-font-body: 'Lato', 'Poppins', sans-serif;
+  --serk-font-serif: var(--serk-theme-font-heading, Inter), Arial, sans-serif;
+  --serk-font-sans: var(--serk-theme-font-body, Poppins), Arial, sans-serif;
+  --serk-font-body: var(--serk-theme-font-body, Poppins), Arial, sans-serif;
   --serk-font-ethiopic: 'Noto Sans Ethiopic', 'Abyssinica SIL', sans-serif;
 }
 

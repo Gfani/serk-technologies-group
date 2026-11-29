@@ -3,6 +3,14 @@
 @tailwind utilities;
 
 :root {
+  --primary-color: var(--serk-theme-primary);
+  --secondary-color: var(--serk-theme-secondary);
+  --accent-color: var(--serk-theme-accent);
+  --surface-color: var(--serk-theme-bg);
+  --surface-alt-color: var(--serk-theme-card-bg);
+  --border-color: var(--serk-theme-border);
+  --text-color: var(--serk-theme-text);
+  --text-muted-color: var(--serk-theme-text-muted);
   --color-primary: #0D4634;
   --color-secondary: #2D735A;
   --color-accent: #E3AB72;
@@ -11,10 +19,10 @@
   --color-border: #DEE6E0;
   --color-text: #101513;
   --color-text-muted: #5B6761;
-  --font-heading: 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-body: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-heading: var(--serk-theme-font-heading, Inter), Inter, Arial, sans-serif;
+  --font-body: var(--serk-theme-font-body, Poppins), Poppins, Arial, sans-serif;
   --font-content: 'Quicksand', 'Poppins', sans-serif;
-  --border-radius: 8px;
+  --border-radius: var(--serk-theme-radius, 0px);
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
 }

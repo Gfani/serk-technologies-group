@@ -51,15 +51,15 @@ export default function AdminLeadsPage() {
     <div className="space-y-6 max-w-6xl">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#101513]">Inquiry Leads & Demo Requests</h1>
-          <p className="text-xs text-[#5B6761] mt-1">
+          <h1 className="text-2xl font-bold text-[#111111]">Inquiry Leads & Demo Requests</h1>
+          <p className="text-xs text-[#595959] mt-1">
             Review incoming leads, update engagement status, and export to CSV.
           </p>
         </div>
         <a
           href="/api/admin/leads?format=csv"
           download
-          className="px-4 py-2 rounded text-xs font-semibold text-white bg-[#0D4634] hover:bg-[#2D735A] transition-colors flex items-center gap-1.5 self-start sm:self-auto"
+          className="px-4 py-2 rounded-none text-xs font-semibold text-white bg-[#111111] hover:bg-[#333333] transition-colors flex items-center gap-1.5 self-start sm:self-auto"
         >
           <Download className="w-4 h-4" />
           <span>Export All Leads (CSV)</span>
@@ -67,15 +67,15 @@ export default function AdminLeadsPage() {
       </div>
 
       {/* Filter Tabs */}
-      <div className="flex gap-2 border-b border-[#DEE6E0] pb-2">
+      <div className="flex gap-2 border-b border-[#D8D8D8] pb-2">
         {['ALL', 'NEW', 'CONTACTED', 'ARCHIVED'].map((st) => (
           <button
             key={st}
             onClick={() => setFilterStatus(st)}
-            className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors ${
+            className={`px-3 py-1.5 rounded-none text-xs font-semibold transition-colors ${
               filterStatus === st
-                ? 'bg-[#0D4634] text-white'
-                : 'text-[#5B6761] hover:bg-white'
+                ? 'bg-[#111111] text-white'
+                : 'text-[#595959] hover:bg-white'
             }`}
           >
             {st}
@@ -89,17 +89,17 @@ export default function AdminLeadsPage() {
           filtered.map((lead) => (
             <div
               key={lead.id}
-              className="bg-white rounded-xl border border-[#DEE6E0] p-6 shadow-sm hover:border-[#0D4634] transition-all space-y-4"
+              className="bg-white rounded-none border border-[#D8D8D8] p-6 shadow-none hover:border-[#111111] transition-all space-y-4"
             >
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#DEE6E0] pb-3">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#D8D8D8] pb-3">
                 <div>
-                  <h3 className="text-base font-bold text-[#101513]">{lead.fullName}</h3>
-                  <div className="text-xs text-[#0D4634] font-semibold">{lead.service || lead.interest || 'General Inquiry'}</div>
+                  <h3 className="text-base font-bold text-[#111111]">{lead.fullName}</h3>
+                  <div className="text-xs text-[#111111] font-semibold">{lead.service || lead.interest || 'General Inquiry'}</div>
                 </div>
 
                 <div className="flex items-center gap-3">
                   <span
-                    className={`text-[10px] font-bold px-2.5 py-0.5 rounded uppercase tracking-wider ${
+                    className={`text-[10px] font-bold px-2.5 py-0.5 rounded-none uppercase tracking-wider ${
                       lead.status === 'NEW'
                         ? 'bg-blue-50 text-blue-700 border border-blue-200'
                         : lead.status === 'CONTACTED'
@@ -113,7 +113,7 @@ export default function AdminLeadsPage() {
                   <select
                     value={lead.status}
                     onChange={(e) => handleUpdateStatus(lead.id, e.target.value)}
-                    className="px-2 py-1 text-xs border border-[#DEE6E0] rounded bg-white text-[#101513]"
+                    className="px-2 py-1 text-xs border border-[#D8D8D8] rounded-none bg-white text-[#111111]"
                   >
                     <option value="NEW">Mark New</option>
                     <option value="CONTACTED">Mark Contacted</option>
@@ -123,43 +123,43 @@ export default function AdminLeadsPage() {
               </div>
 
               {/* Lead Details */}
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-[#5B6761]">
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs text-[#595959]">
                 <div className="flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-[#0D4634]" />
-                  <a href={`mailto:${lead.email}`} className="text-[#101513] hover:underline font-medium">
+                  <Mail className="w-3.5 h-3.5 text-[#111111]" />
+                  <a href={`mailto:${lead.email}`} className="text-[#111111] hover:underline font-medium">
                     {lead.email}
                   </a>
                 </div>
                 {lead.phone && (
                   <div className="flex items-center gap-1.5">
-                    <Phone className="w-3.5 h-3.5 text-[#0D4634]" />
+                    <Phone className="w-3.5 h-3.5 text-[#111111]" />
                     <span>{lead.phone}</span>
                   </div>
                 )}
                 {lead.organization && (
                   <div className="flex items-center gap-1.5">
-                    <Building className="w-3.5 h-3.5 text-[#0D4634]" />
+                    <Building className="w-3.5 h-3.5 text-[#111111]" />
                     <span>{lead.organization}</span>
                   </div>
                 )}
               </div>
 
               {/* Message Box */}
-              <div className="p-3.5 bg-[#F4F7F5] rounded-lg border border-[#DEE6E0] text-xs text-[#101513] leading-relaxed">
-                <strong className="block text-[11px] text-[#5B6761] uppercase tracking-wider mb-1">
+              <div className="p-3.5 bg-[#F5F5F5] rounded-none border border-[#D8D8D8] text-xs text-[#111111] leading-relaxed">
+                <strong className="block text-[11px] text-[#595959] uppercase tracking-wider mb-1">
                   Scope & Requirements:
                 </strong>
                 {lead.message}
               </div>
 
-              <div className="text-[10px] text-[#5B6761] flex items-center gap-1">
+              <div className="text-[10px] text-[#595959] flex items-center gap-1">
                 <Calendar className="w-3 h-3" />
                 <span>Received {new Date(lead.createdAt).toLocaleString()}</span>
               </div>
             </div>
           ))
         ) : (
-          <div className="bg-white rounded-xl border border-[#DEE6E0] p-12 text-center text-[#5B6761] text-xs">
+          <div className="bg-white rounded-none border border-[#D8D8D8] p-12 text-center text-[#595959] text-xs">
             No leads currently found in this category.
           </div>
         )}

@@ -13,6 +13,16 @@
   --serk-theme-text-muted: #555555;
   --serk-theme-border: #D8D8D8;
   --serk-theme-radius: 0px;
+  --serk-theme-shell: #050505;
+  --serk-theme-hero: #070707;
+  --serk-theme-on-shell: #FFFFFF;
+  --serk-theme-shell-action: #FFFFFF;
+  --serk-theme-on-primary: #FFFFFF;
+  --serk-theme-on-secondary: #FFFFFF;
+  --serk-theme-on-shell-action: #111111;
+  --serk-theme-utility-display: block;
+  --serk-theme-font-heading: 'Inter';
+  --serk-theme-font-body: 'Poppins';
 }
 
 /* Base Body & Global Background */
@@ -33,19 +43,19 @@ html, body {
 /* Primary Action Buttons (Always Pure White Text #FFFFFF for high contrast) */
 .elementor-button, .serk-btn-primary, button.primary, .serk-btn-mobile {
   background-color: var(--serk-theme-primary) !important;
-  color: #FFFFFF !important;
+  color: var(--serk-theme-on-primary, #fff) !important;
   border-radius: var(--serk-theme-radius) !important;
   border-color: var(--serk-theme-primary) !important;
   transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 140ms cubic-bezier(0.23, 1, 0.32, 1) !important;
   touch-action: manipulation;
 }
 .elementor-button *, .serk-btn-primary * {
-  color: #FFFFFF !important;
+  color: var(--serk-theme-on-primary, #fff) !important;
 }
 .elementor-button:hover, .serk-btn-primary:hover, button.primary:hover {
   background-color: var(--serk-theme-secondary) !important;
   border-color: var(--serk-theme-secondary) !important;
-  color: #FFFFFF !important;
+  color: var(--serk-theme-on-secondary, #fff) !important;
 }
 .elementor-button:active, .serk-btn-primary:active, button.primary:active, .serk-btn-mobile:active {
   transform: scale(0.97);
@@ -131,4 +141,21 @@ li:not(.serk-dark-sec *):not(.elementor-location-footer *) {
 .serk-footer-col,
 .serk-footer-col * {
   /* Footer elements remain permanently dark enterprise styling */
+}
+
+body {
+  font-family: var(--serk-theme-font-body, Poppins), Poppins, Arial, sans-serif !important;
+}
+body :is(h1, h2, h3, h4, .elementor-heading-title) {
+  font-family: var(--serk-theme-font-heading, Inter), Inter, Arial, sans-serif;
+}
+body .serk-btn-primary:not(.serk-header-project):not(.serk-btn-mobile) {
+  background: var(--serk-theme-primary) !important;
+  border-color: var(--serk-theme-primary) !important;
+  color: var(--serk-theme-on-primary, #fff) !important;
+}
+body .serk-btn-primary:not(.serk-header-project):not(.serk-btn-mobile):hover {
+  background: var(--serk-theme-secondary) !important;
+  border-color: var(--serk-theme-secondary) !important;
+  color: var(--serk-theme-on-secondary, #fff) !important;
 }

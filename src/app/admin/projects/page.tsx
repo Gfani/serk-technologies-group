@@ -163,14 +163,14 @@ export default function AdminProjectsPage() {
     <div className="space-y-6 max-w-6xl">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
-          <h1 className="text-2xl font-bold text-[#101513]">Products, Ventures &amp; AI Creator</h1>
-          <p className="text-xs text-[#5B6761] mt-1">
+          <h1 className="text-2xl font-bold text-[#111111]">Products, Ventures &amp; AI Creator</h1>
+          <p className="text-xs text-[#595959] mt-1">
             Add or manage all 23 platforms and custom ventures. Changes sync immediately to the live public site.
           </p>
         </div>
         <button
           onClick={handleOpenNew}
-          className="px-4 py-2 rounded text-xs font-semibold text-white bg-[#0D4634] hover:bg-[#2D735A] transition-colors flex items-center gap-1.5"
+          className="px-4 py-2 rounded-none text-xs font-semibold text-white bg-[#111111] hover:bg-[#333333] transition-colors flex items-center gap-1.5"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Platform / Venture</span>
@@ -178,19 +178,19 @@ export default function AdminProjectsPage() {
       </div>
 
       {/* Search & Category Filter Bar */}
-      <div className="bg-white p-4 rounded-xl border border-[#DEE6E0] space-y-3">
+      <div className="bg-white p-4 rounded-none border border-[#D8D8D8] space-y-3">
         <div className="flex items-center gap-2">
-          <Search className="w-4 h-4 text-[#5B6761]" />
+          <Search className="w-4 h-4 text-[#595959]" />
           <input
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search platforms by name, sector or capability..."
-            className="w-full text-xs text-[#101513] focus:outline-none"
+            className="w-full text-xs text-[#111111] focus:outline-none"
           />
         </div>
-        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#DEE6E0]">
-          <span className="text-[11px] font-semibold text-[#5B6761] mr-1">Filter Sector:</span>
+        <div className="flex flex-wrap items-center gap-1.5 pt-2 border-t border-[#D8D8D8]">
+          <span className="text-[11px] font-semibold text-[#595959] mr-1">Filter Sector:</span>
           {[
             { label: 'All', value: 'ALL' },
             { label: 'Sector Intelligence', value: 'sector-intelligence' },
@@ -204,10 +204,10 @@ export default function AdminProjectsPage() {
             <button
               key={cat.value}
               onClick={() => setCategoryFilter(cat.value)}
-              className={`px-2.5 py-1 rounded text-[11px] font-medium transition-colors ${
+              className={`px-2.5 py-1 rounded-none text-[11px] font-medium transition-colors ${
                 categoryFilter === cat.value
-                  ? 'bg-[#0D4634] text-white'
-                  : 'bg-[#F4F7F5] text-[#5B6761] hover:bg-[#DEE6E0]'
+                  ? 'bg-[#111111] text-white'
+                  : 'bg-[#F5F5F5] text-[#595959] hover:bg-[#D8D8D8]'
               }`}
             >
               {cat.label}
@@ -217,10 +217,10 @@ export default function AdminProjectsPage() {
       </div>
 
       {/* Projects Table */}
-      <div className="bg-white rounded-xl border border-[#DEE6E0] overflow-hidden shadow-sm">
+      <div className="bg-white rounded-none border border-[#D8D8D8] overflow-hidden shadow-none">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="bg-[#F4F7F5] border-b border-[#DEE6E0] text-[#5B6761] font-semibold uppercase tracking-wider">
+            <thead className="bg-[#F5F5F5] border-b border-[#D8D8D8] text-[#595959] font-semibold uppercase tracking-wider">
               <tr>
                 <th className="py-3 px-4">Platform Name</th>
                 <th className="py-3 px-4">Category</th>
@@ -229,14 +229,14 @@ export default function AdminProjectsPage() {
                 <th className="py-3 px-4 text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#DEE6E0]">
+            <tbody className="divide-y divide-[#D8D8D8]">
               {filtered.map((project) => (
-                <tr key={project.id || project.slug} className="hover:bg-[#F4F7F5]/50">
+                <tr key={project.id || project.slug} className="hover:bg-[#F5F5F5]/50">
                   <td className="py-3.5 px-4">
-                    <div className="font-bold text-[#101513]">{project.name}</div>
-                    <div className="text-[11px] text-[#5B6761] truncate max-w-xs">{project.slug}</div>
+                    <div className="font-bold text-[#111111]">{project.name}</div>
+                    <div className="text-[11px] text-[#595959] truncate max-w-xs">{project.slug}</div>
                   </td>
-                  <td className="py-3.5 px-4 text-[#5B6761] capitalize">
+                  <td className="py-3.5 px-4 text-[#595959] capitalize">
                     {project.category.replace(/-/g, ' ')}
                   </td>
                   <td className="py-3.5 px-4">
@@ -253,14 +253,14 @@ export default function AdminProjectsPage() {
                     <Link
                       href={`/products/${project.slug}`}
                       target="_blank"
-                      className="p-1 text-[#5B6761] hover:text-[#101513] inline-block"
+                      className="p-1 text-[#595959] hover:text-[#111111] inline-block"
                       title="View public page"
                     >
                       <ExternalLink className="w-3.5 h-3.5" />
                     </Link>
                     <button
                       onClick={() => handleOpenEdit(project)}
-                      className="p-1 text-[#0D4634] hover:text-[#2D735A] inline-block"
+                      className="p-1 text-[#111111] hover:text-[#333333] inline-block"
                       title="Edit project"
                     >
                       <Edit2 className="w-3.5 h-3.5" />
@@ -283,14 +283,14 @@ export default function AdminProjectsPage() {
       {/* Edit / Create Modal */}
       {isModalOpen && editingProject && (
         <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 overflow-y-auto">
-          <div className="bg-white rounded-xl shadow-2xl max-w-3xl w-full p-6 sm:p-8 border border-[#DEE6E0] my-8 max-h-[90vh] overflow-y-auto">
-            <div className="flex items-center justify-between pb-3 border-b border-[#DEE6E0] mb-5">
-              <h2 className="text-lg font-bold text-[#101513]">
+          <div className="bg-white rounded-none shadow-2xl max-w-3xl w-full p-6 sm:p-8 border border-[#D8D8D8] my-8 max-h-[90vh] overflow-y-auto">
+            <div className="flex items-center justify-between pb-3 border-b border-[#D8D8D8] mb-5">
+              <h2 className="text-lg font-bold text-[#111111]">
                 {editingProject.id ? 'Edit Platform / Venture Dossier' : 'New Platform / Venture Dossier'}
               </h2>
               <button
                 onClick={() => setIsModalOpen(false)}
-                className="text-[#5B6761] hover:text-[#101513] p-1"
+                className="text-[#595959] hover:text-[#111111] p-1"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -299,7 +299,7 @@ export default function AdminProjectsPage() {
             <form onSubmit={handleSave} className="space-y-4">
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#101513] mb-1">
+                  <label className="block text-xs font-semibold text-[#111111] mb-1">
                     Platform / Venture Title *
                   </label>
                   <input
@@ -308,11 +308,11 @@ export default function AdminProjectsPage() {
                     value={editingProject.name}
                     onChange={(e) => handleNameChange(e.target.value)}
                     placeholder="e.g. SERK Health OS"
-                    className="w-full px-3 py-2 border border-[#DEE6E0] rounded text-xs focus:outline-none focus:ring-1 focus:ring-[#E3AB72]"
+                    className="w-full px-3 py-2 border border-[#D8D8D8] rounded-none text-xs focus:outline-none focus:ring-1 focus:ring-[#555555]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#101513] mb-1">Slug *</label>
+                  <label className="block text-xs font-semibold text-[#111111] mb-1">Slug *</label>
                   <input
                     type="text"
                     required
@@ -321,14 +321,14 @@ export default function AdminProjectsPage() {
                       setEditingProject({ ...editingProject, slug: e.target.value })
                     }
                     placeholder="e.g. health-os"
-                    className="w-full px-3 py-2 border border-[#DEE6E0] rounded text-xs focus:outline-none focus:ring-1 focus:ring-[#E3AB72]"
+                    className="w-full px-3 py-2 border border-[#D8D8D8] rounded-none text-xs focus:outline-none focus:ring-1 focus:ring-[#555555]"
                   />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#101513] mb-1">
+                  <label className="block text-xs font-semibold text-[#111111] mb-1">
                     Classification / Category *
                   </label>
                   <select
@@ -337,7 +337,7 @@ export default function AdminProjectsPage() {
                     onChange={(e) =>
                       setEditingProject({ ...editingProject, category: e.target.value })
                     }
-                    className="w-full px-3 py-2 border border-[#DEE6E0] rounded text-xs bg-white text-[#101513] focus:outline-none focus:ring-1 focus:ring-[#E3AB72]"
+                    className="w-full px-3 py-2 border border-[#D8D8D8] rounded-none text-xs bg-white text-[#111111] focus:outline-none focus:ring-1 focus:ring-[#555555]"
                   >
                     <option value="sector-intelligence">Sector Intelligence</option>
                     <option value="ai-security">AI &amp; Security Research</option>
@@ -349,7 +349,7 @@ export default function AdminProjectsPage() {
                   </select>
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#101513] mb-1">
+                  <label className="block text-xs font-semibold text-[#111111] mb-1">
                     Maturity Stage Badge *
                   </label>
                   <select
@@ -360,7 +360,7 @@ export default function AdminProjectsPage() {
                         maturity: e.target.value as MaturityStage,
                       })
                     }
-                    className="w-full px-3 py-2 border border-[#DEE6E0] rounded text-xs bg-white text-[#101513] focus:outline-none focus:ring-1 focus:ring-[#E3AB72]"
+                    className="w-full px-3 py-2 border border-[#D8D8D8] rounded-none text-xs bg-white text-[#111111] focus:outline-none focus:ring-1 focus:ring-[#555555]"
                   >
                     <option value="PRODUCTION_AVAILABLE">Production Available</option>
                     <option value="PILOT_PRIVATE_BETA">Pilot / Private Beta</option>
@@ -375,19 +375,19 @@ export default function AdminProjectsPage() {
               {/* Media Upload with Flexible Ratio & Display Mode */}
               <div className="space-y-3">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                  <label className="block text-xs font-semibold text-[#101513]">
+                  <label className="block text-xs font-semibold text-[#111111]">
                     Card Logo / Screenshot Image (No Forced Crop)
                   </label>
-                  <div className="inline-flex rounded-lg border border-[#DEE6E0] bg-[#F4F7F5] p-0.5">
+                  <div className="inline-flex rounded-none border border-[#D8D8D8] bg-[#F5F5F5] p-0.5">
                     <button
                       type="button"
                       onClick={() =>
                         setEditingProject({ ...editingProject, imageFit: 'contain' })
                       }
-                      className={`px-3 py-1 rounded-md text-[11px] font-semibold transition-colors ${
+                      className={`px-3 py-1 rounded-none text-[11px] font-semibold transition-colors ${
                         (editingProject.imageFit || 'contain') === 'contain'
-                          ? 'bg-[#0D4634] text-white shadow-xs'
-                          : 'text-[#5B6761] hover:text-[#101513]'
+                          ? 'bg-[#111111] text-white shadow-xs'
+                          : 'text-[#595959] hover:text-[#111111]'
                       }`}
                     >
                       Fit / Logo (No Crop)
@@ -397,10 +397,10 @@ export default function AdminProjectsPage() {
                       onClick={() =>
                         setEditingProject({ ...editingProject, imageFit: 'cover' })
                       }
-                      className={`px-3 py-1 rounded-md text-[11px] font-semibold transition-colors ${
+                      className={`px-3 py-1 rounded-none text-[11px] font-semibold transition-colors ${
                         editingProject.imageFit === 'cover'
-                          ? 'bg-[#0D4634] text-white shadow-xs'
-                          : 'text-[#5B6761] hover:text-[#101513]'
+                          ? 'bg-[#111111] text-white shadow-xs'
+                          : 'text-[#595959] hover:text-[#111111]'
                       }`}
                     >
                       Fill / Photo (Edge-to-Edge)
@@ -422,7 +422,7 @@ export default function AdminProjectsPage() {
                           ? '18px 24px'
                           : '0px',
                     }}
-                    className="w-full sm:w-1/2 bg-[#F7FAF8] border-2 border-dashed border-[#DEE6E0] hover:border-[#E3AB72] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E3AB72] rounded-lg flex flex-col items-center justify-center cursor-pointer transition-colors relative overflow-hidden"
+                    className="w-full sm:w-1/2 bg-[#F7FAF8] border-2 border-dashed border-[#D8D8D8] hover:border-[#555555] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#555555] rounded-none flex flex-col items-center justify-center cursor-pointer transition-colors relative overflow-hidden"
                   >
                     {imagePreview ? (
                       <img
@@ -447,8 +447,8 @@ export default function AdminProjectsPage() {
                         }
                       />
                     ) : (
-                      <div className="text-center space-y-1 text-[#5B6761] p-4">
-                        <Upload className="w-6 h-6 mx-auto text-[#E3AB72]" aria-hidden="true" />
+                      <div className="text-center space-y-1 text-[#595959] p-4">
+                        <Upload className="w-6 h-6 mx-auto text-[#555555]" aria-hidden="true" />
                         <span className="text-xs font-medium block">Click or drop image</span>
                         <span className="text-[10px] text-gray-400 block">
                           Any ratio: wide logo, square icon, or screenshot
@@ -473,7 +473,7 @@ export default function AdminProjectsPage() {
                         setEditingProject({ ...editingProject, imageUrl: e.target.value });
                         setImagePreview(e.target.value);
                       }}
-                      className="w-full px-3 py-2 border border-[#DEE6E0] rounded text-xs"
+                      className="w-full px-3 py-2 border border-[#D8D8D8] rounded-none text-xs"
                     />
                     <input
                       type="text"
@@ -482,9 +482,9 @@ export default function AdminProjectsPage() {
                       onChange={(e) =>
                         setEditingProject({ ...editingProject, audience: e.target.value })
                       }
-                      className="w-full px-3 py-2 border border-[#DEE6E0] rounded text-xs"
+                      className="w-full px-3 py-2 border border-[#D8D8D8] rounded-none text-xs"
                     />
-                    <p className="text-[11px] text-[#5B6761] leading-tight">
+                    <p className="text-[11px] text-[#595959] leading-tight">
                       <strong>Fit / Logo</strong> keeps 100% of your logo visible without cropping.{' '}
                       <strong>Fill / Photo</strong> fills edge-to-edge for photography.
                     </p>
@@ -494,7 +494,7 @@ export default function AdminProjectsPage() {
 
               {/* Short Card Summary */}
               <div>
-                <label className="block text-xs font-semibold text-[#101513] mb-1">
+                <label className="block text-xs font-semibold text-[#111111] mb-1">
                   Short Card Summary (Displayed on grid cards) *
                 </label>
                 <textarea
@@ -505,13 +505,13 @@ export default function AdminProjectsPage() {
                     setEditingProject({ ...editingProject, summary: e.target.value })
                   }
                   placeholder="Clear 1-2 sentence description for the public directory card..."
-                  className="w-full px-3 py-2 border border-[#DEE6E0] rounded text-xs focus:outline-none focus:ring-1 focus:ring-[#E3AB72]"
+                  className="w-full px-3 py-2 border border-[#D8D8D8] rounded-none text-xs focus:outline-none focus:ring-1 focus:ring-[#555555]"
                 />
               </div>
 
               {/* Full Detailed Description */}
               <div>
-                <label className="block text-xs font-semibold text-[#101513] mb-1">
+                <label className="block text-xs font-semibold text-[#111111] mb-1">
                   Full Detailed Description (Dossier &amp; modal view)
                 </label>
                 <textarea
@@ -521,13 +521,13 @@ export default function AdminProjectsPage() {
                     setEditingProject({ ...editingProject, description: e.target.value })
                   }
                   placeholder="In-depth technical architecture, problem statement, and engineering scope..."
-                  className="w-full px-3 py-2 border border-[#DEE6E0] rounded text-xs focus:outline-none focus:ring-1 focus:ring-[#E3AB72]"
+                  className="w-full px-3 py-2 border border-[#D8D8D8] rounded-none text-xs focus:outline-none focus:ring-1 focus:ring-[#555555]"
                 />
               </div>
 
               {/* Key Capabilities */}
               <div>
-                <label className="block text-xs font-semibold text-[#101513] mb-1">
+                <label className="block text-xs font-semibold text-[#111111] mb-1">
                   Key Capabilities / Feature Bullet Points (One per line)
                 </label>
                 <textarea
@@ -537,14 +537,14 @@ export default function AdminProjectsPage() {
                     setEditingProject({ ...editingProject, capabilities: e.target.value })
                   }
                   placeholder="BOQ takeoff from 2D &amp; 3D IFC models&#10;Interim payment certificates (IPC)&#10;Offline-first field synchronization"
-                  className="w-full px-3 py-2 border border-[#DEE6E0] rounded text-xs font-mono text-[11px] focus:outline-none focus:ring-1 focus:ring-[#E3AB72]"
+                  className="w-full px-3 py-2 border border-[#D8D8D8] rounded-none text-xs font-mono text-[11px] focus:outline-none focus:ring-1 focus:ring-[#555555]"
                 />
               </div>
 
               {/* CTA Customization */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-xs font-semibold text-[#101513] mb-1">
+                  <label className="block text-xs font-semibold text-[#111111] mb-1">
                     Custom CTA Button Label
                   </label>
                   <input
@@ -554,11 +554,11 @@ export default function AdminProjectsPage() {
                       setEditingProject({ ...editingProject, publicCta: e.target.value })
                     }
                     placeholder="e.g. Request an Engineering Demo"
-                    className="w-full px-3 py-2 border border-[#DEE6E0] rounded text-xs focus:outline-none focus:ring-1 focus:ring-[#E3AB72]"
+                    className="w-full px-3 py-2 border border-[#D8D8D8] rounded-none text-xs focus:outline-none focus:ring-1 focus:ring-[#555555]"
                   />
                 </div>
                 <div>
-                  <label className="block text-xs font-semibold text-[#101513] mb-1">
+                  <label className="block text-xs font-semibold text-[#111111] mb-1">
                     Custom CTA Link URL
                   </label>
                   <input
@@ -568,37 +568,37 @@ export default function AdminProjectsPage() {
                       setEditingProject({ ...editingProject, ctaUrl: e.target.value })
                     }
                     placeholder="e.g. /products/health-os/ or /contact_us/?interest=health-os"
-                    className="w-full px-3 py-2 border border-[#DEE6E0] rounded text-xs focus:outline-none focus:ring-1 focus:ring-[#E3AB72]"
+                    className="w-full px-3 py-2 border border-[#D8D8D8] rounded-none text-xs focus:outline-none focus:ring-1 focus:ring-[#555555]"
                   />
                 </div>
               </div>
 
               <div className="flex items-center gap-3 pt-2">
-                <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#101513] cursor-pointer">
+                <label className="inline-flex items-center gap-2 text-xs font-semibold text-[#111111] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={editingProject.isPublished !== false}
                     onChange={(e) =>
                       setEditingProject({ ...editingProject, isPublished: e.target.checked })
                     }
-                    className="rounded border-[#DEE6E0] text-[#0D4634] focus:ring-[#E3AB72]"
+                    className="rounded-none border-[#D8D8D8] text-[#111111] focus:ring-[#555555]"
                   />
                   <span>Published on live site</span>
                 </label>
               </div>
 
-              <div className="flex justify-end gap-3 pt-4 border-t border-[#DEE6E0]">
+              <div className="flex justify-end gap-3 pt-4 border-t border-[#D8D8D8]">
                 <button
                   type="button"
                   onClick={() => setIsModalOpen(false)}
-                  className="px-4 py-2 border border-[#DEE6E0] rounded text-xs font-medium text-[#5B6761] hover:bg-[#F4F7F5]"
+                  className="px-4 py-2 border border-[#D8D8D8] rounded-none text-xs font-medium text-[#595959] hover:bg-[#F5F5F5]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={saving}
-                  className="px-6 py-2 rounded text-xs font-semibold text-white bg-[#0D4634] hover:bg-[#2D735A] transition-colors disabled:opacity-50"
+                  className="px-6 py-2 rounded-none text-xs font-semibold text-white bg-[#111111] hover:bg-[#333333] transition-colors disabled:opacity-50"
                 >
                   {saving ? 'Publishing...' : 'Save & Publish Live'}
                 </button>

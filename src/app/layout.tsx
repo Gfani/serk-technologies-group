@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
-import ThemeInjector from '@/components/ThemeInjector';
+import type { CSSProperties } from 'react';
+import { themeVariables } from '@/lib/theme';
 import { getThemeSettings } from '@/lib/db';
 
 export const metadata: Metadata = {
@@ -47,17 +48,16 @@ export default async function RootLayout({
   const theme = await getThemeSettings();
 
   return (
-    <html lang="en">
+    <html lang="en" style={themeVariables(theme) as CSSProperties}>
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Poppins:wght@300;400;500;600;700;800&family=Quicksand:wght@400;500;600;700&family=Noto+Sans+Ethiopic:wght@400;600;700&display=swap"
           rel="stylesheet"
         />
       </head>
       <body className="min-h-screen bg-white text-[#101513] antialiased selection:bg-[#0D4634] selection:text-white">
-        <ThemeInjector theme={theme} />
         {children}
       </body>
     </html>

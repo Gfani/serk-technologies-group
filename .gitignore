@@ -29,3 +29,6 @@ Thumbs.db
 
 # Legacy template
 original/
+
+# Local theme settings
+data/theme-settings.local.json*

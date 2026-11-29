@@ -1,14 +1,17 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { getSession } from '@/lib/auth';
 import { prisma } from '@/lib/prisma';
-import { DEFAULT_THEME, ALL_PROJECTS } from '@/lib/constants';
+import { ALL_PROJECTS } from '@/lib/constants';
+import { normalizeTheme } from '@/lib/theme';
+import { getThemeSettings, saveThemeSettings } from '@/lib/themeStore';
 
 export async function GET() {
   const session = await getSession();
   if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
   try {
-    const theme = await prisma.themeSettings.findUnique({ where: { id: 'default' } });
+    const theme = await getThemeSettings();
     const pages = await prisma.page.findMany({ include: { contentBlocks: true } });
     const projects = await prisma.project.findMany();
     const gallery = await prisma.galleryItem.findMany();
@@ -18,7 +21,7 @@ export async function GET() {
     const backupData = {
       version: '2.0.0',
       exportedAt: new Date().toISOString(),
-      theme: theme || DEFAULT_THEME,
+      theme,
       pages,
       projects: projects.length > 0 ? projects : ALL_PROJECTS,
       gallery,
@@ -45,11 +48,8 @@ export async function POST(req: NextRequest) {
     const backup = await req.json();
 
     if (backup.theme) {
-      await prisma.themeSettings.upsert({
-        where: { id: 'default' },
-        update: backup.theme,
-        create: { ...backup.theme, id: 'default' },
-      });
+      await saveThemeSettings(normalizeTheme(backup.theme));
+      revalidatePath('/', 'layout');
     }
 
     if (Array.isArray(backup.projects)) {

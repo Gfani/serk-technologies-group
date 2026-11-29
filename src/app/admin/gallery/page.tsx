@@ -90,49 +90,49 @@ export default function AdminGalleryPage() {
   return (
     <div className="space-y-8 max-w-6xl">
       <div>
-        <h1 className="text-2xl font-bold text-[#101513]">Cloud Gallery & Media CDN</h1>
-        <p className="text-xs text-[#5B6761] mt-1">
+        <h1 className="text-2xl font-bold text-[#111111]">Cloud Gallery & Media CDN</h1>
+        <p className="text-xs text-[#595959] mt-1">
           Upload and manage photos hosted on Cloudinary and displayed across the public gallery.
         </p>
       </div>
 
       {/* Upload Form */}
-      <div className="bg-white rounded-xl border border-[#DEE6E0] p-6 shadow-sm">
-        <h2 className="text-sm font-bold text-[#101513] mb-4 flex items-center gap-2">
-          <Upload className="w-4 h-4 text-[#0D4634]" />
+      <div className="bg-white rounded-none border border-[#D8D8D8] p-6 shadow-none">
+        <h2 className="text-sm font-bold text-[#111111] mb-4 flex items-center gap-2">
+          <Upload className="w-4 h-4 text-[#111111]" />
           <span>Upload Image to Cloudinary</span>
         </h2>
 
         <form onSubmit={handleUpload} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
           <div className="md:col-span-4">
-            <label className="block text-xs font-semibold text-[#101513] mb-1">Select File</label>
+            <label className="block text-xs font-semibold text-[#111111] mb-1">Select File</label>
             <input
               type="file"
               accept="image/*"
               required
               onChange={handleFileChange}
-              className="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-[#F4F7F5] file:text-[#0D4634] hover:file:bg-[#DEE6E0]"
+              className="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-[#F5F5F5] file:text-[#111111] hover:file:bg-[#D8D8D8]"
             />
           </div>
 
           <div className="md:col-span-3">
-            <label className="block text-xs font-semibold text-[#101513] mb-1">Image Title</label>
+            <label className="block text-xs font-semibold text-[#111111] mb-1">Image Title</label>
             <input
               type="text"
               required
               value={title}
               onChange={(e) => setTitle(e.target.value)}
               placeholder="e.g. Field Survey"
-              className="w-full px-3 py-1.5 border border-[#DEE6E0] rounded text-xs"
+              className="w-full px-3 py-1.5 border border-[#D8D8D8] rounded-none text-xs"
             />
           </div>
 
           <div className="md:col-span-3">
-            <label className="block text-xs font-semibold text-[#101513] mb-1">Category</label>
+            <label className="block text-xs font-semibold text-[#111111] mb-1">Category</label>
             <select
               value={category}
               onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-3 py-1.5 border border-[#DEE6E0] rounded text-xs"
+              className="w-full px-3 py-1.5 border border-[#D8D8D8] rounded-none text-xs"
             >
               <option value="Engineering">Engineering</option>
               <option value="Construction">Construction</option>
@@ -142,11 +142,11 @@ export default function AdminGalleryPage() {
           </div>
 
           <div className="md:col-span-3">
-            <label className="block text-xs font-semibold text-[#101513] mb-1">Display Mode</label>
+            <label className="block text-xs font-semibold text-[#111111] mb-1">Display Mode</label>
             <select
               value={imageFit}
               onChange={(e) => setImageFit(e.target.value as 'contain' | 'cover')}
-              className="w-full px-3 py-1.5 border border-[#DEE6E0] rounded text-xs bg-white"
+              className="w-full px-3 py-1.5 border border-[#D8D8D8] rounded-none text-xs bg-white"
             >
               <option value="contain">Fit / Logo (No Crop)</option>
               <option value="cover">Fill / Photo (Edge-to-Edge)</option>
@@ -156,7 +156,7 @@ export default function AdminGalleryPage() {
           <div className="md:col-span-12">
             {fileBase64 && (
               <div className="mt-2">
-                <span className="block text-[11px] font-semibold text-[#5B6761] mb-1">
+                <span className="block text-[11px] font-semibold text-[#595959] mb-1">
                   Live Card Preview ({imageFit === 'contain' ? 'Fit / Logo' : 'Fill / Photo'}):
                 </span>
                 <div
@@ -165,7 +165,7 @@ export default function AdminGalleryPage() {
                     maxHeight: '220px',
                     padding: imageFit === 'contain' ? '18px 24px' : '0px',
                   }}
-                  className="w-full max-w-sm bg-[#F7FAF8] border border-[#DEE6E0] rounded-lg flex items-center justify-center overflow-hidden"
+                  className="w-full max-w-sm bg-[#F7FAF8] border border-[#D8D8D8] rounded-none flex items-center justify-center overflow-hidden"
                 >
                   <img
                     src={fileBase64}
@@ -185,7 +185,7 @@ export default function AdminGalleryPage() {
             <button
               type="submit"
               disabled={uploading}
-              className="w-full py-2 rounded text-xs font-semibold text-white bg-[#0D4634] hover:bg-[#2D735A] transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5"
+              className="w-full py-2 rounded-none text-xs font-semibold text-white bg-[#111111] hover:bg-[#333333] transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5"
             >
               {uploading ? (
                 <>
@@ -205,7 +205,7 @@ export default function AdminGalleryPage() {
         {items.map((item) => (
           <div
             key={item.id}
-            className="bg-white rounded-xl border border-[#DEE6E0] overflow-hidden shadow-sm flex flex-col justify-between"
+            className="bg-white rounded-none border border-[#D8D8D8] overflow-hidden shadow-none flex flex-col justify-between"
           >
             <div
               style={{
@@ -227,14 +227,14 @@ export default function AdminGalleryPage() {
             </div>
             <div className="p-4 flex items-center justify-between">
               <div>
-                <h4 className="text-xs font-bold text-[#101513]">{item.title}</h4>
-                <span className="text-[10px] text-[#5B6761]">{item.category}</span>
+                <h4 className="text-xs font-bold text-[#111111]">{item.title}</h4>
+                <span className="text-[10px] text-[#595959]">{item.category}</span>
               </div>
               <button
                 type="button"
                 aria-label={`Delete ${item.title}`}
                 onClick={() => handleDelete(item.id)}
-                className="p-1.5 text-red-600 hover:text-red-700 hover:bg-red-50 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                className="p-1.5 text-red-600 hover:text-red-700 hover:bg-red-50 rounded-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
               >
                 <Trash2 className="w-4 h-4" aria-hidden="true" />
               </button>

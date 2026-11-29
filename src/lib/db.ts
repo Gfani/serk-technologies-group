@@ -1,35 +1,8 @@
 import { prisma } from './prisma';
-import { DEFAULT_THEME, ALL_PROJECTS } from './constants';
-import { ThemeConfig, ProjectItem, PageItem } from './types';
+import { ALL_PROJECTS } from './constants';
+import { ProjectItem, PageItem } from './types';
 
-export async function getThemeSettings(): Promise<ThemeConfig> {
-  try {
-    const settings = await prisma.themeSettings.findUnique({
-      where: { id: 'default' },
-    });
-    if (settings) {
-      return {
-        ...settings,
-        headerLayout: (settings.headerLayout as 'ONE_ROW' | 'TWO_ROW') || 'TWO_ROW',
-      };
-    }
-
-    const siteSetting = await prisma.siteSetting.findUnique({
-      where: { key: 'theme-settings' },
-    });
-    if (siteSetting && siteSetting.value) {
-      const parsed = JSON.parse(siteSetting.value);
-      return {
-        ...DEFAULT_THEME,
-        ...parsed,
-        headerLayout: (parsed.headerLayout as 'ONE_ROW' | 'TWO_ROW') || 'TWO_ROW',
-      };
-    }
-  } catch (err) {
-    // Fallback to default theme if DB is uninitialized or uncontactable
-  }
-  return DEFAULT_THEME;
-}
+export { getThemeSettings } from './themeStore';
 
 export async function getAllProjects(): Promise<ProjectItem[]> {
   try {

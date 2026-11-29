@@ -11,6 +11,10 @@ export interface ThemeConfig {
   primaryColor: string;
   secondaryColor: string;
   accentColor: string;
+  shellColor: string;
+  heroColor: string;
+  onShellColor: string;
+  shellActionColor: string;
   surfaceColor: string;
   surfaceAltColor: string;
   borderColor: string;
