@@ -2,6 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import { ProjectItem, ThemeConfig } from './types';
 import { themeVariables } from './theme';
+import { getLinkedInUrl } from './siteContentDefaults';
 
 const CATEGORIES_ORDER = [
   {
@@ -253,6 +254,8 @@ export function syncSiteContentToHtml(content: any): boolean {
 
     const phone = content.siteInfo?.phone;
     const email = content.siteInfo?.email;
+    const linkedinHref = getLinkedInUrl(content.siteInfo?.linkedinUrl)
+      .replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
     const heroTitle = content.pages?.home?.heroTitle;
     const heroSubtitle = content.pages?.home?.heroSubtitle;
     const headerLogoUrl = content.branding?.headerLogoUrl;
@@ -331,6 +334,16 @@ export function syncSiteContentToHtml(content: any): boolean {
           html = updatedEmail;
           changed = true;
         }
+      }
+
+      const updatedFooter = html.replace(/<a\b[^>]*\baria-label="LinkedIn"[^>]*>/gi, tag =>
+        /\bclass="[^"]*\bserk-footer-social-btn\b/i.test(tag)
+          ? tag.replace(/\bhref="[^"]*"/i, () => `href="${linkedinHref}"`)
+          : tag
+      );
+      if (updatedFooter !== html) {
+        html = updatedFooter;
+        changed = true;
       }
 
       // 5. Homepage Specific Updates

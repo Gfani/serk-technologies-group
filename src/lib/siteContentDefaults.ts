@@ -6,6 +6,23 @@ import {
   BrandingConfig,
 } from './types';
 
+const DEFAULT_LINKEDIN_URL = 'https://linkedin.com';
+
+export function getLinkedInUrl(value: unknown): string {
+  if (typeof value === 'string') {
+    const candidate = value.trim();
+    try {
+      const url = new URL(candidate);
+      if (/^https?:$/.test(url.protocol) &&
+          /^(?:[a-z0-9-]+\.)*linkedin\.com$/i.test(url.hostname) &&
+          !url.username && !url.password) return candidate;
+    } catch {
+      // The existing LinkedIn destination is the fallback for invalid settings.
+    }
+  }
+  return DEFAULT_LINKEDIN_URL;
+}
+
 export interface SiteContent {
   branding: BrandingConfig;
   siteInfo: {
@@ -120,7 +137,7 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
     address: 'Mekelle, Tigray, Ethiopia',
     jurisdiction: 'Sovereign Digital Systems',
     workingHours: 'Mon - Sat: 8:30 AM - 6:00 PM (EAT)',
-    linkedinUrl: 'https://linkedin.com',
+    linkedinUrl: DEFAULT_LINKEDIN_URL,
     telegramUrl: 'https://t.me/serktech',
   },
   header: {

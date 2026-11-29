@@ -1,8 +1,12 @@
 import React from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { getStoredSiteContent } from '@/lib/contentStore';
+import { getLinkedInUrl } from '@/lib/siteContentDefaults';
 
-export default function Footer() {
+export default async function Footer() {
+  const { siteInfo } = await getStoredSiteContent();
+
   return (
     <footer className="serk-cm-footer w-full text-white font-sans">
       <div className="serk-cm-footer-top">
@@ -31,7 +35,7 @@ export default function Footer() {
               Enterprise Technology &amp; Systems
             </p>
             <a
-              href="https://linkedin.com"
+              href={getLinkedInUrl(siteInfo.linkedinUrl)}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="LinkedIn"
