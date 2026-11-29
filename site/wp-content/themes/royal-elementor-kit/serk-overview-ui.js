@@ -111,7 +111,9 @@
           var cap = trigger.getAttribute('data-serk-caption') || '';
           lbImg.src = src;
           lbImg.alt = title;
-          lbCap.innerHTML = '<strong>' + title + '</strong>' + (cap ? ' — ' + cap : '');
+          var label = document.createElement('strong');
+          label.textContent = title;
+          lbCap.replaceChildren(label, cap ? ' — ' + cap : '');
           activeTrigger = trigger;
           previousOverflow = document.body.style.overflow;
           overlay.classList.add('open');

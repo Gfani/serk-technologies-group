@@ -1,0 +1,90 @@
+[
+  {
+    "id": "archive-01",
+    "title": "SERK Headquarters & Reception",
+    "caption": "Mekelle corporate office, architecture lab, and client briefing space.",
+    "altText": "SERK Headquarters & Reception",
+    "imageUrl": "/wp-content/uploads/serk/serk-why-choose.jpg?v=20261122-02",
+    "imageFit": "cover",
+    "category": "Engineering",
+    "sortOrder": 1,
+    "isVisible": true
+  },
+  {
+    "id": "archive-02",
+    "title": "Software & AI Engineering Studio",
+    "caption": "Core software engineering teams collaborating on enterprise systems.",
+    "altText": "Software & AI Engineering Studio",
+    "imageUrl": "/images/serk-photo-engineering.jpg",
+    "imageFit": "cover",
+    "category": "Engineering",
+    "sortOrder": 2,
+    "isVisible": true
+  },
+  {
+    "id": "archive-03",
+    "title": "Hospital Ward & Clinic Deployment",
+    "caption": "Clinical registration, laboratory ordering, and pharmacy dispensary sync.",
+    "altText": "Hospital Ward & Clinic Deployment",
+    "imageUrl": "/images/serk-photo-health.jpg",
+    "imageFit": "cover",
+    "category": "Healthcare",
+    "sortOrder": 3,
+    "isVisible": true
+  },
+  {
+    "id": "archive-04",
+    "title": "Active Commercial Construction Site",
+    "caption": "Field supervision, structural BOQ estimating, and project controls.",
+    "altText": "Active Commercial Construction Site",
+    "imageUrl": "/images/serk-photo-construction.jpg",
+    "imageFit": "cover",
+    "category": "Construction",
+    "sortOrder": 4,
+    "isVisible": true
+  },
+  {
+    "id": "archive-05",
+    "title": "Retail & Hospitality POS Counter",
+    "caption": "Live POS checkout and hospitality operations across partner venues.",
+    "altText": "Retail & Hospitality POS Counter",
+    "imageUrl": "/images/serk-photo-pos.jpg",
+    "imageFit": "cover",
+    "category": "Community",
+    "sortOrder": 5,
+    "isVisible": true
+  },
+  {
+    "id": "archive-06",
+    "title": "Materials Warehouse & Logistics Hub",
+    "caption": "Central building materials warehouse stock and distribution fleet.",
+    "altText": "Materials Warehouse & Logistics Hub",
+    "imageUrl": "/wp-content/uploads/serk/serk-photo-warehouse.jpg",
+    "imageFit": "cover",
+    "category": "Construction",
+    "sortOrder": 6,
+    "isVisible": true
+  },
+  {
+    "id": "archive-07",
+    "title": "SERK Academy & Workshops",
+    "caption": "Developer training cohorts, internships, and technical workshops.",
+    "altText": "SERK Academy & Workshops",
+    "imageUrl": "/images/pill_eng.jpg",
+    "imageFit": "cover",
+    "category": "Community",
+    "sortOrder": 7,
+    "isVisible": true
+  },
+  {
+    "id": "archive-08",
+    "title": "Client Summits & Strategic Alliances",
+    "caption": "Enterprise leadership summits, partner MoUs, and technology showcases.",
+    "altText": "Client Summits & Strategic Alliances",
+    "imageUrl": "/images/pill_lobby.jpg",
+    "imageFit": "cover",
+    "category": "Community",
+    "sortOrder": 8,
+    "isVisible": true
+  }
+]

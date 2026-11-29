@@ -1,5 +1,6 @@
 import { PrismaClient } from '@prisma/client';
 import bcrypt from 'bcryptjs';
+import { ensureGallery } from '../src/lib/galleryStore';
 import { ALL_PROJECTS, DEFAULT_THEME } from '../src/lib/constants';
 
 const prisma = new PrismaClient();
@@ -20,23 +21,15 @@ async function main() {
 
   // 2. Seed Default Admin User
   console.log('2. Seeding default admin user...');
-  const adminEmail = process.env.ADMIN_EMAIL || 'admin@serkgroup.com';
-  const adminPassword = process.env.ADMIN_PASSWORD || 'ChangeThisStrongPassword2026!';
-  const passwordHash = await bcrypt.hash(adminPassword, 10);
-
-  await prisma.adminUser.upsert({
-    where: { email: adminEmail },
-    update: {
-      passwordHash,
-      name: 'SERK Administrator',
-    },
-    create: {
-      email: adminEmail,
-      passwordHash,
-      name: 'SERK Administrator',
-      role: 'SUPER_ADMIN',
-    },
-  });
+  const adminEmail = (process.env.ADMIN_EMAIL || 'admin@serkgroup.com').trim().toLowerCase();
+  const managed = await prisma.siteSetting.findUnique({ where: { key: 'admin-bootstrap-managed' } });
+  if (!managed && process.env.ADMIN_PASSWORD) {
+    await prisma.adminUser.upsert({
+      where: { email: adminEmail },
+      update: {},
+      create: { email: adminEmail, passwordHash: await bcrypt.hash(process.env.ADMIN_PASSWORD, 10) },
+    });
+  }
 
   // 3. Seed All 23 Projects and Ventures
   console.log('3. Seeding all 23 verified products & ventures...');
@@ -167,62 +160,7 @@ async function main() {
 
   // 5. Seed Gallery Items
   console.log('5. Seeding gallery items...');
-  const galleryItems = [
-    {
-      title: 'Software Engineering Studio',
-      caption: 'Core software architects designing sovereign application frameworks.',
-      altText: 'SERK Software Engineering Team',
-      imageUrl: '/images/serk-photo-engineering.jpg',
-      category: 'Engineering',
-      sortOrder: 1,
-    },
-    {
-      title: 'Civil Construction & Quantity Takeoff',
-      caption: 'Field takeoff telemetry and structural steel rebar management.',
-      altText: 'Construction Site Rebar',
-      imageUrl: '/images/serk-photo-construction.jpg',
-      category: 'Construction',
-      sortOrder: 2,
-    },
-    {
-      title: 'Clinical Operations & Diagnostics',
-      caption: 'Digital triage, inpatient beds, and clinical records flow.',
-      altText: 'Clinical Doctor with Mobile Device',
-      imageUrl: '/images/serk-photo-health.jpg',
-      category: 'Healthcare',
-      sortOrder: 3,
-    },
-    {
-      title: 'Smart Hospitality & Café Counter',
-      caption: 'Fast cashier sessions, kitchen orders, and inventory audits.',
-      altText: 'Café Sales Counter',
-      imageUrl: '/images/serk-photo-pos.jpg',
-      category: 'Hospitality',
-      sortOrder: 4,
-    },
-    {
-      title: 'Mekelle Enterprise Innovation Center',
-      caption: 'Modern high-rise development center overlooking city skyline.',
-      altText: 'Modern Enterprise Workspace',
-      imageUrl: '/images/pill_tower.jpg',
-      category: 'Enterprise',
-      sortOrder: 5,
-    },
-  ];
-
-  for (const item of galleryItems) {
-    const existing = await prisma.galleryItem.findFirst({
-      where: { title: item.title },
-    });
-    if (existing) {
-      await prisma.galleryItem.update({
-        where: { id: existing.id },
-        data: item,
-      });
-    } else {
-      await prisma.galleryItem.create({ data: item });
-    }
-  }
+  await ensureGallery(prisma);
 
   // 6. Seed Blog Posts
   console.log('6. Seeding insight articles...');

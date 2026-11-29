@@ -1,247 +1,209 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
-import Image from 'next/image';
-import { GalleryMediaItem } from '@/lib/types';
-import { Image as ImageIcon, Upload, Trash2, Plus, Loader2 } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
+import type { FormEvent } from 'react';
+import { Pencil, Plus, Trash2 } from 'lucide-react';
+import type { GalleryMediaItem } from '@/lib/types';
+
+const categories = ['Engineering', 'Construction', 'Healthcare', 'Community'];
+const imageTypes = 'image/jpeg,image/png,image/webp,image/gif,image/avif';
+
+function readImage(file: File) {
+  return new Promise<string>((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('The selected image could not be read.'));
+    reader.onload = () => resolve(String(reader.result));
+    reader.readAsDataURL(file);
+  });
+}
 
 export default function AdminGalleryPage() {
   const [items, setItems] = useState<GalleryMediaItem[]>([]);
-  const [uploading, setUploading] = useState(false);
-  const [title, setTitle] = useState('');
-  const [caption, setCaption] = useState('');
-  const [category, setCategory] = useState('Engineering');
-  const [imageFit, setImageFit] = useState<'contain' | 'cover'>('contain');
-  const [fileBase64, setFileBase64] = useState<string | null>(null);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+  const [error, setError] = useState('');
+  const [message, setMessage] = useState('');
+  const [editor, setEditor] = useState<{ item?: GalleryMediaItem } | null>(null);
+  const [pending, setPending] = useState(false);
+  const formTitle = useRef<HTMLInputElement>(null);
 
-  const fetchGallery = async () => {
+  async function load() {
+    setLoading(true);
+    setLoadError('');
     try {
-      const res = await fetch('/api/admin/gallery');
-      const data = await res.json();
+      const response = await fetch('/api/admin/gallery', { cache: 'no-store' });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'The gallery could not be loaded.');
       setItems(data);
-    } catch (err) {
-      console.error(err);
+    } catch (error) {
+      setLoadError(error instanceof Error ? error.message : 'The gallery could not be loaded.');
+    } finally {
+      setLoading(false);
     }
-  };
+  }
 
-  useEffect(() => {
-    fetchGallery();
-  }, []);
+  useEffect(() => { void load(); }, []);
+  useEffect(() => { if (editor) formTitle.current?.focus(); }, [editor]);
 
-  const handleFileChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+  function openEditor(item?: GalleryMediaItem) {
+    setError('');
+    setMessage('');
+    setEditor({ item });
+  }
 
-    const reader = new FileReader();
-    reader.onloadend = () => {
-      setFileBase64(reader.result as string);
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const handleUpload = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!fileBase64 || !title) {
-      alert('Please select an image file and enter a title.');
-      return;
-    }
-
-    setUploading(true);
+  async function save(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!editor || pending) return;
+    const fields = new FormData(event.currentTarget);
+    const file = fields.get('image');
+    const item = editor.item;
+    setPending(true);
+    setError('');
     try {
-      const res = await fetch('/api/admin/gallery', {
-        method: 'POST',
+      let base64Image: string | undefined;
+      if (file instanceof File && file.size) {
+        if (file.size > 10_000_000) throw new Error('Choose an image under 10 MB.');
+        base64Image = await readImage(file);
+      }
+      const response = await fetch('/api/admin/gallery', {
+        method: item ? 'PUT' : 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          title,
-          caption,
-          category,
-          imageFit,
-          base64Image: fileBase64,
+          id: item?.id,
+          title: fields.get('title'),
+          caption: fields.get('caption'),
+          altText: fields.get('altText'),
+          category: fields.get('category'),
+          imageFit: fields.get('imageFit'),
+          sortOrder: Number(fields.get('sortOrder')),
+          isVisible: fields.get('isVisible') === 'on',
+          base64Image,
         }),
       });
-
-      if (res.ok) {
-        setTitle('');
-        setCaption('');
-        setFileBase64(null);
-        fetchGallery();
-      } else {
-        alert('Upload failed.');
-      }
-    } catch (err) {
-      alert('Upload failed.');
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'The gallery item could not be saved.');
+      setEditor(null);
+      setMessage(item ? 'Gallery item updated.' : 'Image added to the gallery.');
+      await load();
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'The gallery item could not be saved.');
     } finally {
-      setUploading(false);
+      setPending(false);
     }
-  };
+  }
 
-  const handleDelete = async (id: string) => {
-    if (!confirm('Delete this media asset?')) return;
+  async function remove(item: GalleryMediaItem) {
+    if (pending || !window.confirm('Remove “' + item.title + '” from the public gallery?')) return;
+    setPending(true);
+    setError('');
+    setMessage('');
     try {
-      const res = await fetch(`/api/admin/gallery?id=${id}`, { method: 'DELETE' });
-      if (res.ok) {
-        fetchGallery();
-      }
-    } catch (err) {
-      alert('Delete failed.');
+      const response = await fetch('/api/admin/gallery?id=' + encodeURIComponent(item.id), { method: 'DELETE' });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'The gallery item could not be deleted.');
+      if (editor?.item?.id === item.id) setEditor(null);
+      setItems(previous => previous.filter(entry => entry.id !== item.id));
+      setMessage('Gallery item removed.');
+    } catch (error) {
+      setError(error instanceof Error ? error.message : 'The gallery item could not be deleted.');
+    } finally {
+      setPending(false);
     }
-  };
+  }
+
+  const item = editor?.item;
 
   return (
-    <div className="space-y-8 max-w-6xl">
-      <div>
-        <h1 className="text-2xl font-bold text-[#111111]">Cloud Gallery & Media CDN</h1>
-        <p className="text-xs text-[#595959] mt-1">
-          Upload and manage photos hosted on Cloudinary and displayed across the public gallery.
-        </p>
-      </div>
-
-      {/* Upload Form */}
-      <div className="bg-white rounded-none border border-[#D8D8D8] p-6 shadow-none">
-        <h2 className="text-sm font-bold text-[#111111] mb-4 flex items-center gap-2">
-          <Upload className="w-4 h-4 text-[#111111]" />
-          <span>Upload Image to Cloudinary</span>
-        </h2>
-
-        <form onSubmit={handleUpload} className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end">
-          <div className="md:col-span-4">
-            <label className="block text-xs font-semibold text-[#111111] mb-1">Select File</label>
-            <input
-              type="file"
-              accept="image/*"
-              required
-              onChange={handleFileChange}
-              className="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded file:border-0 file:text-xs file:font-semibold file:bg-[#F5F5F5] file:text-[#111111] hover:file:bg-[#D8D8D8]"
-            />
-          </div>
-
-          <div className="md:col-span-3">
-            <label className="block text-xs font-semibold text-[#111111] mb-1">Image Title</label>
-            <input
-              type="text"
-              required
-              value={title}
-              onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Field Survey"
-              className="w-full px-3 py-1.5 border border-[#D8D8D8] rounded-none text-xs"
-            />
-          </div>
-
-          <div className="md:col-span-3">
-            <label className="block text-xs font-semibold text-[#111111] mb-1">Category</label>
-            <select
-              value={category}
-              onChange={(e) => setCategory(e.target.value)}
-              className="w-full px-3 py-1.5 border border-[#D8D8D8] rounded-none text-xs"
-            >
-              <option value="Engineering">Engineering</option>
-              <option value="Construction">Construction</option>
-              <option value="Healthcare">Healthcare</option>
-              <option value="Community">Community</option>
-            </select>
-          </div>
-
-          <div className="md:col-span-3">
-            <label className="block text-xs font-semibold text-[#111111] mb-1">Display Mode</label>
-            <select
-              value={imageFit}
-              onChange={(e) => setImageFit(e.target.value as 'contain' | 'cover')}
-              className="w-full px-3 py-1.5 border border-[#D8D8D8] rounded-none text-xs bg-white"
-            >
-              <option value="contain">Fit / Logo (No Crop)</option>
-              <option value="cover">Fill / Photo (Edge-to-Edge)</option>
-            </select>
-          </div>
-
-          <div className="md:col-span-12">
-            {fileBase64 && (
-              <div className="mt-2">
-                <span className="block text-[11px] font-semibold text-[#595959] mb-1">
-                  Live Card Preview ({imageFit === 'contain' ? 'Fit / Logo' : 'Fill / Photo'}):
-                </span>
-                <div
-                  style={{
-                    minHeight: '180px',
-                    maxHeight: '220px',
-                    padding: imageFit === 'contain' ? '18px 24px' : '0px',
-                  }}
-                  className="w-full max-w-sm bg-[#F7FAF8] border border-[#D8D8D8] rounded-none flex items-center justify-center overflow-hidden"
-                >
-                  <img
-                    src={fileBase64}
-                    alt="Preview"
-                    style={
-                      imageFit === 'contain'
-                        ? { maxWidth: '100%', maxHeight: '184px', width: 'auto', height: 'auto', objectFit: 'contain' }
-                        : { width: '100%', height: '200px', objectFit: 'cover' }
-                    }
-                  />
-                </div>
-              </div>
-            )}
-          </div>
-
-          <div className="md:col-span-2">
-            <button
-              type="submit"
-              disabled={uploading}
-              className="w-full py-2 rounded-none text-xs font-semibold text-white bg-[#111111] hover:bg-[#333333] transition-colors disabled:opacity-50 flex items-center justify-center gap-1.5"
-            >
-              {uploading ? (
-                <>
-                  <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
-                  <span>Uploading…</span>
-                </>
-              ) : (
-                <span>Upload to CDN</span>
-              )}
-            </button>
+    <div className="max-w-6xl space-y-5">
+      <header className="flex flex-wrap items-end justify-between gap-4 border-b border-[#D8D8D8] pb-5">
+        <div>
+          <h1>Gallery</h1>
+          <p className="mt-2 text-sm text-[#595959]">Manage the images displayed in the public gallery.</p>
+        </div>
+        <button type="button" className="studio-button studio-button-primary" disabled={loading || !!loadError || pending} onClick={() => openEditor()}>
+          <Plus size={16} aria-hidden="true" /> Add image
+        </button>
+      </header>
+      {message && <p role="status" className="text-sm">{message}</p>}
+      {error && <p role="alert" className="studio-error">{error}</p>}
+      {editor && (
+        <form key={item?.id ?? 'new'} className="space-y-4 border border-[#D8D8D8] bg-white p-5" onSubmit={save}>
+          <h2 className="text-lg font-semibold">{item ? 'Edit gallery item' : 'Add image'}</h2>
+          <fieldset className="grid min-w-0 gap-4 sm:grid-cols-2" disabled={pending}>
+            <label className="studio-field">
+              Title
+              <input ref={formTitle} className="admin-field-input" name="title" defaultValue={item?.title} required maxLength={160} />
+            </label>
+            <label className="studio-field">
+              Category
+              <input className="admin-field-input" name="category" list="gallery-categories" defaultValue={item?.category || 'Engineering'} required maxLength={60} />
+            </label>
+            <datalist id="gallery-categories">{categories.map(category => <option key={category} value={category} />)}</datalist>
+            <label className="studio-field sm:col-span-2">
+              Caption
+              <textarea className="admin-field-input" name="caption" defaultValue={item?.caption ?? ''} maxLength={1000} rows={2} />
+            </label>
+            <label className="studio-field">
+              Alternative text
+              <input className="admin-field-input" name="altText" defaultValue={item?.altText} maxLength={250} />
+            </label>
+            <label className="studio-field">
+              {item ? 'Replacement image (optional)' : 'Image file'}
+              <input className="admin-field-input text-sm" type="file" name="image" accept={imageTypes} required={!item} />
+            </label>
+            <label className="studio-field">
+              Display mode
+              <select className="admin-field-input" name="imageFit" defaultValue={item?.imageFit ?? 'contain'}>
+                <option value="contain">Fit without cropping</option>
+                <option value="cover">Fill the frame</option>
+              </select>
+            </label>
+            <label className="studio-field">
+              Sort order
+              <input className="admin-field-input" name="sortOrder" type="number" min={0} max={2147483647} step={1} defaultValue={item?.sortOrder ?? (items.length ? items[items.length - 1].sortOrder + 1 : 0)} required />
+            </label>
+            <label className="flex items-center gap-2 text-sm">
+              <input type="checkbox" name="isVisible" defaultChecked={item?.isVisible ?? true} /> Show in public gallery
+            </label>
+          </fieldset>
+          <div className="flex flex-wrap gap-2">
+            <button type="submit" className="studio-button studio-button-primary" disabled={pending}>{pending ? 'Saving…' : item ? 'Save changes' : 'Upload image'}</button>
+            <button type="button" className="studio-button" disabled={pending} onClick={() => { setEditor(null); setError(''); }}>Cancel</button>
           </div>
         </form>
-      </div>
-
-      {/* Media Grid */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {items.map((item) => (
-          <div
-            key={item.id}
-            className="bg-white rounded-none border border-[#D8D8D8] overflow-hidden shadow-none flex flex-col justify-between"
-          >
-            <div
-              style={{
-                minHeight: '180px',
-                maxHeight: '220px',
-                padding: (item.imageFit || 'contain') === 'contain' ? '18px 24px' : '0px',
-              }}
-              className="w-full bg-[#F7FAF8] flex items-center justify-center overflow-hidden"
-            >
-              <img
-                src={item.imageUrl}
-                alt={item.title}
-                style={
-                  (item.imageFit || 'contain') === 'contain'
-                    ? { maxWidth: '100%', maxHeight: '184px', width: 'auto', height: 'auto', objectFit: 'contain' }
-                    : { width: '100%', height: '200px', objectFit: 'cover' }
-                }
-              />
-            </div>
-            <div className="p-4 flex items-center justify-between">
-              <div>
-                <h4 className="text-xs font-bold text-[#111111]">{item.title}</h4>
-                <span className="text-[10px] text-[#595959]">{item.category}</span>
+      )}
+      {loading && <p role="status" className="text-sm">Loading gallery…</p>}
+      {loadError && (
+        <div className="space-y-3">
+          <p role="alert" className="studio-error">{loadError}</p>
+          <button type="button" className="studio-button" onClick={load}>Try again</button>
+        </div>
+      )}
+      {!loading && !loadError && !items.length && <p className="text-sm">The gallery is empty. Add an image to get started.</p>}
+      {!loading && !loadError && (
+        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {items.map(item => (
+            <article key={item.id} className="min-w-0 border border-[#D8D8D8] bg-white">
+              <img src={item.imageUrl} alt={item.altText} loading="lazy"
+                className={'h-40 w-full bg-[#F5F5F5] ' + (item.imageFit === 'cover' ? 'object-cover' : 'object-contain p-3')} />
+              <div className="space-y-3 p-4">
+                <div>
+                  <h2 className="break-words text-sm font-semibold">{item.title}</h2>
+                  <p className="break-words text-xs text-[#595959]">{item.category} · {item.isVisible ? 'Published' : 'Hidden'}</p>
+                </div>
+                <div className="flex flex-wrap gap-2">
+                  <button type="button" className="studio-button" disabled={pending} aria-label={'Edit ' + item.title} onClick={() => openEditor(item)}>
+                    <Pencil size={14} aria-hidden="true" /> Edit
+                  </button>
+                  <button type="button" className="studio-button" disabled={pending} aria-label={'Delete ' + item.title} onClick={() => remove(item)}>
+                    <Trash2 size={14} aria-hidden="true" /> Delete
+                  </button>
+                </div>
               </div>
-              <button
-                type="button"
-                aria-label={`Delete ${item.title}`}
-                onClick={() => handleDelete(item.id)}
-                className="p-1.5 text-red-600 hover:text-red-700 hover:bg-red-50 rounded-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
-              >
-                <Trash2 className="w-4 h-4" aria-hidden="true" />
-              </button>
-            </div>
-          </div>
-        ))}
-      </div>
+            </article>
+          ))}
+        </div>
+      )}
     </div>
   );
 }

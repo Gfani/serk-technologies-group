@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
+import AdminCredentialsForm from '@/components/AdminCredentialsForm';
 import { Settings, Download, Upload, CheckCircle2, Save, Building, ShieldCheck, Mail, Phone, MapPin } from 'lucide-react';
 
 export default function AdminSettingsPage() {
@@ -110,6 +111,8 @@ export default function AdminSettingsPage() {
           <span>Website records successfully restored from JSON backup archive.</span>
         </div>
       )}
+
+      <AdminCredentialsForm />
 
       {/* Organization Settings Form */}
       <form onSubmit={handleSaveSettings} className="bg-white rounded-none border border-[#D8D8D8] p-6 shadow-none space-y-6">

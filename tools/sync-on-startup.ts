@@ -1,5 +1,5 @@
 import { getStoredProjects, getStoredSiteContent } from '../src/lib/contentStore';
-import { syncProjectsToHtml, syncGalleryToHtml, syncSiteContentToHtml, syncThemeToHtml } from '../src/lib/htmlSync';
+import { syncProjectsToHtml, syncSiteContentToHtml, syncThemeToHtml } from '../src/lib/htmlSync';
 import { prisma } from '../src/lib/prisma';
 import { getThemeSettings } from '../src/lib/themeStore';
 
@@ -19,18 +19,6 @@ async function syncOnStartup() {
 
     // 3. Theme tokens for the static site export
     syncThemeToHtml(await getThemeSettings());
-
-    // 4. Gallery items sync
-    try {
-      const gallery = await prisma.galleryItem.findMany({
-        where: { isVisible: true },
-        orderBy: { sortOrder: 'asc' },
-      });
-      syncGalleryToHtml(gallery);
-      console.log(`[STARTUP-SYNC] Synced ${gallery.length} gallery items to media gallery.`);
-    } catch (gErr) {
-      console.warn('[STARTUP-SYNC] Gallery sync skipped:', gErr);
-    }
 
     console.log('[STARTUP-SYNC] Full synchronization complete. All pages reflect current database state.');
   } catch (err) {

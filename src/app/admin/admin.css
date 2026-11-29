@@ -103,3 +103,14 @@
 @media (max-width: 374px) {
   .studio-presets, .studio-fields { grid-template-columns: 1fr; }
 }
+
+.admin-field-input {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: 8px 10px;
+  border: 1px solid #a8a8a8;
+  border-radius: 0;
+  background: #fff;
+  font-weight: 400;
+}
