@@ -2,6 +2,8 @@
    Applies the SERK Cursor Motion Figma design across ALL pages
    while preserving SERK brand tokens, /admin live sync, and smart contact links. */
 
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;600&family=Poppins:wght@400;500;600&display=swap');
+
 /* 1. Cursor Halo */
 .serk-cursor-halo {
   position: fixed;
@@ -119,6 +121,26 @@ body.home .serk-top-bar {
 
 .serk-header-logo {
   filter: brightness(0) invert(1);
+}
+
+.serk-brand-wordmark {
+  font: 600 31px/1 'Poppins', sans-serif;
+  color: #FFFFFF;
+  display: inline-flex;
+  align-items: center;
+  gap: 22px;
+  letter-spacing: -0.02em;
+}
+
+.serk-brand-wordmark small {
+  font: 400 8px/1 'Poppins', sans-serif;
+  letter-spacing: 0.08em;
+  color: #FFFFFF;
+}
+
+.serk-top-bar a {
+  font-size: 10px !important;
+  font-weight: 400 !important;
 }
 
 .serk-nav-link {

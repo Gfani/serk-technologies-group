@@ -619,8 +619,6 @@
     href="/wp-content/themes/royal-elementor-kit/serk-theme.css?v=20261123-mobile01">
   <link rel="stylesheet" id="serk-theme-tokens-css" href="/wp-content/themes/royal-elementor-kit/serk-theme-tokens.css">
   <script src="/wp-content/themes/royal-elementor-kit/serk-theme-sync.js"></script>
-	<link rel="stylesheet" id="serk-overview-css" href="/wp-content/themes/royal-elementor-kit/serk-overview.css">
-	<link rel="stylesheet" id="serk-cursor-motion-css" href="/wp-content/themes/royal-elementor-kit/serk-cursor-motion.css">
 </head>
 
 <body
@@ -775,9 +773,25 @@
         gap: 16px;
       }
 
-      .serk-btn-primary { background-color: #0D4634 !important; color: #FFFFFF !important; font-size: 13.5px; font-weight: 600; padding: 10px 20px; border-radius: 6px; text-decoration: none !important; display: inline-flex; align-items: center; border: 1px solid #0D4634; transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 140ms cubic-bezier(0.23, 1, 0.32, 1); }
+      .serk-btn-primary {
+        background-color: #0D4634 !important;
+        color: #FFFFFF !important;
+        font-size: 13.5px;
+        font-weight: 600;
+        padding: 10px 20px;
+        border-radius: 6px;
+        text-decoration: none !important;
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid #0D4634;
+        transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
 
-      .serk-btn-primary:hover { background-color: #2D735A !important; border-color: #2D735A; color: #FFFFFF !important; }
+      .serk-btn-primary:hover {
+        background-color: #2D735A !important;
+        border-color: #2D735A;
+        color: #FFFFFF !important;
+      }
 
       .serk-mobile-menu-toggle {
         display: none;
@@ -811,7 +825,19 @@
           display: none !important;
         }
 
-        .serk-header-cta-wrap .serk-btn-primary { background-color: #0D4634 !important; color: #FFFFFF !important; font-size: 13.5px; font-weight: 600; padding: 10px 20px; border-radius: 6px; text-decoration: none !important; display: inline-flex; align-items: center; border: 1px solid #0D4634; transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 140ms cubic-bezier(0.23, 1, 0.32, 1); }
+        .serk-header-cta-wrap .serk-btn-primary {
+          background-color: #0D4634 !important;
+          color: #FFFFFF !important;
+          font-size: 13.5px;
+          font-weight: 600;
+          padding: 10px 20px;
+          border-radius: 6px;
+          text-decoration: none !important;
+          display: inline-flex;
+          align-items: center;
+          border: 1px solid #0D4634;
+          transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+        }
 
         .serk-mobile-menu-toggle {
           display: flex !important;
@@ -880,46 +906,26 @@
         }
       }
     </style>
-    <!-- Row 1: Top Utility Bar (36px, #F4F7F5, 1px solid #DEE6E0) -->
+    <!-- Row 1: Top Utility Bar (36px) -->
     <div class="serk-top-bar">
       <div class="serk-header-container serk-top-bar-inner">
-        <div class="serk-top-bar-left">
+        <div class="serk-top-bar-left" style="gap: 32px;">
           <a href="/about_us/">About Us</a>
-          <span class="serk-sep">·</span>
           <a href="/partners/">Partners</a>
-          <span class="serk-sep">·</span>
           <a href="/gallery/">Gallery</a>
-          <span class="serk-sep">·</span>
           <a href="/insight/">Insights</a>
         </div>
-        <div class="serk-top-bar-right">
-          <a href="mailto:serktechgroup@gmail.com" class="serk-contact-link" aria-label="Email SERK Group">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px;vertical-align:-1px">
-              <rect width="20" height="16" x="2" y="4" rx="2" />
-              <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
-            </svg>
-            serktechgroup@gmail.com
-          </a>
-          <span class="serk-sep">·</span>
-          <a href="tel:+251 999 911 192" class="serk-contact-link" aria-label="Call SERK Group">
-            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
-              stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px;vertical-align:-1px">
-              <path
-                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z" />
-            </svg>
-            +251 999 911 192
-          </a>
-          <span class="serk-sep">·</span>
-          <a href="/contact_us/">Contact Us</a>
+        <div class="serk-top-bar-right" style="gap: 24px;">
+          <a href="mailto:serktechgroup@gmail.com" class="serk-contact-link" aria-label="Email SERK Group">serktechgroup@gmail.com</a>
+          <a href="tel:+251 999 911 192" class="serk-contact-link" aria-label="Call SERK Group">+251 999 911 192</a>
         </div>
       </div>
     </div>
-    <!-- Row 2: Main Navigation Bar (68px, #FFFFFF, 1px solid #DEE6E0) -->
+    <!-- Row 2: Main Navigation Bar (68px) -->
     <div class="serk-main-nav">
       <div class="serk-header-container serk-main-nav-inner">
         <a href="/" class="serk-brand-link" aria-label="SERK Technologies Group Home">
-          <img src="/wp-content/uploads/serk/serk-logo-wide.png?v=20261122-04" alt="SERK Technologies Group" class="serk-header-logo" width="200" height="38" style="height:38px;max-height:38px;width:auto;max-width:220px;display:block;object-fit:contain;">
+          <span class="serk-brand-wordmark">SERK <small>TECHNOLOGIES GROUP</small></span>
         </a>
         <nav class="serk-nav-desktop" aria-label="Main Navigation">
           <ul class="serk-menu">
@@ -959,956 +965,949 @@
     </div>
   </header>
 
-  <main id="main-content" class="serk-home-main serk-cm-home">
-  <style>
-    .serk-cm-home {
-      background-color: #FFFFFF;
-      color: #101010;
-      font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    }
-    .serk-cm-wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 0 max(4vw, 24px);
-      box-sizing: border-box;
-    }
-    .serk-cm-h1,
-    .serk-cm-h2,
-    .serk-cm-h3 {
-      font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
-      font-weight: 500;
-      letter-spacing: -0.04em;
-      line-height: 1.03;
-      margin: 0;
-    }
-    .serk-cm-h2 {
-      font-size: clamp(2.25rem, 4.4vw, 3.85rem);
-    }
-    .serk-cm-eyebrow {
-      display: block;
-      font-size: 11px;
-      font-weight: 500;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: #686868;
-      margin-bottom: 32px;
-    }
-    .serk-cm-eyebrow.is-dark {
-      color: #D0D0D0;
-    }
-    .serk-cm-btn-light {
-      min-height: 50px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      padding: 0 18px;
-      font-size: 12px;
-      font-weight: 500;
-      color: #111111 !important;
-      background: #FFFFFF !important;
-      border: 1px solid #FFFFFF;
-      border-radius: 0;
-      text-decoration: none !important;
-      transition: transform 180ms ease-out, background-color 180ms ease-out, color 180ms ease-out;
-    }
-    .serk-cm-btn-light:hover {
-      background: #ECECE8 !important;
-      transform: translate3d(0, -2px, 0);
-    }
-    .serk-cm-btn-dark {
-      min-height: 50px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 28px;
-      padding: 0 18px;
-      font-size: 12px;
-      font-weight: 500;
-      color: #FFFFFF !important;
-      background: #111111 !important;
-      border: 1px solid #111111;
-      border-radius: 0;
-      text-decoration: none !important;
-      transition: transform 180ms ease-out, background-color 180ms ease-out;
-    }
-    .serk-cm-btn-dark:hover {
-      background: #2A2A2A !important;
-      transform: translate3d(0, -2px, 0);
-    }
-
-    /* 1. HERO (Exact Figma 100svh Dark Canvas + 3D Cube + Angled Monochrome Photo) */
-    .serk-cm-hero {
-      height: 100svh;
-      min-height: 760px;
-      position: relative;
-      color: #FFFFFF;
-      background: #050505;
-      overflow: hidden;
-      isolation: isolate;
-      display: flex;
-      align-items: stretch;
-    }
-    .serk-cm-hero-photo {
-      position: absolute;
-      width: 55%;
-      height: 76%;
-      right: 0;
-      bottom: 0;
-      object-fit: cover;
-      filter: grayscale(100%) contrast(1.06);
-      transform: scale(1.025);
-      animation: serk-hero-breathe 12s cubic-bezier(0.65, 0, 0.35, 1) infinite alternate;
-      clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
-      opacity: 0.92;
-    }
-    .serk-cm-scrim {
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, #050505 0%, #050505 38%, rgba(5, 5, 5, 0.82) 55%, rgba(5, 5, 5, 0.28) 100%);
-      pointer-events: none;
-    }
-    .serk-hero-grid {
-      position: absolute;
-      z-index: 1;
-      inset: 0;
-      opacity: 0.32;
-      pointer-events: none;
-      background-image:
-        linear-gradient(rgba(255, 255, 255, 0.13) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.13) 1px, transparent 1px);
-      background-size: 72px 72px;
-      mask-image: linear-gradient(90deg, transparent 32%, black);
-      -webkit-mask-image: linear-gradient(90deg, transparent 32%, black);
-    }
-    .serk-hero-grid::before,
-    .serk-hero-grid::after {
-      content: "";
-      position: absolute;
-      background: rgba(255, 255, 255, 0.38);
-    }
-    .serk-hero-grid::before { width: 1px; height: 70%; right: 26%; top: 16%; }
-    .serk-hero-grid::after { height: 1px; width: 55%; right: 0; top: 52%; }
-
-    .serk-hero-object {
-      --scroll-depth: 0px;
-      position: absolute;
-      z-index: 3;
-      width: 280px;
-      height: 280px;
-      right: 17vw;
-      top: 31%;
-      perspective: 900px;
-      transform: translate3d(0, var(--scroll-depth), 0);
-      will-change: transform;
-      pointer-events: none;
-    }
-    .serk-hero-photo-stack {
-      position: absolute;
-      inset: -115px -135px;
-      transform-style: preserve-3d;
-      transform: rotateX(calc(var(--global-rx, 0deg) * 0.3)) rotateY(calc(var(--global-ry, 0deg) * 0.35));
-    }
-    .serk-photo-plane {
-      position: absolute;
-      display: block;
-      width: 130px;
-      height: 172px;
-      border: 1px solid rgba(255, 255, 255, 0.65);
-      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
-      overflow: hidden;
-    }
-    .serk-photo-plane img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      filter: grayscale(100%) contrast(1.06);
-      display: block;
-    }
-    .serk-plane-one { left: 0; top: 44px; transform: translateZ(-70px) rotateY(16deg); }
-    .serk-plane-two { right: 0; bottom: 26px; transform: translateZ(35px) rotateY(-12deg); }
-
-    .serk-system-cube {
-      position: absolute;
-      width: 148px;
-      height: 148px;
-      left: 66px;
-      top: 62px;
-      transform-style: preserve-3d;
-      transform: rotateX(calc(-22deg + var(--global-rx, 0deg))) rotateY(calc(36deg + var(--global-ry, 0deg)));
-      transition: transform 80ms linear;
-    }
-    .serk-cube-face {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      border: 1px solid rgba(255, 255, 255, 0.82);
-      background: rgba(8, 8, 8, 0.85);
-      color: #FFFFFF;
-      font: 600 19px/1.05 'Inter', sans-serif;
-      letter-spacing: -0.03em;
-      backface-visibility: hidden;
-      text-align: center;
-    }
-    .serk-cube-face small {
-      margin-top: 8px;
-      font: 500 7.5px 'Poppins', sans-serif;
-      letter-spacing: 0.12em;
-      color: rgba(255, 255, 255, 0.85);
-    }
-    .serk-cube-front { transform: translateZ(74px); }
-    .serk-cube-back { transform: rotateY(180deg) translateZ(74px); background: #FFFFFF; color: #101010; }
-    .serk-cube-back small { color: #555555; }
-    .serk-cube-right { transform: rotateY(90deg) translateZ(74px); font-size: 11px; }
-    .serk-cube-left { transform: rotateY(-90deg) translateZ(74px); font-size: 11px; }
-    .serk-cube-top { transform: rotateX(90deg) translateZ(74px); font-size: 9px; }
-    .serk-cube-bottom { transform: rotateX(-90deg) translateZ(74px); font-size: 9px; }
-
-    .serk-orbit {
-      position: absolute;
-      border: 1px solid rgba(255, 255, 255, 0.55);
-      border-radius: 50%;
-      inset: 15px;
-      transform: rotateX(68deg) rotateZ(18deg);
-    }
-    .serk-orbit-one { animation: serk-orbit-spin 11s linear infinite; }
-    .serk-orbit-two {
-      inset: 36px -12px;
-      transform: rotateY(72deg) rotateZ(30deg);
-      animation: serk-orbit-spin-rev 15s linear infinite;
-    }
-    @keyframes serk-orbit-spin { to { transform: rotateX(68deg) rotateZ(378deg); } }
-    @keyframes serk-orbit-spin-rev { to { transform: rotateY(72deg) rotateZ(-330deg); } }
-    @keyframes serk-hero-breathe { to { transform: scale(1.075) translate3d(-0.4%, 0.3%, 0); } }
-
-    .serk-cm-hero-content {
-      position: relative;
-      z-index: 4;
-      width: 100%;
-      max-width: 1360px;
-      margin: 0 auto;
-      padding: 148px max(5vw, 24px) 55px;
-      display: flex;
-      flex-direction: column;
-      box-sizing: border-box;
-    }
-    .serk-cm-hero-index {
-      display: block;
-      color: #D0D0D0;
-      font: 500 11px/1.5 'Poppins', sans-serif;
-      letter-spacing: 0.02em;
-    }
-    .serk-cm-hero h1 {
-      font-size: clamp(3.2rem, 7.8vw, 7.2rem);
-      line-height: 0.94;
-      letter-spacing: -0.055em;
-      max-width: 1050px;
-      color: #FFFFFF !important;
-      margin: 40px 0 0 0;
-    }
-    .serk-cm-hero-support {
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 30px;
-      align-items: start;
-      margin-top: auto;
-    }
-    .serk-cm-hero-support b {
-      display: block;
-      font-size: clamp(1rem, 1.45vw, 1.35rem);
-      font-weight: 500;
-      color: #FFFFFF;
-    }
-    .serk-cm-hero-support p {
-      color: #E2E2E2 !important;
-      font-size: 13px;
-      line-height: 1.6;
-      margin: 0;
-    }
-    .serk-cm-hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
-      margin-top: 48px;
-    }
-
-    /* 2. SECTOR STRIP */
-    .serk-cm-sector-strip {
-      min-height: 130px;
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      padding: 32px max(5vw, 24px);
-      border-bottom: 1px solid #111111;
-      background: #FFFFFF;
-    }
-    .serk-cm-sector-strip > div {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 0 24px;
-      border-left: 1px solid #DDDDDD;
-    }
-    .serk-cm-sector-strip > div:first-child {
-      padding-left: 0;
-      border-left: 0;
-    }
-    .serk-cm-sector-strip span {
-      color: #777777;
-      font-size: 10px;
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-    .serk-cm-sector-strip b {
-      font-size: 15px;
-      font-weight: 600;
-      color: #111111;
-    }
-
-    /* 3. PARTNERS STRIP */
-    .serk-cm-clients {
-      padding: 52px max(5vw, 24px) 72px;
-      border-bottom: 1px solid #111111;
-      background: #FFFFFF;
-      text-align: center;
-    }
-    .serk-clients-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 20px;
-      margin: 32px auto 28px;
-      max-width: 1040px;
-    }
-    .serk-client-box {
-      background: #FFFFFF;
-      border: 1px solid #E2E2DE;
-      padding: 20px;
-      height: 104px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: border-color 180ms ease-out, transform 180ms ease-out;
-    }
-    .serk-client-box:hover {
-      border-color: #111111;
-      transform: translate3d(0, -2px, 0);
-    }
-    .serk-client-box img {
-      max-height: 62px;
-      max-width: 100%;
-      width: auto;
-      object-fit: contain;
-    }
-
-    /* 4. ABOUT SECTION */
-    .serk-cm-sec {
-      padding: clamp(64px, 7vw, 108px) 0;
-    }
-    .serk-cm-split-title {
-      display: grid;
-      grid-template-columns: 1fr 2.15fr;
-      gap: 50px;
-      align-items: start;
-    }
-    .serk-cm-image-pair {
-      display: grid;
-      grid-template-columns: 1.9fr 1fr;
-      gap: 3.3vw;
-      align-items: end;
-      margin-top: 72px;
-      perspective: 1400px;
-    }
-    .serk-cm-image-pair figure {
-      margin: 0;
-      background: #101010;
-    }
-    .serk-cm-image-pair figure.wide { height: 520px; }
-    .serk-cm-image-pair figure.wide img,
-    .serk-cm-image-pair > div figure img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .serk-cm-image-pair > div {
-      display: flex;
-      flex-direction: column;
-      gap: 56px;
-      color: #555555;
-      font-size: 14px;
-      line-height: 1.65;
-    }
-    .serk-cm-image-pair > div figure { height: 310px; }
-    .serk-cm-about-end {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 24px;
-      margin-top: 48px;
-    }
-    .serk-cm-about-end b {
-      font-size: 15px;
-      font-weight: 500;
-      color: #111111;
-    }
-
-    /* 5. SOLUTIONS SECTION (High-Contrast Black) */
-    .serk-cm-solutions {
-      background: #000000;
-      color: #FFFFFF;
-      border-block: 1px solid #333333;
-    }
-    .serk-cm-solutions .serk-cm-split-title {
-      grid-template-columns: 2fr 1fr;
-      align-items: end;
-    }
-    .serk-cm-solutions .serk-cm-split-title p {
-      color: #BBBBBB !important;
-      font-size: 14px;
-      margin: 0;
-      line-height: 1.6;
-    }
-    .serk-cm-sol-grid {
-      display: grid;
-      grid-template-columns: 1.85fr 1fr;
-      gap: 3.3vw;
-      align-items: end;
-      margin-top: 72px;
-    }
-    .serk-cm-media-card {
-      min-height: 500px;
-      position: relative;
-      background: #101010;
-    }
-    .serk-cm-media-card.large { min-height: 600px; }
-    .serk-cm-media-card > img {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .serk-cm-media-overlay {
-      position: relative;
-      z-index: 2;
-      min-height: inherit;
-      padding: 28px;
-      display: flex;
-      flex-direction: column;
-      background: linear-gradient(180deg, rgba(5, 5, 5, 0.2) 0%, rgba(5, 5, 5, 0.82) 70%, rgba(5, 5, 5, 0.94) 100%);
-      box-sizing: border-box;
-    }
-    .serk-cm-media-overlay > span {
-      color: #D0D0D0;
-      font-size: 12px;
-      font-weight: 600;
-    }
-    .serk-cm-media-overlay h3 {
-      font-size: clamp(2rem, 3.4vw, 3.1rem);
-      color: #FFFFFF !important;
-      margin-top: auto;
-    }
-    .serk-cm-media-overlay p {
-      color: #E1E1E1 !important;
-      margin: 28px 0;
-      font-size: 14px;
-      line-height: 1.6;
-      max-width: 44ch;
-    }
-    .serk-cm-media-overlay a {
-      color: #FFFFFF;
-      font-size: 13px;
-      font-weight: 500;
-      text-decoration: none;
-    }
-
-    /* 6. THE SERK DIFFERENCE (50/50 Split) */
-    .serk-cm-difference {
-      display: grid;
-      grid-template-columns: 1fr 1.05fr;
-      border-bottom: 1px solid #111111;
-      background: #FFFFFF;
-    }
-    .serk-cm-difference > figure {
-      margin: 0;
-      min-height: 740px;
-      background: #101010;
-    }
-    .serk-cm-difference > figure img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .serk-cm-diff-body {
-      padding: clamp(48px, 6.5vw, 96px) max(4.5vw, 24px);
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-    .serk-cm-pillars {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 48px 36px;
-      margin-top: 56px;
-    }
-    .serk-cm-pillars > div {
-      border-top: 1px solid #DDDDDD;
-      padding-top: 20px;
-      display: grid;
-      gap: 16px;
-    }
-    .serk-cm-pillars span {
-      color: #686868;
-      font-size: 11px;
-    }
-    .serk-cm-pillars b {
-      font-size: 16px;
-      font-weight: 500;
-      color: #111111;
-    }
-    .serk-cm-pillars p {
-      color: #686868 !important;
-      font-size: 12px;
-      line-height: 1.6;
-      margin: 0;
-    }
-
-    /* 7. ECOSYSTEM DIRECTORY */
-    .serk-cm-directory {
-      background: #000000;
-      color: #FFFFFF;
-    }
-    .serk-cm-dir-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.7fr;
-      gap: 8vw;
-      align-items: start;
-    }
-    .serk-cm-dir-list {
-      display: flex;
-      flex-direction: column;
-    }
-    .serk-cm-dir-row {
-      width: 100%;
-      min-height: 86px;
-      display: grid;
-      grid-template-columns: 50px 1fr 30px;
-      align-items: center;
-      text-decoration: none;
-      color: #FFFFFF;
-      border-bottom: 1px solid #393939;
-      padding: 12px 14px 12px 0;
-      transition: padding-left 180ms ease-out, background-color 180ms ease-out, color 180ms ease-out;
-      box-sizing: border-box;
-    }
-    .serk-cm-dir-row:hover {
-      padding-left: 14px;
-      background: #FFFFFF;
-      color: #111111;
-    }
-    .serk-cm-dir-row span {
-      color: #888888;
-      font-size: 11px;
-    }
-    .serk-cm-dir-row b {
-      font-size: clamp(18px, 1.7vw, 24px);
-      font-weight: 500;
-    }
-    .serk-cm-dir-row small {
-      display: block;
-      font-size: 12px;
-      color: #999999;
-      margin-top: 2px;
-    }
-    .serk-cm-dir-row:hover small { color: #555555; }
-    .serk-cm-dir-row em {
-      font-style: normal;
-      font-size: 22px;
-    }
-
-    /* 8. INSIGHTS */
-    .serk-cm-insights {
-      background: #000000;
-      color: #FFFFFF;
-      border-top: 1px solid #393939;
-    }
-    .serk-cm-insights-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 40px;
-      margin-bottom: 72px;
-    }
-    .serk-cm-insights-grid {
-      display: grid;
-      grid-template-columns: 1.7fr 1fr;
-      gap: 3.3vw;
-      align-items: start;
-      perspective: 1400px;
-    }
-    .serk-cm-insight-card figure {
-      margin: 0 0 24px 0;
-      overflow: hidden;
-      background: #101010;
-    }
-    .serk-cm-insight-card figure img {
-      display: block;
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-    .serk-cm-insight-feature figure { height: 480px; }
-    .serk-cm-insight-side {
-      display: grid;
-      gap: 56px;
-    }
-    .serk-cm-insight-side figure { height: 210px; }
-    .serk-cm-insight-meta {
-      color: #999999;
-      font-size: 10px;
-      font-weight: 500;
-      text-transform: uppercase;
-    }
-    .serk-cm-insight-card h3 {
-      font-size: clamp(1.6rem, 2.8vw, 2.5rem);
-      color: #FFFFFF !important;
-      margin: 18px 0 24px;
-    }
-    .serk-cm-insight-side h3 { font-size: 24px; }
-    .serk-cm-insight-card h3 a {
-      color: inherit !important;
-      text-decoration: none;
-    }
-    .serk-cm-insight-card p {
-      color: #BDBDBD !important;
-      font-size: 13px;
-      line-height: 1.65;
-      margin: 0 0 20px;
-    }
-    .serk-cm-insight-more {
-      color: #FFFFFF;
-      font-size: 12px;
-      font-weight: 500;
-      text-decoration: none;
-    }
-
-    /* 9. FINAL CTA BAND */
-    .serk-cm-cta {
-      background: #000000;
-      color: #FFFFFF;
-      padding: 76px 0;
-      border-top: 1px solid #393939;
-    }
-    .serk-cm-cta-flex {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 40px;
-    }
-    .serk-cm-cta-right {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      gap: 32px;
-    }
-    .serk-cm-cta-right p {
-      color: #AAAAAA !important;
-      font-size: 14px;
-      margin: 0;
-      line-height: 1.65;
-    }
-    .serk-insight-link {
-      font-size: 13px;
-      font-weight: 600;
-      color: #111111;
-      text-decoration: none;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-    }
-    .serk-insight-link:hover { text-decoration: underline; }
-
-    @media (max-width: 960px) {
-      .serk-hero-object { right: 2vw; opacity: 0.72; transform: scale(0.8); }
-      .serk-cm-split-title,
-      .serk-cm-image-pair,
-      .serk-cm-sol-grid,
-      .serk-cm-difference,
-      .serk-cm-dir-grid,
-      .serk-cm-insights-grid {
-        grid-template-columns: 1fr;
+  <main id="main-content" class="serk-home-main">
+    <style>
+      .serk-home-main {
+        background-color: var(--serk-theme-bg, #FFFFFF);
+        color: var(--serk-theme-text, #101513);
+        font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
       }
-      .serk-cm-difference > figure { min-height: 440px; }
-      .serk-clients-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    @media (max-width: 768px) {
-      .serk-cm-hero { height: auto; min-height: 620px; }
-      .serk-cm-hero-photo { width: 100%; height: 60%; opacity: 0.45; clip-path: none; }
-      .serk-cm-scrim { background: linear-gradient(180deg, #050505 12%, rgba(5,5,5,0.82) 58%, rgba(5,5,5,0.48)); }
-      .serk-hero-grid,
-      .serk-hero-object { display: none !important; }
-      .serk-cm-hero-content { padding: 112px 22px 44px; }
-      .serk-cm-hero h1 { font-size: 48px; margin-top: 24px; }
-      .serk-cm-hero-support { grid-template-columns: 1fr; gap: 16px; padding-top: 32px; }
-      .serk-cm-sector-strip { grid-template-columns: 1fr; padding: 20px; }
-      .serk-cm-sector-strip > div { padding: 16px 0; border-left: 0; border-top: 1px solid #DDDDDD; }
-      .serk-cm-sector-strip > div:first-child { border-top: 0; }
-      .serk-cm-image-pair figure.wide,
-      .serk-cm-image-pair > div figure { height: 320px; }
-      .serk-cm-pillars { grid-template-columns: 1fr; }
-      .serk-cm-insight-feature figure,
-      .serk-cm-insight-side figure { height: 260px; }
-      .serk-clients-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (prefers-reduced-motion: reduce), (pointer: coarse) {
-      .serk-cm-hero-photo,
-      .serk-orbit-one,
-      .serk-orbit-two { animation: none !important; }
-      .serk-system-cube { transform: rotateX(-22deg) rotateY(36deg) !important; transition: none !important; }
-      .serk-hero-object { transform: none !important; }
-    }
-  </style>
 
-  <!-- 1. HERO -->
-  <section class="serk-cm-hero">
-    <img class="serk-cm-hero-photo" src="/images/cursor-motion/a185d.png" alt="SERK engineering team collaborating in a technology studio" />
-    <div class="serk-cm-scrim" aria-hidden="true"></div>
-    <div class="serk-hero-grid" aria-hidden="true"></div>
-    <div class="serk-hero-object" data-float="-0.035" aria-hidden="true">
-      <div class="serk-hero-photo-stack">
-        <span class="serk-photo-plane serk-plane-one"><img src="/images/cursor-motion/f0389.png" alt="" /></span>
-        <span class="serk-photo-plane serk-plane-two"><img src="/images/cursor-motion/3dcb9.png" alt="" /></span>
-      </div>
-      <div class="serk-system-cube">
-        <span class="serk-cube-face serk-cube-front">SERK<small>SYSTEMS</small></span>
-        <span class="serk-cube-face serk-cube-back">23+<small>PLATFORMS</small></span>
-        <span class="serk-cube-face serk-cube-right">BUILD</span>
-        <span class="serk-cube-face serk-cube-left">THINK</span>
-        <span class="serk-cube-face serk-cube-top">CONNECT</span>
-        <span class="serk-cube-face serk-cube-bottom">OPERATE</span>
-      </div>
-      <div class="serk-orbit serk-orbit-one"></div>
-      <div class="serk-orbit serk-orbit-two"></div>
-    </div>
+      .serk-home-wrap {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+        box-sizing: border-box;
+      }
 
-    <div class="serk-cm-hero-content">
-      <span class="serk-cm-hero-index">01 / CONNECTED BY DESIGN</span>
-      <h1 class="elementor-heading-title elementor-size-default serk-cm-h1">We engineer<br />the systems behind<br />better business.</h1>
-      <div class="serk-cm-hero-support">
-        <b>Enterprise technology. Built for your reality.</b>
-        <p>From intelligent construction to connected healthcare.<br />One technology family. A stronger way forward.</p>
-      </div>
-      <div class="serk-cm-hero-actions">
-        <a href="/contact_us/" class="serk-cm-btn-light">Discuss your project <span>&rarr;</span></a>
-        <a href="/products/" class="serk-cm-btn-light">Explore 23+ platforms <span>&rarr;</span></a>
-      </div>
-    </div>
-  </section>
+      .serk-home-serif {
+        font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
+      }
 
-  <!-- 2. SECTOR STRIP -->
-  <div class="serk-cm-sector-strip serk-motion-reveal">
-    <div><span>Construction</span><b>BOQ &amp; AI Estimator &rarr;</b></div>
-    <div><span>Healthcare</span><b>Hospital &amp; Clinic OS &rarr;</b></div>
-    <div><span>Enterprise</span><b>Finance, POS &amp; ERP &rarr;</b></div>
-  </div>
+      /* 1. HERO SECTION */
+      .serk-hero-sec {
+        padding: 64px 0 72px;
+        border-bottom: 1px solid var(--serk-theme-border, #DEE6E0);
+        background-color: var(--serk-theme-bg, #FFFFFF);
+      }
 
-  <!-- 3. SOME OF OUR CLIENTS & PARTNERS -->
-  <section class="serk-cm-clients serk-motion-reveal">
-    <div class="serk-cm-wrap">
-      <span class="serk-cm-eyebrow">TRUSTED ACROSS INDUSTRIES</span>
-      <h2 class="serk-cm-h2" style="font-size: clamp(1.85rem, 3vw, 2.5rem);">Some of Our Clients</h2>
-      <div class="serk-clients-grid">
-        <div class="serk-client-box"><img src="/wp-content/uploads/serk/partner-kabun.png" alt="KaBUN Coffee" loading="lazy" /></div>
-        <div class="serk-client-box"><img src="/wp-content/uploads/serk/partner-yummy.png" alt="Yummy Café & Bakery" loading="lazy" /></div>
-        <div class="serk-client-box"><img src="/wp-content/uploads/serk/partner-vision.png" alt="Vision Real Estate" loading="lazy" /></div>
-        <div class="serk-client-box"><img src="/wp-content/uploads/serk/partner-senselet.png" alt="Senselet Construction PLC" loading="lazy" /></div>
-      </div>
+      .serk-hero-grid {
+        display: grid;
+        grid-template-columns: 1.08fr 0.92fr;
+        gap: 56px;
+        align-items: center;
+      }
 
-      <a href="/partners/" class="serk-insight-link">Explore Partner Network &rarr;</a>
-    </div>
-  </section>
+      .serk-hero-h1 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(2.35rem, 4.3vw, 3.75rem);
+        font-weight: 700;
+        line-height: 1.08;
+        letter-spacing: -0.025em;
+        color: var(--serk-theme-text, #101513);
+        margin: 0 0 22px 0;
+        text-wrap: balance;
+      }
 
-  <!-- 4. ABOUT US -->
-  <section class="serk-cm-sec serk-motion-reveal">
-    <div class="serk-cm-wrap">
-      <div class="serk-cm-split-title">
-        <span class="serk-cm-eyebrow">01 — ABOUT US</span>
-        <h2 class="serk-cm-h2">We build software<br />that thinks ahead.</h2>
-      </div>
-      <div class="serk-cm-image-pair">
-        <figure class="serk-depth-media wide" data-depth="18" data-tilt>
-          <img src="/images/cursor-motion/a185d.png" alt="SERK Software Engineering" loading="lazy" />
-        </figure>
-        <div>
-          <p>Serk Group is a software company with one simple belief: every organisation deserves systems as smart as the people who use them. Our family of intelligent business products covers construction management and estimating, hospital management, finance, point of sale and automation, all designed to work beautifully together.</p>
-          <figure class="serk-depth-media" data-depth="14" data-tilt>
-            <img src="/images/cursor-motion/f0389.png" alt="SERK Construction Intelligence" loading="lazy" />
-          </figure>
-        </div>
-      </div>
-      <div class="serk-cm-about-end">
-        <b>Built in Tigray. Engineered for what comes next.</b>
-        <a href="/about_us/" class="serk-cm-btn-dark">Explore our story <span>&rarr;</span></a>
-      </div>
-    </div>
-  </section>
+      .serk-hero-lead p {
+        font-size: 1.05rem;
+        line-height: 1.72;
+        color: var(--serk-theme-text-muted, #5B6761);
+        margin: 0 0 30px 0;
+        max-width: 58ch;
+      }
 
-  <!-- 5. OUR SOLUTIONS -->
-  <section class="serk-cm-sec serk-cm-solutions serk-motion-reveal">
-    <div class="serk-cm-wrap">
-      <span class="serk-cm-eyebrow is-dark">02 — OUR SOLUTIONS</span>
-      <div class="serk-cm-split-title">
-        <h2 class="serk-cm-h2">Not just software.<br />A better way to operate.</h2>
-        <p>Connected enterprise software shaped around real operational demands and honest engineering.</p>
-      </div>
-      <div class="serk-cm-sol-grid">
-        <article class="serk-cm-media-card large serk-depth-media" data-depth="16" data-tilt>
-          <img src="/images/cursor-motion/f0389.png" alt="Smart Industry Platforms" loading="lazy" />
-          <div class="serk-cm-media-overlay">
-            <span>01</span>
-            <h3 class="serk-cm-h3">Smart industry<br />platforms</h3>
-            <p>Serk Construction with its AI Estimator and the AI-assisted Serk Hospital Management System run your core operations from first click to final report.</p>
-            <a href="/products/">Explore platforms &rarr;</a>
+      .serk-hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 14px;
+        margin-bottom: 36px;
+      }
+
+      .serk-btn-ghost {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 11px 20px;
+        border-radius: 6px;
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--serk-theme-text, #101513);
+        background: transparent;
+        border: 1px solid var(--serk-theme-border, #DEE6E0);
+        text-decoration: none;
+        transition: border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .serk-btn-ghost:hover {
+        border-color: var(--serk-theme-accent, #E3AB72);
+        background-color: rgba(227, 171, 114, 0.08);
+      }
+
+      .serk-btn-ghost:active {
+        transform: scale(0.97);
+      }
+
+      .serk-hero-pillars {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 16px;
+        padding-top: 24px;
+        border-top: 1px solid var(--serk-theme-border, #DEE6E0);
+      }
+
+      .serk-hero-pillar-label {
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: #9A5B20;
+        margin-bottom: 4px;
+        display: block;
+      }
+
+      .serk-hero-pillar-text {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--serk-theme-text, #101513);
+      }
+
+      .serk-hero-visual {
+        position: relative;
+        border-radius: 14px;
+        overflow: hidden;
+        border: 1px solid var(--serk-theme-border, #DEE6E0);
+        background: #101513;
+        box-shadow: 0 20px 44px rgba(16, 21, 19, 0.09);
+      }
+
+      .serk-hero-visual img {
+        width: 100%;
+        height: 440px;
+        object-fit: cover;
+        display: block;
+        opacity: 0.92;
+      }
+
+      .serk-hero-caption {
+        background: #101513;
+        padding: 18px 22px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+
+      .serk-hero-caption-title {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: #FFFFFF;
+        margin: 0;
+      }
+
+      .serk-hero-caption-sub {
+        font-size: 12px;
+        color: #9AB4A9;
+        margin: 2px 0 0 0;
+      }
+
+      .serk-hero-caption-tag {
+        font-size: 11px;
+        font-weight: 700;
+        color: #E3AB72;
+        background: rgba(227, 171, 114, 0.12);
+        border: 1px solid rgba(227, 171, 114, 0.35);
+        padding: 5px 10px;
+        border-radius: 4px;
+        white-space: nowrap;
+      }
+
+      /* SHARED SECTION STYLING */
+      .serk-sec-pad {
+        padding: 80px 0;
+      }
+
+      .serk-sec-alt {
+        background-color: #F7FAF8;
+        border-top: 1px solid var(--serk-theme-border, #DEE6E0);
+        border-bottom: 1px solid var(--serk-theme-border, #DEE6E0);
+      }
+
+      .serk-eyebrow-line {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 11.5px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.1em;
+        color: #9A5B20;
+        margin-bottom: 12px;
+      }
+
+      .serk-eyebrow-line::before {
+        content: '';
+        width: 22px;
+        height: 2px;
+        background-color: #E3AB72;
+        display: inline-block;
+      }
+
+      .serk-sec-h2 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: clamp(1.85rem, 3vw, 2.5rem);
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        color: var(--serk-theme-text, #101513);
+        margin: 0 0 16px 0;
+      }
+
+      .serk-sec-sub {
+        font-size: 1rem;
+        line-height: 1.65;
+        color: var(--serk-theme-text-muted, #5B6761);
+        max-width: 62ch;
+        margin: 0;
+      }
+
+      /* 2. ABOUT SECTION */
+      .serk-about-grid {
+        display: grid;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 56px;
+        align-items: center;
+      }
+
+      .serk-about-photos {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .serk-about-photo-card {
+        border-radius: 10px;
+        overflow: hidden;
+        border: 1px solid var(--serk-theme-border, #DEE6E0);
+        background: #FFFFFF;
+      }
+
+      .serk-about-photo-card img {
+        width: 100%;
+        height: 290px;
+        object-fit: cover;
+        display: block;
+      }
+
+      .serk-about-photo-card.offset {
+        margin-top: 28px;
+      }
+
+      /* 3. SOLUTIONS CARDS */
+      .serk-solutions-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 28px;
+        margin-top: 40px;
+      }
+
+      .serk-sol-card {
+        background: var(--serk-theme-card-bg, #FFFFFF);
+        border: 1px solid var(--serk-theme-border, #DEE6E0);
+        border-radius: 12px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .serk-sol-card:hover {
+        border-color: #E3AB72;
+        transform: translateY(-2px);
+      }
+
+      .serk-sol-media {
+        height: 220px;
+        background: #101513;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .serk-sol-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+        opacity: 0.88;
+      }
+
+      .serk-sol-body {
+        padding: 28px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        justify-content: space-between;
+      }
+
+      .serk-sol-body h3 {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.45rem;
+        font-weight: 700;
+        color: var(--serk-theme-text, #101513);
+        margin: 0 0 10px 0;
+      }
+
+      .serk-sol-body p {
+        font-size: 0.95rem;
+        line-height: 1.65;
+        color: var(--serk-theme-text-muted, #5B6761);
+        margin: 0 0 22px 0;
+      }
+
+      /* 4. WHY CHOOSE SERK */
+      .serk-why-grid {
+        display: grid;
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 52px;
+        align-items: center;
+      }
+
+      .serk-why-pillars {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 18px;
+        margin-top: 28px;
+      }
+
+      .serk-why-item {
+        background: var(--serk-theme-card-bg, #FFFFFF);
+        border: 1px solid var(--serk-theme-border, #DEE6E0);
+        border-radius: 10px;
+        padding: 22px;
+      }
+
+      .serk-why-icon {
+        width: 34px;
+        height: 34px;
+        border-radius: 6px;
+        background: rgba(227, 171, 114, 0.14);
+        border: 1px solid rgba(227, 171, 114, 0.35);
+        color: #9A5B20;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+      }
+
+      .serk-why-item h3 {
+        font-size: 1rem;
+        font-weight: 700;
+        color: var(--serk-theme-text, #101513);
+        margin: 0 0 6px 0;
+        font-family: 'Poppins', sans-serif;
+      }
+
+      .serk-why-item p {
+        font-size: 0.88rem;
+        line-height: 1.55;
+        color: var(--serk-theme-text-muted, #5B6761);
+        margin: 0;
+      }
+
+      /* 5. SERK FAMILY STRIP */
+      .serk-family-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+        gap: 14px;
+        margin-top: 36px;
+      }
+
+      .serk-family-tile {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        padding: 16px 18px;
+        background: var(--serk-theme-card-bg, #FFFFFF);
+        border: 1px solid var(--serk-theme-border, #DEE6E0);
+        border-radius: 8px;
+        text-decoration: none;
+        transition: border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 140ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .serk-family-tile:hover {
+        border-color: #E3AB72;
+        transform: translateY(-2px);
+      }
+
+      .serk-family-tile img {
+        width: 42px;
+        height: 42px;
+        object-fit: contain;
+        flex-shrink: 0;
+      }
+
+      .serk-family-tile-name {
+        font-size: 13.5px;
+        font-weight: 600;
+        color: var(--serk-theme-text, #101513);
+        display: block;
+      }
+
+      .serk-family-tile-role {
+        font-size: 11.5px;
+        color: var(--serk-theme-text-muted, #5B6761);
+        display: block;
+      }
+
+      /* 6. CLIENTS BAR */
+      .serk-clients-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+        gap: 16px;
+        margin: 32px 0 22px;
+      }
+
+      .serk-client-box {
+        background: #F7FAF8;
+        border: 1px solid var(--serk-theme-border, #DEE6E0);
+        border-radius: 8px;
+        padding: 20px 18px;
+        min-height: 88px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .serk-client-box img {
+        max-height: 46px;
+        max-width: 100%;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+      }
+
+      /* 7. INSIGHTS GRID */
+      .serk-insights-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 24px;
+        margin-top: 36px;
+      }
+
+      .serk-insight-card {
+        background: var(--serk-theme-card-bg, #FFFFFF);
+        border: 1px solid var(--serk-theme-border, #DEE6E0);
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      .serk-insight-card:hover {
+        border-color: #E3AB72;
+        transform: translateY(-2px);
+      }
+
+      .serk-insight-thumb {
+        min-height: 180px;
+        max-height: 210px;
+        background: #F7FAF8;
+        border-bottom: 1px solid var(--serk-theme-border, #DEE6E0);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 14px;
+        box-sizing: border-box;
+      }
+
+      .serk-insight-thumb img {
+        max-width: 100%;
+        max-height: 180px;
+        width: auto;
+        height: auto;
+        object-fit: contain;
+        display: block;
+      }
+
+      .serk-insight-body {
+        padding: 22px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+        justify-content: space-between;
+      }
+
+      .serk-insight-date {
+        font-size: 11.5px;
+        font-weight: 600;
+        color: #9A5B20;
+        margin-bottom: 8px;
+        display: block;
+      }
+
+      .serk-insight-title {
+        font-family: 'Playfair Display', Georgia, serif;
+        font-size: 1.18rem;
+        font-weight: 700;
+        line-height: 1.3;
+        color: var(--serk-theme-text, #101513);
+        margin: 0 0 10px 0;
+      }
+
+      .serk-insight-title a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      .serk-insight-title a:hover {
+        color: #0D4634;
+      }
+
+      .serk-insight-excerpt {
+        font-size: 0.88rem;
+        line-height: 1.6;
+        color: var(--serk-theme-text-muted, #5B6761);
+        margin: 0 0 18px 0;
+      }
+
+      .serk-insight-link {
+        font-size: 13px;
+        font-weight: 600;
+        color: #0D4634;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .serk-insight-link:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 960px) {
+
+        .serk-hero-grid,
+        .serk-about-grid,
+        .serk-why-grid {
+          grid-template-columns: 1fr;
+          gap: 36px;
+        }
+
+        .serk-solutions-grid,
+        .serk-insights-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .serk-clients-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (max-width: 640px) {
+        .serk-hero-sec {
+          padding: 40px 0 52px;
+        }
+
+        .serk-sec-pad {
+          padding: 56px 0;
+        }
+
+        .serk-hero-pillars,
+        .serk-why-pillars,
+        .serk-about-photos {
+          grid-template-columns: 1fr;
+        }
+
+        .serk-about-photo-card.offset {
+          margin-top: 0;
+        }
+
+        .serk-hero-visual img {
+          height: 280px;
+        }
+      }
+    </style>
+
+    <!-- 1. HERO (No eyebrow above H1 per GEMINI.md; 1-column stack on mobile) -->
+    <section class="serk-hero-sec">
+      <div class="serk-home-wrap">
+        <div class="serk-hero-grid">
+          <div>
+            <h1 class="elementor-heading-title elementor-size-default serk-hero-h1">We Engineer the Systems Behind
+              Better Business.</h1>
+            <div class="serk-hero-lead">
+              <div class="elementor-widget-container">
+                <p>From your first website to intelligent enterprise operations, SERK Technologies Group designs and
+                  develops practical digital solutions for organizations ready to work smarter. We combine software
+                  engineering, thoughtful design, responsible AI and deep attention to real-world workflows — starting
+                  in Ethiopia, built for a wider world.</p>
+              </div>
+            </div>
+            <div class="serk-hero-actions">
+              <a href="/contact_us/" class="serk-btn-primary">Discuss Your Project &rarr;</a>
+              <a href="/products/" class="serk-btn-ghost">Explore 23+ Platforms</a>
+            </div>
+            <div class="serk-hero-pillars">
+              <div>
+                <span class="serk-hero-pillar-label">Construction</span>
+                <span class="serk-hero-pillar-text">BOQ &amp; AI Estimator</span>
+              </div>
+              <div>
+                <span class="serk-hero-pillar-label">Healthcare</span>
+                <span class="serk-hero-pillar-text">Hospital &amp; Clinic OS</span>
+              </div>
+              <div>
+                <span class="serk-hero-pillar-label">Enterprise</span>
+                <span class="serk-hero-pillar-text">Finance, POS &amp; ERP</span>
+              </div>
+            </div>
           </div>
-        </article>
-        <article class="serk-cm-media-card serk-depth-media" data-depth="12" data-tilt>
-          <img src="/images/cursor-motion/67fc1.png" alt="Finance, POS &amp; Automation" loading="lazy" />
-          <div class="serk-cm-media-overlay">
-            <span>02</span>
-            <h3 class="serk-cm-h3">Finance, POS<br />&amp; automation</h3>
-            <p>Serk Finance, Serk POS and our automation tools keep money, sales and routine work flowing, so nothing waits on paperwork.</p>
-            <a href="/services/">Explore solutions &rarr;</a>
+
+          <div class="serk-hero-visual">
+            <img src="/wp-content/uploads/serk/serk-why-choose.jpg?v=20261122-02"
+              alt="SERK Technologies Group Engineering Team" width="600" height="440" />
+            <div class="serk-hero-caption">
+              <div>
+                <p class="serk-hero-caption-title">Enterprise Digital Systems</p>
+                <p class="serk-hero-caption-sub">Mekelle &amp; Addis Ababa &middot; Built for Real Workflows</p>
+              </div>
+              <span class="serk-hero-caption-tag">Innovation with Integrity</span>
+            </div>
           </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <!-- 6. THE SERK DIFFERENCE -->
-  <section class="serk-cm-difference serk-motion-reveal">
-    <figure class="serk-depth-media" data-depth="15" data-tilt>
-      <img src="/images/cursor-motion/f0389.png" alt="SERK Enterprise Digital Systems" loading="lazy" />
-    </figure>
-    <div class="serk-cm-diff-body">
-      <span class="serk-cm-eyebrow">03 — THE SERK DIFFERENCE</span>
-      <h2 class="serk-cm-h2">Built around<br />your real world.</h2>
-      <div class="serk-cm-pillars">
-        <div>
-          <span>01</span>
-          <b>AI at the Core</b>
-          <p>Intelligence is built into every Serk product, not bolted on afterwards.</p>
-        </div>
-        <div>
-          <span>02</span>
-          <b>Built for Your Industry</b>
-          <p>Purpose-built for construction, healthcare, finance and retail teams.</p>
-        </div>
-        <div>
-          <span>03</span>
-          <b>One Connected Family</b>
-          <p>Systems that share data and work together as your business grows.</p>
-        </div>
-        <div>
-          <span>04</span>
-          <b>Tailored to You</b>
-          <p>We configure, integrate and automate around the way you already work.</p>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 7. ECOSYSTEM DIRECTORY -->
-  <section class="serk-cm-sec serk-cm-directory serk-motion-reveal">
-    <div class="serk-cm-wrap">
-      <div class="serk-cm-dir-grid">
-        <div>
-          <span class="serk-cm-eyebrow is-dark">04 — OUR ECOSYSTEM</span>
-          <h2 class="serk-cm-h2" style="margin-bottom: 48px;">Meet the<br />SERK family.</h2>
-          <a href="/products/" class="serk-cm-btn-light">View full directory <span>&rarr;</span></a>
-        </div>
-        <div class="serk-cm-dir-list">
-          <a href="/products/#sector-intelligence" class="serk-cm-dir-row"><span>01</span><div><b>Serk Construction</b><small>Takeoff &amp; Site Governance</small></div><em>&rarr;</em></a>
-          <a href="/products/#ai-security" class="serk-cm-dir-row"><span>02</span><div><b>Serk AI Estimator</b><small>5D BOQ &amp; Cost Lab</small></div><em>&rarr;</em></a>
-          <a href="/products/#sector-intelligence" class="serk-cm-dir-row"><span>03</span><div><b>Serk Health OS</b><small>Hospital &amp; Clinic Care</small></div><em>&rarr;</em></a>
-          <a href="/products/#enterprise-operations" class="serk-cm-dir-row"><span>04</span><div><b>Serk Finance</b><small>Audit &amp; Reconciliation</small></div><em>&rarr;</em></a>
-          <a href="/products/#enterprise-operations" class="serk-cm-dir-row"><span>05</span><div><b>Serk POS</b><small>Retail &amp; Hospitality</small></div><em>&rarr;</em></a>
-          <a href="/products/#solutions" class="serk-cm-dir-row"><span>06</span><div><b>Serk Automation</b><small>Workflow &amp; Integration</small></div><em>&rarr;</em></a>
-          <a href="/ventures/" class="serk-cm-dir-row"><span>07</span><div><b>Segar Ride</b><small>Urban Mobility Venture</small></div><em>&rarr;</em></a>
-          <a href="/ventures/" class="serk-cm-dir-row"><span>08</span><div><b>Segar Express</b><small>Connected Logistics</small></div><em>&rarr;</em></a>
-          <a href="/ventures/" class="serk-cm-dir-row"><span>09</span><div><b>Visit Tigray</b><small>Digital Heritage Platform</small></div><em>&rarr;</em></a>
+    <!-- 2. ABOUT US -->
+    <section class="serk-sec-pad serk-sec-alt">
+      <div class="serk-home-wrap">
+        <div class="serk-about-grid">
+          <div class="serk-about-photos">
+            <div class="serk-about-photo-card">
+              <img src="/images/serk-photo-engineering.jpg" alt="SERK Software Engineering" loading="lazy" width="320"
+                height="290" />
+            </div>
+            <div class="serk-about-photo-card offset">
+              <img src="/images/serk-photo-construction.jpg" alt="SERK Construction Intelligence" loading="lazy"
+                width="320" height="290" />
+            </div>
+          </div>
+          <div>
+            <span class="serk-eyebrow-line">About Us</span>
+            <h2 class="serk-sec-h2">We Build Software That Thinks Ahead</h2>
+            <p class="serk-sec-sub" style="margin-bottom: 28px;">
+              Serk Group is a software company with one simple belief: every organisation deserves systems as smart as
+              the people who use them. Our family of intelligent business products covers construction management and
+              estimating, hospital management, finance, point of sale and automation, all designed to work beautifully
+              together.
+            </p>
+            <a href="/about_us/" class="serk-btn-primary">Explore More &rarr;</a>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 8. INSIGHTS -->
-  <section id="blog" class="serk-cm-sec serk-cm-insights serk-motion-reveal">
-    <div class="serk-cm-wrap">
-      <div class="serk-cm-insights-head">
-        <div>
-          <span class="serk-cm-eyebrow is-dark">05 — PERSPECTIVES</span>
-          <h2 class="serk-cm-h2">Ideas behind<br />the impact.</h2>
-        </div>
-        <a href="/insight/" class="serk-cm-btn-light">All insights <span>&rarr;</span></a>
-      </div>
+    <!-- 3. OUR SOLUTIONS -->
+    <section class="serk-sec-pad">
+      <div class="serk-home-wrap">
+        <span class="serk-eyebrow-line">Core Capabilities</span>
+        <h2 class="serk-sec-h2">Our Solutions</h2>
+        <p class="serk-sec-sub">Connected enterprise software shaped around real operational demands and honest
+          engineering.</p>
 
-      <div class="serk-cm-insights-grid">
-        <article class="serk-cm-insight-card serk-cm-insight-feature">
-          <figure class="serk-depth-media" data-depth="16" data-tilt>
-            <img src="/images/cursor-motion/f0389.png" alt="From Drawing to Budget: Inside the Serk AI Estimator" loading="lazy" />
-          </figure>
-          <span class="serk-cm-insight-meta">ENGINEERING / NOVEMBER 19, 2026</span>
-          <h3 class="serk-cm-h3"><a href="/from-drawing-to-budget-inside-the-serk-ai-estimator/">From Drawing to Budget:<br />Inside the Serk AI Estimator</a></h3>
-          <p>Estimating used to mean long nights with spreadsheets. See how an AI estimator turns drawings and quantities into a budget you can defend.</p>
-          <a href="/from-drawing-to-budget-inside-the-serk-ai-estimator/" class="serk-cm-insight-more">Read more &rarr;</a>
-        </article>
-
-        <div class="serk-cm-insight-side">
-          <article class="serk-cm-insight-card">
-            <figure class="serk-depth-media" data-depth="10" data-tilt>
-              <img src="/images/cursor-motion/3dcb9.png" alt="The Hospital That Runs on Insight" loading="lazy" />
-            </figure>
-            <span class="serk-cm-insight-meta">HEALTHCARE / NOVEMBER 19, 2026</span>
-            <h3 class="serk-cm-h3"><a href="/the-hospital-that-runs-on-insight/">The Hospital That<br />Runs on Insight</a></h3>
-            <p>From the front desk to discharge, an AI-assisted hospital system keeps care moving and gives staff their time back.</p>
-            <a href="/the-hospital-that-runs-on-insight/" class="serk-cm-insight-more">Read more &rarr;</a>
+        <div class="serk-solutions-grid">
+          <article class="serk-sol-card">
+            <div class="serk-sol-media">
+              <img src="/images/serk-photo-health.jpg" alt="Smart Industry Platforms" loading="lazy" width="560"
+                height="220" />
+            </div>
+            <div class="serk-sol-body">
+              <div>
+                <h3>Smart Industry Platforms</h3>
+                <p>Serk Construction with its AI Estimator and the AI-assisted Serk Hospital Management System run your
+                  core operations from first click to final report.</p>
+              </div>
+              <div>
+                <a href="/products/" class="serk-btn-primary">Explore Platforms &rarr;</a>
+              </div>
+            </div>
           </article>
 
-          <article class="serk-cm-insight-card">
-            <figure class="serk-depth-media" data-depth="10" data-tilt>
-              <img src="/images/cursor-motion/a185d.png" alt="Close the Books Faster: What AI Really Changes" loading="lazy" />
-            </figure>
-            <span class="serk-cm-insight-meta">ENTERPRISE / NOVEMBER 19, 2026</span>
-            <h3 class="serk-cm-h3"><a href="/close-the-books-faster-what-ai-changes-in-finance/">Close the Books Faster:<br />What AI Really Changes</a></h3>
-            <p>Month-end does not have to hurt. Here is how AI-integrated finance turns checking, matching and reporting into a calm routine.</p>
-            <a href="/close-the-books-faster-what-ai-changes-in-finance/" class="serk-cm-insight-more">Read more &rarr;</a>
+          <article class="serk-sol-card">
+            <div class="serk-sol-media">
+              <img src="/images/serk-photo-engineering.jpg" alt="Finance, POS &amp; Automation" loading="lazy"
+                width="560" height="220" />
+            </div>
+            <div class="serk-sol-body">
+              <div>
+                <h3>Finance, POS &amp; Automation</h3>
+                <p>Serk Finance, Serk POS and our automation tools keep money, sales and routine work flowing, so
+                  nothing waits on paperwork.</p>
+              </div>
+              <div>
+                <a href="/services/" class="serk-btn-primary">Explore Solutions &rarr;</a>
+              </div>
+            </div>
           </article>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- 9. FINAL CTA BAND -->
-  <section class="serk-cm-cta serk-motion-reveal">
-    <div class="serk-cm-wrap serk-cm-cta-flex">
-      <div>
-        <span class="serk-cm-eyebrow is-dark">THE NEXT CHAPTER STARTS HERE</span>
-        <h2 class="serk-cm-h2">Let’s build something<br />that works.</h2>
+    <!-- 4. WHY CHOOSE SERK GROUP -->
+    <section class="serk-sec-pad serk-sec-alt">
+      <div class="serk-home-wrap">
+        <div class="serk-why-grid">
+          <div>
+            <span class="serk-eyebrow-line">Engineering Standard</span>
+            <h2 class="serk-sec-h2">Why Choose <span style="color: #9A5B20;">Serk Group</span>?</h2>
+            <p class="serk-sec-sub">At Serk, we pair real industry know-how with practical AI. The result is software
+              that feels made for you, because it is. Here’s why teams choose us:</p>
+
+            <div class="serk-why-pillars">
+              <div class="serk-why-item">
+                <span class="serk-why-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path
+                      d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+                  </svg>
+                </span>
+                <h3>AI at the Core</h3>
+                <p>Intelligence is built into every Serk product, not bolted on afterwards.</p>
+              </div>
+
+              <div class="serk-why-item">
+                <span class="serk-why-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <rect width="16" height="20" x="4" y="2" rx="2" />
+                    <path
+                      d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01" />
+                  </svg>
+                </span>
+                <h3>Built for Your Industry</h3>
+                <p>Purpose-built for construction, healthcare, finance and retail teams.</p>
+              </div>
+
+              <div class="serk-why-item">
+                <span class="serk-why-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="18" cy="5" r="3" />
+                    <circle cx="6" cy="12" r="3" />
+                    <circle cx="18" cy="19" r="3" />
+                    <path d="m8.59 13.51 6.83 3.98M15.41 6.51l-6.82 3.98" />
+                  </svg>
+                </span>
+                <h3>One Connected Family</h3>
+                <p>Systems that share data and work together as your business grows.</p>
+              </div>
+
+              <div class="serk-why-item">
+                <span class="serk-why-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M20 7h-9M14 17H5" />
+                    <circle cx="17" cy="17" r="3" />
+                    <circle cx="7" cy="7" r="3" />
+                  </svg>
+                </span>
+                <h3>Tailored to You</h3>
+                <p>We configure, integrate and automate around the way you already work.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="serk-hero-visual">
+            <img src="/images/serk-photo-construction.jpg" alt="SERK Enterprise Digital Systems" loading="lazy"
+              width="480" height="400" style="height: 380px;" />
+            <div class="serk-hero-caption">
+              <div>
+                <p class="serk-hero-caption-title">Enterprise Systems Built for Heavy Industry</p>
+                <p class="serk-hero-caption-sub">Pairing real African industry know-how with practical engineering.</p>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <div class="serk-cm-cta-right">
-        <p>Tell us what you’re working on.<br />We’ll help you find a practical way forward.</p>
-        <a href="/contact_us/" class="serk-cm-btn-light">Discuss your project <span>&rarr;</span></a>
+    </section>
+
+    <!-- 5. MEET THE SERK FAMILY -->
+    <section class="serk-sec-pad">
+      <div class="serk-home-wrap">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+          <div>
+            <span class="serk-eyebrow-line">Ecosystem</span>
+            <h2 class="serk-sec-h2">Meet the <span style="color: #9A5B20;">Serk Family</span></h2>
+            <p class="serk-sec-sub">One family of AI-integrated systems, built to work together.</p>
+          </div>
+          <a href="/products/" class="serk-btn-ghost">View Full Directory &rarr;</a>
+        </div>
+
+        <div class="serk-family-grid">
+          <a href="/products/#sector-intelligence" class="serk-family-tile">
+            <img src="/wp-content/uploads/serk/serk-badge-construction.svg" alt="Serk Construction" loading="lazy"
+              width="42" height="42" />
+            <div><span class="serk-family-tile-name">Serk Construction</span><span class="serk-family-tile-role">Takeoff
+                &amp; Site Governance</span></div>
+          </a>
+          <a href="/products/#ai-security" class="serk-family-tile">
+            <img src="/wp-content/uploads/serk/serk-badge-estimator.svg" alt="Serk AI Estimator" loading="lazy"
+              width="42" height="42" />
+            <div><span class="serk-family-tile-name">Serk AI Estimator</span><span class="serk-family-tile-role">5D BOQ
+                &amp; Cost Lab</span></div>
+          </a>
+          <a href="/products/#sector-intelligence" class="serk-family-tile">
+            <img src="/wp-content/uploads/serk/serk-badge-hms.svg" alt="Serk Hospital Management System" loading="lazy"
+              width="42" height="42" />
+            <div><span class="serk-family-tile-name">Serk Health OS</span><span class="serk-family-tile-role">Hospital
+                &amp; Clinic Care</span></div>
+          </a>
+          <a href="/products/#enterprise-operations" class="serk-family-tile">
+            <img src="/wp-content/uploads/serk/serk-badge-finance.svg" alt="Serk Finance" loading="lazy" width="42"
+              height="42" />
+            <div><span class="serk-family-tile-name">Serk Finance</span><span class="serk-family-tile-role">Audit &amp;
+                Reconciliation</span></div>
+          </a>
+          <a href="/products/#enterprise-operations" class="serk-family-tile">
+            <img src="/wp-content/uploads/serk/serk-badge-pos.svg" alt="Serk POS" loading="lazy" width="42"
+              height="42" />
+            <div><span class="serk-family-tile-name">Serk POS</span><span class="serk-family-tile-role">Retail &amp;
+                Hospitality</span></div>
+          </a>
+          <a href="/products/#solutions" class="serk-family-tile">
+            <img src="/wp-content/uploads/serk/serk-badge-automation.svg" alt="Serk Automation" loading="lazy"
+              width="42" height="42" />
+            <div><span class="serk-family-tile-name">Serk Automation</span><span class="serk-family-tile-role">Workflow
+                &amp; Integration</span></div>
+          </a>
+          <a href="/ventures/" class="serk-family-tile">
+            <img src="/wp-content/uploads/serk/serk-badge-mobility.svg" alt="Segar Ride Mobility" loading="lazy"
+              width="42" height="42" />
+            <div><span class="serk-family-tile-name">Segar Ride</span><span class="serk-family-tile-role">Urban Mobility
+                Venture</span></div>
+          </a>
+          <a href="/ventures/" class="serk-family-tile">
+            <img src="/wp-content/uploads/serk/serk-badge-delivery.svg" alt="Segar Express Delivery" loading="lazy"
+              width="42" height="42" />
+            <div><span class="serk-family-tile-name">Segar Express</span><span class="serk-family-tile-role">Connected
+                Logistics</span></div>
+          </a>
+          <a href="/ventures/" class="serk-family-tile">
+            <img src="/wp-content/uploads/serk/serk-badge-heritage.svg" alt="Visit Tigray Tourism" loading="lazy"
+              width="42" height="42" />
+            <div><span class="serk-family-tile-name">Visit Tigray</span><span class="serk-family-tile-role">Digital
+                Heritage Platform</span></div>
+          </a>
+        </div>
       </div>
-    </div>
-  </section>
-</main>
+    </section>
+
+    <!-- 6. SOME OF OUR CLIENTS & PARTNERS -->
+    <section class="serk-sec-pad serk-sec-alt" style="padding: 64px 0;">
+      <div class="serk-home-wrap" style="text-align: center;">
+        <span class="serk-eyebrow-line">Trusted Collaborations</span>
+        <h2 class="serk-sec-h2">Some of Our <span style="color: #9A5B20;">Clients</span></h2>
+        <p class="serk-sec-sub" style="margin: 0 auto;">We are honored to work with leading institutions, enterprises,
+          and regional innovators.</p>
+
+        <div class="serk-clients-grid">
+          <div class="serk-client-box"><img src="/wp-content/uploads/serk/partner-kabun.png" alt="KaBUN Coffee"
+              loading="lazy" /></div>
+          <div class="serk-client-box"><img src="/wp-content/uploads/serk/partner-yummy.png" alt="Yummy Café & Bakery"
+              loading="lazy" /></div>
+          <div class="serk-client-box"><img src="/wp-content/uploads/serk/partner-vision.png" alt="Vision Real Estate"
+              loading="lazy" /></div>
+          <div class="serk-client-box"><img src="/wp-content/uploads/serk/partner-senselet.png"
+              alt="Senselet Construction PLC" loading="lazy" /></div>
+        </div>
+
+        <a href="/partners/" class="serk-insight-link">Explore Partner Network &rarr;</a>
+      </div>
+    </section>
+
+    <!-- 7. INSIGHTS -->
+    <section id="blog" class="serk-sec-pad">
+      <div class="serk-home-wrap">
+        <div style="display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px;">
+          <div>
+            <span class="serk-eyebrow-line">Technical Perspectives</span>
+            <h2 class="serk-sec-h2">Insights</h2>
+            <p class="serk-sec-sub">Ideas, guides and product stories from the Serk Group team. See how AI and
+              automation are changing the way construction firms, hospitals, finance teams and retailers get work done.
+            </p>
+          </div>
+          <a href="/insight/" class="serk-btn-ghost">All Insights &rarr;</a>
+        </div>
+
+        <div class="serk-insights-grid">
+          <article class="serk-insight-card">
+            <div>
+              <div class="serk-insight-thumb">
+                <img src="/wp-content/uploads/serk/serk-post-estimator.svg"
+                  alt="From Drawing to Budget: Inside the Serk AI Estimator" loading="lazy" />
+              </div>
+              <div class="serk-insight-body">
+                <div>
+                  <span class="serk-insight-date">November 19, 2026</span>
+                  <h3 class="serk-insight-title"><a href="/from-drawing-to-budget-inside-the-serk-ai-estimator/">From
+                      Drawing to Budget: Inside the Serk AI Estimator</a></h3>
+                  <p class="serk-insight-excerpt">Estimating used to mean long nights with spreadsheets. See how an AI
+                    estimator turns drawings and quantities into a budget you can defend.</p>
+                </div>
+                <a href="/from-drawing-to-budget-inside-the-serk-ai-estimator/" class="serk-insight-link">Read More
+                  &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="serk-insight-card">
+            <div>
+              <div class="serk-insight-thumb">
+                <img src="/wp-content/uploads/serk/serk-post-hospital.svg"
+                  alt="The Hospital That Runs on Insight: AI Across the Patient Journey" loading="lazy" />
+              </div>
+              <div class="serk-insight-body">
+                <div>
+                  <span class="serk-insight-date">November 19, 2026</span>
+                  <h3 class="serk-insight-title"><a href="/the-hospital-that-runs-on-insight/">The Hospital That Runs on
+                      Insight: AI Across the Patient Journey</a></h3>
+                  <p class="serk-insight-excerpt">From the front desk to discharge, an AI-assisted hospital system keeps
+                    care moving and gives staff their time back.</p>
+                </div>
+                <a href="/the-hospital-that-runs-on-insight/" class="serk-insight-link">Read More &rarr;</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="serk-insight-card">
+            <div>
+              <div class="serk-insight-thumb">
+                <img src="/wp-content/uploads/serk/serk-post-finance.svg"
+                  alt="Close the Books Faster: What AI Really Changes in Finance" loading="lazy" />
+              </div>
+              <div class="serk-insight-body">
+                <div>
+                  <span class="serk-insight-date">November 19, 2026</span>
+                  <h3 class="serk-insight-title"><a href="/close-the-books-faster-what-ai-changes-in-finance/">Close the
+                      Books Faster: What AI Really Changes in Finance</a></h3>
+                  <p class="serk-insight-excerpt">Month-end does not have to hurt. Here is how AI-integrated finance
+                    turns checking, matching and reporting into a calm routine.</p>
+                </div>
+                <a href="/close-the-books-faster-what-ai-changes-in-finance/" class="serk-insight-link">Read More
+                  &rarr;</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
 
   <!-- 9. FINAL CTA BAND -->
   <section class="serk-cm-cta serk-motion-reveal">
@@ -1923,9 +1922,9 @@
       </div>
     </div>
   </section>
-</main>
+  </main>
 
-        <!-- SERK Enterprise Elementor Footer (1175) — Figma Architectural Footer -->
+  <!-- SERK Enterprise Elementor Footer (1175) — Figma Architectural Footer -->
 <div data-elementor-type="wp-post" data-elementor-id="1175" class="elementor elementor-1175 serk-cm-footer-wrap">
   <footer class="serk-cm-footer">
     <div class="serk-cm-footer-top">
@@ -1979,34 +1978,34 @@
 </div>
 
   <!-- Back to top button (kept subtle) -->
-    <section
-      class="elementor-section elementor-top-section elementor-element elementor-element-ff04cb5 elementor-section-boxed elementor-section-height-default wpr-particle-no wpr-jarallax-no wpr-parallax-no wpr-sticky-section-no"
-      data-id="ff04cb5" data-element_type="section">
-      <div class="elementor-container elementor-column-gap-no">
-        <div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-6cf942f"
-          data-id="6cf942f" data-element_type="column">
-          <div class="elementor-widget-wrap elementor-element-populated">
-            <div
-              class="elementor-element elementor-element-6fdf44e wpr-stt-btn-align-fixed wpr-stt-btn-align-fixed-right elementor-widget elementor-widget-wpr-back-to-top"
-              data-id="6fdf44e" data-element_type="widget" data-widget_type="wpr-back-to-top.default">
-              <div class="elementor-widget-container">
-                <div class="wpr-stt-wrapper">
-                  <div class='wpr-stt-btn'
-                    data-settings='{&quot;animation&quot;:&quot;fade&quot;,&quot;animationOffset&quot;:&quot;0&quot;,&quot;animationDuration&quot;:&quot;200&quot;,&quot;fixed&quot;:&quot;fixed&quot;,&quot;scrolAnim&quot;:&quot;800&quot;}'>
-                    <span class="wpr-stt-icon"><svg class="e-font-icon-svg e-fas-chevron-up" viewBox="0 0 448 512"
-                        xmlns="http://www.w3.org/2000/svg">
-                        <path
-                          d="M240.971 130.524l194.343 194.343c9.373 9.373 9.373 24.569 0 33.941l-22.667 22.667c-9.357 9.357-24.522 9.375-33.901.04L224 227.495 69.255 381.516c-9.379 9.335-24.544 9.317-33.901-.04l-22.667-22.667c-9.373-9.373-9.373-24.569 0-33.941L207.03 130.525c9.372-9.373 24.568-9.373 33.941-.001z">
-                        </path>
-                      </svg></span>
-                  </div>
+  <section
+    class="elementor-section elementor-top-section elementor-element elementor-element-ff04cb5 elementor-section-boxed elementor-section-height-default wpr-particle-no wpr-jarallax-no wpr-parallax-no wpr-sticky-section-no"
+    data-id="ff04cb5" data-element_type="section">
+    <div class="elementor-container elementor-column-gap-no">
+      <div class="elementor-column elementor-col-100 elementor-top-column elementor-element elementor-element-6cf942f"
+        data-id="6cf942f" data-element_type="column">
+        <div class="elementor-widget-wrap elementor-element-populated">
+          <div
+            class="elementor-element elementor-element-6fdf44e wpr-stt-btn-align-fixed wpr-stt-btn-align-fixed-right elementor-widget elementor-widget-wpr-back-to-top"
+            data-id="6fdf44e" data-element_type="widget" data-widget_type="wpr-back-to-top.default">
+            <div class="elementor-widget-container">
+              <div class="wpr-stt-wrapper">
+                <div class='wpr-stt-btn'
+                  data-settings='{&quot;animation&quot;:&quot;fade&quot;,&quot;animationOffset&quot;:&quot;0&quot;,&quot;animationDuration&quot;:&quot;200&quot;,&quot;fixed&quot;:&quot;fixed&quot;,&quot;scrolAnim&quot;:&quot;800&quot;}'>
+                  <span class="wpr-stt-icon"><svg class="e-font-icon-svg e-fas-chevron-up" viewBox="0 0 448 512"
+                      xmlns="http://www.w3.org/2000/svg">
+                      <path
+                        d="M240.971 130.524l194.343 194.343c9.373 9.373 9.373 24.569 0 33.941l-22.667 22.667c-9.357 9.357-24.522 9.375-33.901.04L224 227.495 69.255 381.516c-9.379 9.335-24.544 9.317-33.901-.04l-22.667-22.667c-9.373-9.373-9.373-24.569 0-33.941L207.03 130.525c9.372-9.373 24.568-9.373 33.941-.001z">
+                      </path>
+                    </svg></span>
                 </div>
               </div>
             </div>
           </div>
         </div>
       </div>
-    </section>
+    </div>
+  </section>
 
   </div>
 
@@ -2097,8 +2096,6 @@
   <script src="/wp-content/themes/royal-elementor-kit/serk-anim-header.js"></script>
 
   <script src="/wp-content/themes/royal-elementor-kit/serk-smart-contact.js"></script>
-	<script src="/wp-content/themes/royal-elementor-kit/serk-overview-ui.js"></script>
-	<script src="/wp-content/themes/royal-elementor-kit/serk-cursor-motion.js"></script>
 </body>
 
 </html>
