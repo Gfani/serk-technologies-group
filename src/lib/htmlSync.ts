@@ -97,7 +97,7 @@ export function syncProjectsToHtml(projects: ProjectItem[]): boolean {
         const slotNum = String(idx + 1).padStart(2, '0');
 
         return `        <article class="serk-ov-card">
-            <div class="serk-ov-media${isCover ? ' is-cover' : ''}">
+            <div class="serk-ov-media serk-depth-media${isCover ? ' is-cover' : ''}" data-depth="10">
                 <img src="${img}" alt="${p.name}" loading="lazy">
             </div>
             <div class="serk-ov-body">
@@ -258,7 +258,7 @@ export function syncGalleryToHtml(
       const isCover = item.imageFit === 'cover';
       return `    <!-- Gallery Item: ${item.title} -->
     <article class="serk-ov-card" data-item-cat="${cat}">
-        <button type="button" class="serk-ov-media${isCover ? ' is-cover' : ''}" data-serk-lightbox="${item.imageUrl}" data-serk-title="${item.title}" data-serk-caption="${item.caption || ''}" aria-label="View ${item.title} full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
+        <button type="button" class="serk-ov-media serk-depth-media${isCover ? ' is-cover' : ''}" data-depth="10" data-serk-lightbox="${item.imageUrl}" data-serk-title="${item.title}" data-serk-caption="${item.caption || ''}" aria-label="View ${item.title} full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
             <img src="${item.imageUrl}" alt="${item.altText || item.title}" loading="lazy">
         </button>
         <div class="serk-ov-body">
@@ -633,7 +633,7 @@ export function syncSiteContentToHtml(content: any): boolean {
             const img = ins.coverImage || '/wp-content/uploads/serk/serk-post-estimator.svg';
             const url = `/${ins.slug}/`;
             return `        <article class="serk-ov-card">
-            <div class="serk-ov-media">
+            <div class="serk-ov-media serk-depth-media" data-depth="10">
                 <img src="${img}" alt="${ins.title}" loading="lazy">
             </div>
             <div class="serk-ov-body">
@@ -947,8 +947,10 @@ export function syncThemeToHtml(theme: ThemeConfig): boolean {
     const allHtml = [...getAllHtmlFiles(htmlDirs[0]), ...getAllHtmlFiles(htmlDirs[1])];
     const linkTag = '<link rel="stylesheet" id="serk-theme-tokens-css" href="/wp-content/themes/royal-elementor-kit/serk-theme-tokens.css">';
     const overviewCssTag = '<link rel="stylesheet" id="serk-overview-css" href="/wp-content/themes/royal-elementor-kit/serk-overview.css">';
+    const cursorMotionCssTag = '<link rel="stylesheet" id="serk-cursor-motion-css" href="/wp-content/themes/royal-elementor-kit/serk-cursor-motion.css">';
     const scriptTag = '<script src="/wp-content/themes/royal-elementor-kit/serk-theme-sync.js"></script>';
     const overviewJsTag = '<script src="/wp-content/themes/royal-elementor-kit/serk-overview-ui.js"></script>';
+    const cursorMotionJsTag = '<script src="/wp-content/themes/royal-elementor-kit/serk-cursor-motion.js"></script>';
 
     for (const filePath of allHtml) {
       let html = fs.readFileSync(filePath, 'utf-8');
@@ -968,6 +970,13 @@ export function syncThemeToHtml(theme: ThemeConfig): boolean {
         }
       }
 
+      if (!html.includes('serk-cursor-motion.css')) {
+        if (html.includes('</head>')) {
+          html = html.replace('</head>', `\t${cursorMotionCssTag}\n</head>`);
+          changed = true;
+        }
+      }
+
       if (!html.includes('serk-theme-sync.js')) {
         if (html.includes('</head>')) {
           html = html.replace('</head>', `\t${scriptTag}\n</head>`);
@@ -981,6 +990,13 @@ export function syncThemeToHtml(theme: ThemeConfig): boolean {
       if (!html.includes('serk-overview-ui.js')) {
         if (html.includes('</body>')) {
           html = html.replace('</body>', `\t${overviewJsTag}\n</body>`);
+          changed = true;
+        }
+      }
+
+      if (!html.includes('serk-cursor-motion.js')) {
+        if (html.includes('</body>')) {
+          html = html.replace('</body>', `\t${cursorMotionJsTag}\n</body>`);
           changed = true;
         }
       }
