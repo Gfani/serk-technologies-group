@@ -85,7 +85,7 @@ export function syncProjectsToHtml(projects: ProjectItem[]): boolean {
         `<a href="#${cat.id}" class="serk-cat-pill">${cat.title} <span style="opacity:0.65;font-size:11px;">(${count})</span></a>`
       );
 
-      const cardsHtml = catProjects.map((p) => {
+      const cardsHtml = catProjects.map((p, idx) => {
         const badge = MATURITY_BADGES[p.maturity] || {
           cls: 'serk-badge-alpha',
           text: p.maturity.replace(/_/g, ' '),
@@ -94,40 +94,40 @@ export function syncProjectsToHtml(projects: ProjectItem[]): boolean {
         const ctaUrl = p.ctaUrl || `/products/${p.slug}/`;
         const ctaText = p.publicCta || 'Learn More';
         const isCover = p.imageFit === 'cover';
-        const imgWrapperStyle = isCover
-          ? 'min-height: 180px; max-height: 220px; width: 100%; overflow: hidden; border-radius: 6px; margin-bottom: 16px; background: #F7FAF8; display: flex; align-items: center; justify-content: center; border: 1px solid #E2E8F0; padding: 0;'
-          : 'min-height: 180px; max-height: 220px; width: 100%; overflow: hidden; border-radius: 6px; margin-bottom: 16px; background: #F7FAF8; display: flex; align-items: center; justify-content: center; border: 1px solid #E2E8F0; padding: 18px 24px; box-sizing: border-box;';
-        const imgStyle = isCover
-          ? 'width: 100%; height: 200px; object-fit: cover; display: block;'
-          : 'max-width: 100%; max-height: 184px; width: auto; height: auto; object-fit: contain; display: block;';
+        const slotNum = String(idx + 1).padStart(2, '0');
 
-        return `        <div style="background: #FFFFFF; border: 1px solid #DEE6E0; border-radius: 8px; padding: 26px; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.02); transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1);">
-            <div>
-                <div style="${imgWrapperStyle}">
-                    <img src="${img}" alt="${p.name}" loading="lazy" style="${imgStyle}">
+        return `        <article class="serk-ov-card">
+            <div class="serk-ov-media${isCover ? ' is-cover' : ''}">
+                <img src="${img}" alt="${p.name}" loading="lazy">
+            </div>
+            <div class="serk-ov-body">
+                <div>
+                    <div class="serk-ov-top-meta">
+                        <span class="serk-ov-idx">${slotNum}</span>
+                        <span class="serk-badge ${badge.cls}"><span>${badge.text}</span></span>
+                    </div>
+                    <h3 class="serk-ov-title">${p.name}</h3>
+                    <p class="serk-ov-desc">${p.summary}</p>
                 </div>
-                <span class="serk-badge ${badge.cls}"><span>${badge.text}</span></span>
-                <h3 style="font-size: 1.28rem; font-weight: 600; color: #101513; margin: 12px 0 8px 0; line-height: 1.3;">${p.name}</h3>
-                <p style="font-size: 0.92rem; color: #5B6761; line-height: 1.6; margin: 0 0 16px 0;">${p.summary}</p>
+                <div class="serk-ov-actions">
+                    <a href="${ctaUrl}" class="elementor-button" style="padding: 8px 15px; font-size: 0.85rem; text-decoration: none; display: inline-block;">${ctaText}</a>
+                    <a href="/contact_us/?interest=${p.slug}" style="color: #0D4634; font-size: 0.84rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">Inquire &rarr;</a>
+                </div>
             </div>
-            <div style="margin-top: 16px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center;">
-                <a href="${ctaUrl}" class="elementor-button" style="padding: 9px 16px; font-size: 0.88rem; text-decoration: none; display: inline-block;">${ctaText}</a>
-                <a href="/contact_us/?interest=${p.slug}" style="color: #0D4634; font-size: 0.85rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">Inquire &rarr;</a>
-            </div>
-        </div>`;
+        </article>`;
       });
 
       const cardsGrid = cardsHtml.join('\n');
       const section = `<!-- Category Section: ${cat.title} (${cat.id}) -->
-<div id="${cat.id}" style="margin-bottom: 70px; scroll-margin-top: 160px;">
-    <div style="border-bottom: 2px solid #101513; padding-bottom: 14px; margin-bottom: 28px; display: flex; flex-direction: column; gap: 4px;">
+<div id="${cat.id}" style="margin-bottom: 64px; scroll-margin-top: 160px;">
+    <div style="border-bottom: 1px solid #101513; padding-bottom: 12px; margin-bottom: 24px; display: flex; flex-direction: column; gap: 4px;">
         <div style="display: flex; align-items: center; justify-content: space-between;">
-            <h2 style="font-size: 1.75rem; font-weight: 700; color: #101513; margin: 0;">${cat.title}</h2>
-            <span style="font-size: 0.85rem; font-weight: 600; color: #5B6761; background: #F4F7F5; padding: 3px 10px; border-radius: 20px; border: 1px solid #DEE6E0;">${count} Platforms</span>
+            <h2 style="font-family: 'Playfair Display', Georgia, serif; font-size: 1.65rem; font-weight: 700; color: #101513; margin: 0;">${cat.title}</h2>
+            <span style="font-size: 0.8rem; font-weight: 600; color: #5B6761; font-variant-numeric: tabular-nums;">${count} Platforms</span>
         </div>
-        <p style="color: #5B6761; margin: 0; font-size: 0.98rem; line-height: 1.5;">${cat.subtitle}</p>
+        <p style="color: #5B6761; margin: 0; font-size: 0.94rem; line-height: 1.5;">${cat.subtitle}</p>
     </div>
-    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px;">
+    <div class="serk-ov-grid">
 ${cardsGrid}
     </div>
 </div>`;
@@ -135,16 +135,31 @@ ${cardsGrid}
     }
 
     const newMainContent = `    <!-- Main Content -->
-    <main style="padding: 40px 20px 100px 20px; background: #FCFCFE;">
-        <div style="max-width: 1200px; margin: 0 auto;">
+    <main id="main-content" style="padding: 20px 0 96px 0; background: var(--serk-theme-bg, #FFFFFF);">
+        <div class="serk-overview-shell" style="padding-top: 16px;">
+
+            <!-- Editorial Overview Control Bar (Gregor Collienne Style) -->
+            <div class="serk-overview-bar">
+                <div class="serk-overview-meta">
+                    <span class="serk-overview-count">${published.length} Platforms &amp; Systems</span>
+                    <span>&middot;</span>
+                    <span>Verified maturity &amp; capabilities across 7 architectural pillars</span>
+                </div>
+                <div class="serk-view-toggle" data-serk-view-toggle="#serk-products-overview" role="group" aria-label="Layout view">
+                    <button type="button" class="serk-view-btn is-active" data-view-mode="grid" aria-pressed="true">Grid</button>
+                    <button type="button" class="serk-view-btn" data-view-mode="list" aria-pressed="false">List</button>
+                </div>
+            </div>
 
             <!-- Sticky Category Jump Navigation Bar -->
-            <nav class="serk-category-nav" style="background: #FFFFFF; border: 1px solid #DEE6E0; border-radius: 8px; padding: 14px 18px; margin-bottom: 48px; display: flex; flex-wrap: wrap; gap: 10px; align-items: center; position: sticky; top: 76px; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,0.04);">
-                <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #5B6761; letter-spacing: 0.06em; margin-right: 6px;">Categories:</span>
+            <nav class="serk-category-nav" style="background: #FFFFFF; border: 1px solid #DEE6E0; border-radius: 8px; padding: 12px 16px; margin-bottom: 44px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; position: sticky; top: 76px; z-index: 40; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+                <span style="font-size: 11px; font-weight: 700; text-transform: uppercase; color: #5B6761; letter-spacing: 0.06em; margin-right: 6px;">Index:</span>
   ${navPills.join('\n  ')}
             </nav>
 
+            <div id="serk-products-overview" class="serk-view-grid serk-sections-stack">
 ${sectionsHtml.join('\n\n')}
+            </div>
 
         </div>
     </main>`;
@@ -241,26 +256,47 @@ export function syncGalleryToHtml(
       const cat = item.category || 'General';
       const slotNum = String(idx + 1).padStart(2, '0');
       const isCover = item.imageFit === 'cover';
-      const imgWrapStyle = isCover
-        ? 'min-height: 180px; max-height: 220px; width: 100%; overflow: hidden; background: #F7FAF8; border-bottom: 1px solid #DEE6E0; display: flex; align-items: center; justify-content: center; padding: 0;'
-        : 'min-height: 180px; max-height: 220px; width: 100%; overflow: hidden; background: #F7FAF8; border-bottom: 1px solid #DEE6E0; display: flex; align-items: center; justify-content: center; padding: 18px 24px; box-sizing: border-box;';
-      const imgStyle = isCover
-        ? 'width: 100%; height: 220px; object-fit: cover; display: block;'
-        : 'max-width: 100%; max-height: 184px; width: auto; height: auto; object-fit: contain; display: block;';
       return `    <!-- Gallery Item: ${item.title} -->
-    <div style="background: #FFFFFF; border: 1px solid #DEE6E0; border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; box-shadow: 0 1px 3px rgba(0,0,0,0.04); transition: transform 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1);">
-        <div style="${imgWrapStyle}">
-            <img src="${item.imageUrl}" alt="${item.altText || item.title}" loading="lazy" style="${imgStyle}">
+    <article class="serk-ov-card" data-item-cat="${cat}">
+        <button type="button" class="serk-ov-media${isCover ? ' is-cover' : ''}" data-serk-lightbox="${item.imageUrl}" data-serk-title="${item.title}" data-serk-caption="${item.caption || ''}" aria-label="View ${item.title} full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
+            <img src="${item.imageUrl}" alt="${item.altText || item.title}" loading="lazy">
+        </button>
+        <div class="serk-ov-body">
+            <div>
+                <div class="serk-ov-top-meta">
+                    <span class="serk-ov-idx">${slotNum}</span>
+                    <span class="serk-badge serk-badge-production"><span>${cat.toUpperCase()}</span></span>
+                </div>
+                <h4 class="serk-ov-title" style="font-size: 1.12rem;">${item.title}</h4>
+                <p class="serk-ov-desc" style="margin-bottom: 0;">${item.caption || ''}</p>
+            </div>
         </div>
-        <div style="padding: 22px;">
-            <span class="serk-badge serk-badge-production" style="margin-bottom: 10px;"><span>${cat.toUpperCase()} · ${slotNum}</span></span>
-            <h4 style="font-size: 1.15rem; font-weight: 700; color: #101513; margin: 0 0 8px 0;">${item.title}</h4>
-            <p style="font-size: 0.88rem; color: #5B6761; margin: 0; line-height: 1.5;">${item.caption || ''}</p>
-        </div>
-    </div>`;
+    </article>`;
     });
 
-    const galleryGridHtml = `<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; margin-bottom: 60px;">\n${cardsHtml.join('\n\n')}\n</div>`;
+    const galleryGridHtml = `<div id="serk-gallery-overview-wrap">
+    <div class="serk-overview-bar">
+        <div class="serk-overview-meta">
+            <span class="serk-overview-count">${items.length} Media Assets</span>
+            <span>&middot;</span>
+            <span>Click any frame to inspect full resolution</span>
+        </div>
+        <div class="serk-view-toggle" data-serk-view-toggle="#serk-gallery-grid" role="group" aria-label="Gallery layout view">
+            <button type="button" class="serk-view-btn is-active" data-view-mode="grid" aria-pressed="true">Grid</button>
+            <button type="button" class="serk-view-btn" data-view-mode="list" aria-pressed="false">List</button>
+        </div>
+    </div>
+    <div class="serk-filter-row" data-serk-filter-bar="#serk-gallery-grid" role="group" aria-label="Filter gallery by category">
+        <button type="button" class="serk-cat-pill active" data-filter-cat="all" aria-pressed="true">All</button>
+        <button type="button" class="serk-cat-pill" data-filter-cat="Engineering" aria-pressed="false">Engineering</button>
+        <button type="button" class="serk-cat-pill" data-filter-cat="Construction" aria-pressed="false">Construction</button>
+        <button type="button" class="serk-cat-pill" data-filter-cat="Healthcare" aria-pressed="false">Healthcare</button>
+        <button type="button" class="serk-cat-pill" data-filter-cat="Community" aria-pressed="false">Community</button>
+    </div>
+    <div id="serk-gallery-grid" class="serk-view-grid" style="margin-bottom: 60px;">
+${cardsHtml.join('\n\n')}
+    </div>
+</div>`;
 
     const galleryPaths = [
       path.join(process.cwd(), 'public', 'gallery', 'index.html'),
@@ -270,11 +306,13 @@ export function syncGalleryToHtml(
     for (const gPath of galleryPaths) {
       if (fs.existsSync(gPath)) {
         let html = fs.readFileSync(gPath, 'utf-8');
-        const gridStart = html.indexOf('<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; margin-bottom: 60px;">');
+        const ovStart = html.indexOf('<div id="serk-gallery-overview-wrap">');
+        const legacyStart = html.indexOf('<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; margin-bottom: 60px;">');
+        const gridStart = ovStart !== -1 ? ovStart : legacyStart;
         if (gridStart !== -1) {
-          const mainClose = html.indexOf('</div>\n\n        </div>\n    </main>', gridStart);
+          const mainClose = html.indexOf('        </div>\n    </main>', gridStart);
           if (mainClose !== -1) {
-            html = html.substring(0, gridStart) + galleryGridHtml + '\n        </div>\n    </main>' + html.substring(mainClose + 33);
+            html = html.substring(0, gridStart) + galleryGridHtml + '\n' + html.substring(mainClose);
             fs.writeFileSync(gPath, html, 'utf-8');
           }
         }
@@ -585,6 +623,66 @@ export function syncSiteContentToHtml(content: any): boolean {
         }
       }
 
+      // 11. Insights Page Updates (Gregor Collienne Editorial Overview)
+      const isInsights = filePath.endsWith('insight\\index.html') || filePath.endsWith('insight/index.html');
+      if (isInsights && Array.isArray(content.insightsList) && content.insightsList.length > 0) {
+        const pubInsights = content.insightsList.filter((ins: any) => ins.isPublished !== false);
+        const insCards = pubInsights
+          .map((ins: any, idx: number) => {
+            const slotNum = String(idx + 1).padStart(2, '0');
+            const img = ins.coverImage || '/wp-content/uploads/serk/serk-post-estimator.svg';
+            const url = `/${ins.slug}/`;
+            return `        <article class="serk-ov-card">
+            <div class="serk-ov-media">
+                <img src="${img}" alt="${ins.title}" loading="lazy">
+            </div>
+            <div class="serk-ov-body">
+                <div>
+                    <div class="serk-ov-top-meta">
+                        <span class="serk-ov-idx">${slotNum}</span>
+                        <span class="serk-badge serk-badge-production"><span>${ins.category || 'INSIGHTS'}</span></span>
+                    </div>
+                    <h2 class="serk-ov-title"><a href="${url}" style="color:inherit;text-decoration:none;">${ins.title}</a></h2>
+                    <p class="serk-ov-desc">${ins.excerpt || ''}</p>
+                </div>
+                <div class="serk-ov-actions">
+                    <span style="font-size:12px;color:#5B6761;">${ins.date || ''}</span>
+                    <a href="${url}" style="color:#0D4634;font-size:0.85rem;font-weight:600;text-decoration:none;margin-left:auto;">Read Article &rarr;</a>
+                </div>
+            </div>
+        </article>`;
+          })
+          .join('\n');
+
+        const insOverviewHtml = `<main id="main-content" style="padding: 20px 0 96px 0; background: var(--serk-theme-bg, #FFFFFF);">
+    <div class="serk-overview-shell" style="padding-top: 16px;">
+        <div class="serk-overview-bar">
+            <div class="serk-overview-meta">
+                <span class="serk-overview-count">${pubInsights.length} Articles &amp; Perspectives</span>
+                <span>&middot;</span>
+                <span>Ideas, guides, and engineering stories from SERK Group</span>
+            </div>
+            <div class="serk-view-toggle" data-serk-view-toggle="#serk-insights-grid" role="group" aria-label="Insights layout view">
+                <button type="button" class="serk-view-btn is-active" data-view-mode="grid" aria-pressed="true">Grid</button>
+                <button type="button" class="serk-view-btn" data-view-mode="list" aria-pressed="false">List</button>
+            </div>
+        </div>
+        <div id="serk-insights-grid" class="serk-view-grid">
+${insCards}
+        </div>
+    </div>
+</main>`;
+
+        const insStart = html.indexOf('<main id="main-content"');
+        const legacyStart = html.indexOf('<div data-elementor-type="wp-page"');
+        const sIdx = insStart !== -1 ? insStart : legacyStart;
+        const fIdx = html.indexOf('<!-- SERK Enterprise Elementor Footer');
+        if (sIdx !== -1 && fIdx !== -1) {
+          html = html.substring(0, sIdx) + insOverviewHtml + '\n\n' + html.substring(fIdx);
+          changed = true;
+        }
+      }
+
       // 11. Normalize .serk-btn-primary & .serk-footer-social-btn transitions & brand colors
       if (html.includes('.serk-btn-primary {')) {
         const updatedBtn = html
@@ -848,7 +946,9 @@ export function syncThemeToHtml(theme: ThemeConfig): boolean {
 
     const allHtml = [...getAllHtmlFiles(htmlDirs[0]), ...getAllHtmlFiles(htmlDirs[1])];
     const linkTag = '<link rel="stylesheet" id="serk-theme-tokens-css" href="/wp-content/themes/royal-elementor-kit/serk-theme-tokens.css">';
+    const overviewCssTag = '<link rel="stylesheet" id="serk-overview-css" href="/wp-content/themes/royal-elementor-kit/serk-overview.css">';
     const scriptTag = '<script src="/wp-content/themes/royal-elementor-kit/serk-theme-sync.js"></script>';
+    const overviewJsTag = '<script src="/wp-content/themes/royal-elementor-kit/serk-overview-ui.js"></script>';
 
     for (const filePath of allHtml) {
       let html = fs.readFileSync(filePath, 'utf-8');
@@ -861,12 +961,26 @@ export function syncThemeToHtml(theme: ThemeConfig): boolean {
         }
       }
 
+      if (!html.includes('serk-overview.css')) {
+        if (html.includes('</head>')) {
+          html = html.replace('</head>', `\t${overviewCssTag}\n</head>`);
+          changed = true;
+        }
+      }
+
       if (!html.includes('serk-theme-sync.js')) {
         if (html.includes('</head>')) {
           html = html.replace('</head>', `\t${scriptTag}\n</head>`);
           changed = true;
         } else if (html.includes('</body>')) {
           html = html.replace('</body>', `\t${scriptTag}\n</body>`);
+          changed = true;
+        }
+      }
+
+      if (!html.includes('serk-overview-ui.js')) {
+        if (html.includes('</body>')) {
+          html = html.replace('</body>', `\t${overviewJsTag}\n</body>`);
           changed = true;
         }
       }

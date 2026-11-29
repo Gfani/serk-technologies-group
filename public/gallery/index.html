@@ -163,6 +163,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	         </style>	<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />	<link rel="stylesheet" id="serk-theme-css" href="/wp-content/themes/royal-elementor-kit/serk-theme.css?v=20261123-mobile01">
 	<link rel="stylesheet" id="serk-theme-tokens-css" href="/wp-content/themes/royal-elementor-kit/serk-theme-tokens.css">
 	<script src="/wp-content/themes/royal-elementor-kit/serk-theme-sync.js"></script>
+	<link rel="stylesheet" id="serk-overview-css" href="/wp-content/themes/royal-elementor-kit/serk-overview.css">
 </head>
 
 <body class="wp-singular page-template-default page page-id-1892 wp-custom-logo wp-embed-responsive wp-theme-royal-elementor-kit elementor-default elementor-template-canvas elementor-kit-11 elementor-page elementor-page-1892">
@@ -355,123 +356,133 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     </div>
 </div>
 
-<!-- Parallelogram Category Filter Tabs -->
-<div style="display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; justify-content: center;">
-    <span class="serk-filter-btn active"><span>All Archive Slots (8 Reserved)</span></span>
-    <span class="serk-filter-btn"><span>Headquarters</span></span>
-    <span class="serk-filter-btn"><span>Engineering Studios</span></span>
-    <span class="serk-filter-btn"><span>Clinical Health</span></span>
-    <span class="serk-filter-btn"><span>Civil Infrastructure</span></span>
-    <span class="serk-filter-btn"><span>Retail &amp; POS</span></span>
+<!-- Editorial Overview Controls & Gallery Grid (Gregor Collienne Style) -->
+<div id="serk-gallery-overview-wrap">
+    <div class="serk-overview-bar">
+        <div class="serk-overview-meta">
+            <span class="serk-overview-count">8 Archive Items</span>
+            <span>&middot;</span>
+            <span>Click any visual to inspect full resolution</span>
+        </div>
+        <div class="serk-view-toggle" data-serk-view-toggle="#serk-gallery-grid" role="group" aria-label="Gallery layout view">
+            <button type="button" class="serk-view-btn is-active" data-view-mode="grid" aria-pressed="true">Grid</button>
+            <button type="button" class="serk-view-btn" data-view-mode="list" aria-pressed="false">List</button>
+        </div>
+    </div>
+    <div class="serk-filter-row" data-serk-filter-bar="#serk-gallery-grid" role="group" aria-label="Filter gallery by category">
+        <button type="button" class="serk-cat-pill active" data-filter-cat="all" aria-pressed="true">All</button>
+        <button type="button" class="serk-cat-pill" data-filter-cat="Engineering" aria-pressed="false">Engineering</button>
+        <button type="button" class="serk-cat-pill" data-filter-cat="Construction" aria-pressed="false">Construction</button>
+        <button type="button" class="serk-cat-pill" data-filter-cat="Healthcare" aria-pressed="false">Healthcare</button>
+        <button type="button" class="serk-cat-pill" data-filter-cat="Community" aria-pressed="false">Community</button>
+    </div>
+
+    <div id="serk-gallery-grid" class="serk-view-grid" style="margin-bottom: 60px;">
+        <article class="serk-ov-card" data-item-cat="Engineering">
+            <button type="button" class="serk-ov-media is-cover" data-serk-lightbox="/wp-content/uploads/serk/serk-why-choose.jpg?v=20261122-02" data-serk-title="SERK Headquarters &amp; Reception" data-serk-caption="Mekelle corporate office and engineering leadership hub." aria-label="View SERK Headquarters full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
+                <img src="/wp-content/uploads/serk/serk-why-choose.jpg?v=20261122-02" alt="SERK Headquarters &amp; Reception" loading="lazy">
+            </button>
+            <div class="serk-ov-body">
+                <div>
+                    <div class="serk-ov-top-meta"><span class="serk-ov-idx">01</span><span class="serk-badge serk-badge-production"><span>ENGINEERING</span></span></div>
+                    <h4 class="serk-ov-title">SERK Headquarters &amp; Reception</h4>
+                    <p class="serk-ov-desc" style="margin-bottom:0;">Mekelle corporate office, architecture lab, and client briefing space.</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="serk-ov-card" data-item-cat="Engineering">
+            <button type="button" class="serk-ov-media is-cover" data-serk-lightbox="/images/serk-photo-engineering.jpg" data-serk-title="Software &amp; AI Engineering Studio" data-serk-caption="Core software engineering and multi-agent AI research studio." aria-label="View Software &amp; AI Engineering Studio full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
+                <img src="/images/serk-photo-engineering.jpg" alt="Software &amp; AI Engineering Studio" loading="lazy">
+            </button>
+            <div class="serk-ov-body">
+                <div>
+                    <div class="serk-ov-top-meta"><span class="serk-ov-idx">02</span><span class="serk-badge serk-badge-production"><span>ENGINEERING</span></span></div>
+                    <h4 class="serk-ov-title">Software &amp; AI Engineering Studio</h4>
+                    <p class="serk-ov-desc" style="margin-bottom:0;">Core software engineering teams collaborating on enterprise systems.</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="serk-ov-card" data-item-cat="Healthcare">
+            <button type="button" class="serk-ov-media is-cover" data-serk-lightbox="/images/serk-photo-health.jpg" data-serk-title="Hospital Ward &amp; Clinic Deployment" data-serk-caption="SERK Health OS clinical workflow deployment." aria-label="View Hospital Ward &amp; Clinic Deployment full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
+                <img src="/images/serk-photo-health.jpg" alt="Hospital Ward &amp; Clinic Deployment" loading="lazy">
+            </button>
+            <div class="serk-ov-body">
+                <div>
+                    <div class="serk-ov-top-meta"><span class="serk-ov-idx">03</span><span class="serk-badge serk-badge-production"><span>HEALTHCARE</span></span></div>
+                    <h4 class="serk-ov-title">Hospital Ward &amp; Clinic Deployment</h4>
+                    <p class="serk-ov-desc" style="margin-bottom:0;">Clinical registration, laboratory ordering, and pharmacy dispensary sync.</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="serk-ov-card" data-item-cat="Construction">
+            <button type="button" class="serk-ov-media is-cover" data-serk-lightbox="/images/serk-photo-construction.jpg" data-serk-title="Active Commercial Construction Site" data-serk-caption="Civil infrastructure and BOQ takeoff field deployment." aria-label="View Active Commercial Construction Site full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
+                <img src="/images/serk-photo-construction.jpg" alt="Active Commercial Construction Site" loading="lazy">
+            </button>
+            <div class="serk-ov-body">
+                <div>
+                    <div class="serk-ov-top-meta"><span class="serk-ov-idx">04</span><span class="serk-badge serk-badge-production"><span>CONSTRUCTION</span></span></div>
+                    <h4 class="serk-ov-title">Active Commercial Construction Site</h4>
+                    <p class="serk-ov-desc" style="margin-bottom:0;">Field supervision, structural BOQ estimating, and project controls.</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="serk-ov-card" data-item-cat="Community">
+            <button type="button" class="serk-ov-media is-cover" data-serk-lightbox="/images/serk-photo-pos.jpg" data-serk-title="Retail &amp; Hospitality POS Counter" data-serk-caption="High-velocity POS counter and multi-branch inventory sync." aria-label="View Retail &amp; Hospitality POS Counter full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
+                <img src="/images/serk-photo-pos.jpg" alt="Retail &amp; Hospitality POS Counter" loading="lazy">
+            </button>
+            <div class="serk-ov-body">
+                <div>
+                    <div class="serk-ov-top-meta"><span class="serk-ov-idx">05</span><span class="serk-badge serk-badge-production"><span>COMMUNITY</span></span></div>
+                    <h4 class="serk-ov-title">Retail &amp; Hospitality POS Counter</h4>
+                    <p class="serk-ov-desc" style="margin-bottom:0;">Live POS checkout and hospitality operations across partner venues.</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="serk-ov-card" data-item-cat="Construction">
+            <button type="button" class="serk-ov-media is-cover" data-serk-lightbox="/wp-content/uploads/serk/serk-photo-warehouse.jpg" data-serk-title="Materials Warehouse &amp; Logistics Hub" data-serk-caption="Central building materials stock and fleet dispatch." aria-label="View Materials Warehouse full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
+                <img src="/wp-content/uploads/serk/serk-photo-warehouse.jpg" alt="Materials Warehouse &amp; Logistics Hub" loading="lazy">
+            </button>
+            <div class="serk-ov-body">
+                <div>
+                    <div class="serk-ov-top-meta"><span class="serk-ov-idx">06</span><span class="serk-badge serk-badge-production"><span>CONSTRUCTION</span></span></div>
+                    <h4 class="serk-ov-title">Materials Warehouse &amp; Logistics Hub</h4>
+                    <p class="serk-ov-desc" style="margin-bottom:0;">Central building materials warehouse stock and distribution fleet.</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="serk-ov-card" data-item-cat="Community">
+            <button type="button" class="serk-ov-media is-cover" data-serk-lightbox="/images/pill_eng.jpg" data-serk-title="SERK Academy &amp; Workshops" data-serk-caption="Developer training cohorts and technical hackathons." aria-label="View SERK Academy &amp; Workshops full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
+                <img src="/images/pill_eng.jpg" alt="SERK Academy &amp; Workshops" loading="lazy">
+            </button>
+            <div class="serk-ov-body">
+                <div>
+                    <div class="serk-ov-top-meta"><span class="serk-ov-idx">07</span><span class="serk-badge serk-badge-production"><span>COMMUNITY</span></span></div>
+                    <h4 class="serk-ov-title">SERK Academy &amp; Workshops</h4>
+                    <p class="serk-ov-desc" style="margin-bottom:0;">Developer training cohorts, internships, and technical workshops.</p>
+                </div>
+            </div>
+        </article>
+
+        <article class="serk-ov-card" data-item-cat="Community">
+            <button type="button" class="serk-ov-media is-cover" data-serk-lightbox="/images/pill_lobby.jpg" data-serk-title="Client Summits &amp; Strategic Alliances" data-serk-caption="Enterprise leadership summits and partner alliances." aria-label="View Client Summits full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
+                <img src="/images/pill_lobby.jpg" alt="Client Summits &amp; Strategic Alliances" loading="lazy">
+            </button>
+            <div class="serk-ov-body">
+                <div>
+                    <div class="serk-ov-top-meta"><span class="serk-ov-idx">08</span><span class="serk-badge serk-badge-production"><span>COMMUNITY</span></span></div>
+                    <h4 class="serk-ov-title">Client Summits &amp; Strategic Alliances</h4>
+                    <p class="serk-ov-desc" style="margin-bottom:0;">Enterprise leadership summits, partner MoUs, and technology showcases.</p>
+                </div>
+            </div>
+        </article>
+    </div>
 </div>
-
-<!-- Reserved Image Upload Slots Grid -->
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 28px; margin-bottom: 60px;">
-    <!-- Slot 1: Lobby -->
-    <div style="background: #FFFFFF; border: 2px dashed #CBD5E1; border-radius: 12px; padding: 36px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 280px;">
-        <div style="width: 56px; height: 56px; border-radius: 50%; background: #F1F5F9; color: #101513; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 14px;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#101513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
-        </div>
-        <div>
-            <span class="serk-badge serk-badge-alpha" style="margin-bottom: 10px;"><span>RESERVED · SLOT 01</span></span>
-            <h4 style="font-size: 1.15rem; font-weight: 700; color: #1E293B; margin: 0 0 8px 0;">SERK Headquarters &amp; Reception</h4>
-            <p style="font-size: 0.88rem; color: #64748B; margin: 0; line-height: 1.5;">Reserved for official corporate lobby photography in Mekelle, Tigray, Ethiopia.</p>
-        </div>
-        <div style="margin-top: 18px; font-size: 0.8rem; color: #94A3B8; font-style: italic;">[ Awaiting Client Media Upload ]</div>
-    </div>
-
-    <!-- Slot 2: Engineering -->
-    <div style="background: #FFFFFF; border: 2px dashed #CBD5E1; border-radius: 12px; padding: 36px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 280px;">
-        <div style="width: 56px; height: 56px; border-radius: 50%; background: #F1F5F9; color: #101513; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 14px;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#101513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-        </div>
-        <div>
-            <span class="serk-badge serk-badge-alpha" style="margin-bottom: 10px;"><span>RESERVED · SLOT 02</span></span>
-            <h4 style="font-size: 1.15rem; font-weight: 700; color: #1E293B; margin: 0 0 8px 0;">Software &amp; AI Engineering Studio</h4>
-            <p style="font-size: 0.88rem; color: #64748B; margin: 0; line-height: 1.5;">Reserved for software engineering team collaboration and development workspace photography.</p>
-        </div>
-        <div style="margin-top: 18px; font-size: 0.8rem; color: #94A3B8; font-style: italic;">[ Awaiting Client Media Upload ]</div>
-    </div>
-
-    <!-- Slot 3: Healthcare -->
-    <div style="background: #FFFFFF; border: 2px dashed #CBD5E1; border-radius: 12px; padding: 36px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 280px;">
-        <div style="width: 56px; height: 56px; border-radius: 50%; background: #F1F5F9; color: #101513; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 14px;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#101513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
-        </div>
-        <div>
-            <span class="serk-badge serk-badge-alpha" style="margin-bottom: 10px;"><span>RESERVED · SLOT 03</span></span>
-            <h4 style="font-size: 1.15rem; font-weight: 700; color: #1E293B; margin: 0 0 8px 0;">Hospital Ward &amp; Clinic Deployment</h4>
-            <p style="font-size: 0.88rem; color: #64748B; margin: 0; line-height: 1.5;">Reserved for live SERK Health OS deployment at regional partner hospital and clinics.</p>
-        </div>
-        <div style="margin-top: 18px; font-size: 0.8rem; color: #94A3B8; font-style: italic;">[ Awaiting Client Media Upload ]</div>
-    </div>
-
-    <!-- Slot 4: Construction -->
-    <div style="background: #FFFFFF; border: 2px dashed #CBD5E1; border-radius: 12px; padding: 36px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 280px;">
-        <div style="width: 56px; height: 56px; border-radius: 50%; background: #F1F5F9; color: #101513; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 14px;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#101513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg>
-        </div>
-        <div>
-            <span class="serk-badge serk-badge-alpha" style="margin-bottom: 10px;"><span>RESERVED · SLOT 04</span></span>
-            <h4 style="font-size: 1.15rem; font-weight: 700; color: #1E293B; margin: 0 0 8px 0;">Active Commercial Construction Site</h4>
-            <p style="font-size: 0.88rem; color: #64748B; margin: 0; line-height: 1.5;">Reserved for site engineers utilizing Construction Intelligence OS on active building sites.</p>
-        </div>
-        <div style="margin-top: 18px; font-size: 0.8rem; color: #94A3B8; font-style: italic;">[ Awaiting Client Media Upload ]</div>
-    </div>
-
-    <!-- Slot 5: POS -->
-    <div style="background: #FFFFFF; border: 2px dashed #CBD5E1; border-radius: 12px; padding: 36px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 280px;">
-        <div style="width: 56px; height: 56px; border-radius: 50%; background: #F1F5F9; color: #101513; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 14px;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#101513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
-        </div>
-        <div>
-            <span class="serk-badge serk-badge-alpha" style="margin-bottom: 10px;"><span>RESERVED · SLOT 05</span></span>
-            <h4 style="font-size: 1.15rem; font-weight: 700; color: #1E293B; margin: 0 0 8px 0;">Retail &amp; Hospitality POS Counter</h4>
-            <p style="font-size: 0.88rem; color: #64748B; margin: 0; line-height: 1.5;">Reserved for live POS register counter and café operations in retail environments.</p>
-        </div>
-        <div style="margin-top: 18px; font-size: 0.8rem; color: #94A3B8; font-style: italic;">[ Awaiting Client Media Upload ]</div>
-    </div>
-
-    <!-- Slot 6: Materials -->
-    <div style="background: #FFFFFF; border: 2px dashed #CBD5E1; border-radius: 12px; padding: 36px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 280px;">
-        <div style="width: 56px; height: 56px; border-radius: 50%; background: #F1F5F9; color: #101513; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 14px;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#101513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
-        </div>
-        <div>
-            <span class="serk-badge serk-badge-alpha" style="margin-bottom: 10px;"><span>RESERVED · SLOT 06</span></span>
-            <h4 style="font-size: 1.15rem; font-weight: 700; color: #1E293B; margin: 0 0 8px 0;">Materials Warehouse &amp; Logistics Hub</h4>
-            <p style="font-size: 0.88rem; color: #64748B; margin: 0; line-height: 1.5;">Reserved for central building materials warehouse stock and distribution fleet photography.</p>
-        </div>
-        <div style="margin-top: 18px; font-size: 0.8rem; color: #94A3B8; font-style: italic;">[ Awaiting Client Media Upload ]</div>
-    </div>
-
-    <!-- Slot 7: Academy -->
-    <div style="background: #FFFFFF; border: 2px dashed #CBD5E1; border-radius: 12px; padding: 36px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 280px;">
-        <div style="width: 56px; height: 56px; border-radius: 50%; background: #F1F5F9; color: #101513; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 14px;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#101513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-        </div>
-        <div>
-            <span class="serk-badge serk-badge-alpha" style="margin-bottom: 10px;"><span>RESERVED · SLOT 07</span></span>
-            <h4 style="font-size: 1.15rem; font-weight: 700; color: #1E293B; margin: 0 0 8px 0;">SERK Academy &amp; Workshops</h4>
-            <p style="font-size: 0.88rem; color: #64748B; margin: 0; line-height: 1.5;">Reserved for developer training cohorts, internships, and university technical hackathons.</p>
-        </div>
-        <div style="margin-top: 18px; font-size: 0.8rem; color: #94A3B8; font-style: italic;">[ Awaiting Client Media Upload ]</div>
-    </div>
-
-    <!-- Slot 8: Summit -->
-    <div style="background: #FFFFFF; border: 2px dashed #CBD5E1; border-radius: 12px; padding: 36px 24px; text-align: center; display: flex; flex-direction: column; align-items: center; justify-content: space-between; min-height: 280px;">
-        <div style="width: 56px; height: 56px; border-radius: 50%; background: #F1F5F9; color: #101513; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin-bottom: 14px;">
-            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#101513" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
-        </div>
-        <div>
-            <span class="serk-badge serk-badge-alpha" style="margin-bottom: 10px;"><span>RESERVED · SLOT 08</span></span>
-            <h4 style="font-size: 1.15rem; font-weight: 700; color: #1E293B; margin: 0 0 8px 0;">Client Summits &amp; Strategic Alliances</h4>
-            <p style="font-size: 0.88rem; color: #64748B; margin: 0; line-height: 1.5;">Reserved for enterprise leadership summits, partner MoUs, and community technology showcases.</p>
-        </div>
-        <div style="margin-top: 18px; font-size: 0.8rem; color: #94A3B8; font-style: italic;">[ Awaiting Client Media Upload ]</div>
-    </div>
-</div>
-
         </div>
     </main>
 </div>
@@ -643,6 +654,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 <script src="/wp-content/themes/royal-elementor-kit/serk-anim-header.js"></script>
 
 <script src="/wp-content/themes/royal-elementor-kit/serk-smart-contact.js"></script>
+	<script src="/wp-content/themes/royal-elementor-kit/serk-overview-ui.js"></script>
 </body>
 </html>
 

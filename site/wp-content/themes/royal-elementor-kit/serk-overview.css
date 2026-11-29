@@ -1,0 +1,368 @@
+/* ==========================================================================
+   SERK TECHNOLOGIES GROUP — Editorial Overview Grid & List System
+   Inspired by gregorcollienne.com minimalist overview, using SERK brand tokens
+   ========================================================================== */
+
+.serk-overview-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 36px 24px 96px;
+  box-sizing: border-box;
+}
+
+/* Top Overview Control Bar */
+.serk-overview-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0 18px;
+  margin-bottom: 32px;
+  border-bottom: 1px solid var(--serk-theme-border, #DEE6E0);
+}
+
+.serk-overview-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--serk-theme-text-muted, #5B6761);
+}
+
+.serk-overview-count {
+  font-weight: 700;
+  color: var(--serk-theme-text, #101513);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Segmented Grid / List View Toggle */
+.serk-view-toggle {
+  display: inline-flex;
+  align-items: center;
+  background: #F4F7F5;
+  border: 1px solid var(--serk-theme-border, #DEE6E0);
+  border-radius: 6px;
+  padding: 3px;
+  gap: 2px;
+}
+
+.serk-view-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  background: transparent;
+  color: #5B6761;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 160ms cubic-bezier(0.23, 1, 0.32, 1), color 160ms cubic-bezier(0.23, 1, 0.32, 1);
+  touch-action: manipulation;
+}
+
+.serk-view-btn:hover {
+  color: #101513;
+}
+
+.serk-view-btn.is-active {
+  background: #101513;
+  color: #FFFFFF;
+}
+
+/* Filter Pills Row */
+.serk-filter-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 36px;
+}
+
+/* GRID VIEW (Default — Airy Gallery Layout) */
+.serk-view-grid,
+.serk-view-grid .serk-ov-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 28px;
+}
+
+.serk-view-grid.serk-sections-stack {
+  display: block;
+}
+
+.serk-ov-card {
+  background: var(--serk-theme-card-bg, #FFFFFF);
+  border: 1px solid var(--serk-theme-border, #DEE6E0);
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 180ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.serk-ov-card:hover {
+  border-color: #E3AB72;
+  transform: translateY(-2px);
+}
+
+.serk-ov-media {
+  min-height: 200px;
+  max-height: 230px;
+  width: 100%;
+  background: #F7FAF8;
+  border-bottom: 1px solid var(--serk-theme-border, #DEE6E0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 18px 24px;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.serk-ov-media.is-cover {
+  padding: 0;
+}
+
+.serk-ov-media img {
+  max-width: 100%;
+  max-height: 194px;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  display: block;
+  transition: transform 260ms cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.serk-ov-media.is-cover img {
+  width: 100%;
+  height: 220px;
+  max-height: 220px;
+  object-fit: cover;
+}
+
+.serk-ov-card:hover .serk-ov-media img {
+  transform: scale(1.025);
+}
+
+.serk-ov-body {
+  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  justify-content: space-between;
+}
+
+.serk-ov-top-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.serk-ov-idx {
+  font-size: 11px;
+  font-weight: 700;
+  color: #9A5B20;
+  letter-spacing: 0.08em;
+  font-variant-numeric: tabular-nums;
+}
+
+.serk-ov-title {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.28;
+  color: var(--serk-theme-text, #101513);
+  margin: 0 0 8px 0;
+}
+
+.serk-ov-desc {
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: var(--serk-theme-text-muted, #5B6761);
+  margin: 0 0 18px 0;
+}
+
+.serk-ov-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 1px solid #F1F5F3;
+}
+
+/* LIST VIEW (Editorial Archive Index — Gregor Collienne Overview Style) */
+.serk-view-list,
+.serk-view-list .serk-ov-grid {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--serk-theme-border, #DEE6E0);
+}
+
+.serk-view-list.serk-sections-stack {
+  display: block;
+  border-top: none;
+}
+
+.serk-view-list .serk-ov-card {
+  border: none;
+  border-bottom: 1px solid var(--serk-theme-border, #DEE6E0);
+  border-radius: 0;
+  flex-direction: row;
+  align-items: center;
+  padding: 18px 16px;
+  gap: 24px;
+  transform: none !important;
+}
+
+.serk-view-list .serk-ov-card:hover {
+  background: #F7FAF8;
+  border-bottom-color: #E3AB72;
+}
+
+.serk-view-list .serk-ov-media {
+  width: 96px;
+  min-width: 96px;
+  min-height: 68px;
+  max-height: 68px;
+  border: 1px solid var(--serk-theme-border, #DEE6E0);
+  border-radius: 6px;
+  padding: 6px;
+}
+
+.serk-view-list .serk-ov-media.is-cover {
+  padding: 0;
+}
+
+.serk-view-list .serk-ov-media img {
+  max-height: 56px;
+}
+
+.serk-view-list .serk-ov-media.is-cover img {
+  height: 68px;
+  max-height: 68px;
+}
+
+.serk-view-list .serk-ov-body {
+  padding: 0;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.serk-view-list .serk-ov-desc {
+  margin: 0;
+  max-width: 58ch;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.serk-view-list .serk-ov-actions {
+  border-top: none;
+  padding-top: 0;
+  flex-shrink: 0;
+}
+
+/* Lightbox Overlay */
+.serk-lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 99999;
+  background: rgba(16, 21, 19, 0.92);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 200ms cubic-bezier(0.23, 1, 0.32, 1);
+  overscroll-behavior: contain;
+}
+
+.serk-lightbox-overlay.open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.serk-lightbox-inner {
+  position: relative;
+  max-width: 960px;
+  width: 100%;
+  background: #FFFFFF;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+}
+
+.serk-lightbox-img {
+  max-width: 100%;
+  max-height: 75vh;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+  margin: 0 auto;
+  display: block;
+}
+
+.serk-lightbox-caption {
+  margin-top: 14px;
+  font-size: 13.5px;
+  color: #5B6761;
+}
+
+.serk-lightbox-caption strong {
+  color: #101513;
+}
+
+.serk-lightbox-close {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 6px;
+  border: 1px solid #DEE6E0;
+  background: #FFFFFF;
+  color: #101513;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+@media (max-width: 768px) {
+  .serk-view-list .serk-ov-card,
+  .serk-view-list .serk-ov-body {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+  .serk-view-list .serk-ov-media {
+    width: 100%;
+    max-height: 180px;
+    min-height: 140px;
+  }
+  .serk-view-list .serk-ov-media img {
+    max-height: 150px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .serk-ov-card,
+  .serk-ov-media img,
+  .serk-view-btn,
+  .serk-lightbox-overlay {
+    transition: none !important;
+    transform: none !important;
+  }
+}
