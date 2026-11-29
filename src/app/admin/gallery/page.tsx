@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from 'react';
 import type { FormEvent } from 'react';
 import { Pencil, Plus, Trash2 } from 'lucide-react';
+import { galleryImageUrl } from '@/lib/galleryMarkup';
 import type { GalleryMediaItem } from '@/lib/types';
 
-const categories = ['Engineering', 'Construction', 'Healthcare', 'Community'];
+const suggestedCategories = ['Office', 'Engineers', 'Managers', 'Working Environment', 'Family'];
+const customCategory = '__custom__';
 const imageTypes = 'image/jpeg,image/png,image/webp,image/gif,image/avif';
 
 function readImage(file: File) {
@@ -25,7 +27,9 @@ export default function AdminGalleryPage() {
   const [message, setMessage] = useState('');
   const [editor, setEditor] = useState<{ item?: GalleryMediaItem } | null>(null);
   const [pending, setPending] = useState(false);
+  const [selectedCategory, setSelectedCategory] = useState('');
   const formTitle = useRef<HTMLInputElement>(null);
+  const categories = [...new Set([...suggestedCategories, ...items.map(item => item.category)])];
 
   async function load() {
     setLoading(true);
@@ -48,6 +52,7 @@ export default function AdminGalleryPage() {
   function openEditor(item?: GalleryMediaItem) {
     setError('');
     setMessage('');
+    setSelectedCategory(item?.category ?? '');
     setEditor({ item });
   }
 
@@ -73,8 +78,8 @@ export default function AdminGalleryPage() {
           title: fields.get('title'),
           caption: fields.get('caption'),
           altText: fields.get('altText'),
-          category: fields.get('category'),
-          imageFit: fields.get('imageFit'),
+          category: selectedCategory === customCategory ? fields.get('customCategory') : selectedCategory,
+          imageFit: item?.imageFit ?? 'contain',
           sortOrder: Number(fields.get('sortOrder')),
           isVisible: fields.get('isVisible') === 'on',
           base64Image,
@@ -136,9 +141,18 @@ export default function AdminGalleryPage() {
             </label>
             <label className="studio-field">
               Category
-              <input className="admin-field-input" name="category" list="gallery-categories" defaultValue={item?.category || 'Engineering'} required maxLength={60} />
+              <select className="admin-field-input" value={selectedCategory} onChange={event => setSelectedCategory(event.target.value)} required>
+                <option value="" disabled>Select a category</option>
+                {categories.map(category => <option key={category} value={category}>{category}</option>)}
+                <option value={customCategory}>Other category…</option>
+              </select>
             </label>
-            <datalist id="gallery-categories">{categories.map(category => <option key={category} value={category} />)}</datalist>
+            {selectedCategory === customCategory && (
+              <label className="studio-field sm:col-span-2">
+                Category name
+                <input className="admin-field-input" name="customCategory" required maxLength={60} />
+              </label>
+            )}
             <label className="studio-field sm:col-span-2">
               Caption
               <textarea className="admin-field-input" name="caption" defaultValue={item?.caption ?? ''} maxLength={1000} rows={2} />
@@ -150,13 +164,6 @@ export default function AdminGalleryPage() {
             <label className="studio-field">
               {item ? 'Replacement image (optional)' : 'Image file'}
               <input className="admin-field-input text-sm" type="file" name="image" accept={imageTypes} required={!item} />
-            </label>
-            <label className="studio-field">
-              Display mode
-              <select className="admin-field-input" name="imageFit" defaultValue={item?.imageFit ?? 'contain'}>
-                <option value="contain">Fit without cropping</option>
-                <option value="cover">Fill the frame</option>
-              </select>
             </label>
             <label className="studio-field">
               Sort order
@@ -184,8 +191,8 @@ export default function AdminGalleryPage() {
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {items.map(item => (
             <article key={item.id} className="min-w-0 border border-[#D8D8D8] bg-white">
-              <img src={item.imageUrl} alt={item.altText} loading="lazy"
-                className={'h-40 w-full bg-[#F5F5F5] ' + (item.imageFit === 'cover' ? 'object-cover' : 'object-contain p-3')} />
+              <img src={galleryImageUrl(item.imageUrl)} alt={item.altText} loading="lazy"
+                className="h-40 w-full bg-[#F5F5F5] object-contain" />
               <div className="space-y-3 p-4">
                 <div>
                   <h2 className="break-words text-sm font-semibold">{item.title}</h2>

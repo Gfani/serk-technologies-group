@@ -60,11 +60,32 @@
   if ('ResizeObserver' in window) new ResizeObserver(syncScrollControls).observe(track);
   else window.addEventListener('resize', syncScrollControls);
 
+  track.addEventListener('load', syncScrollControls, true);
+
+  gallery.addEventListener('wheel', function (event) {
+    if (viewer.open || event.defaultPrevented || event.ctrlKey || event.metaKey) return;
+    var horizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY);
+    if (horizontal && categoryNav.contains(event.target)) return;
+
+    var delta = horizontal ? event.deltaX : event.deltaY;
+    var scale = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? track.clientWidth : 1;
+    var remaining = track.scrollWidth - track.clientWidth - track.scrollLeft;
+    if (!delta || (delta < 0 ? track.scrollLeft < 1 : remaining < 1)) return;
+
+    if (event.cancelable) event.preventDefault();
+    track.scrollBy({ left: delta * scale, behavior: 'instant' });
+  }, { passive: false });
+
   scrollButtons.forEach(function (button) {
     button.addEventListener('click', function () {
-      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
-      var step = visiblePanels[0].offsetWidth + gap;
-      track.scrollBy({ left: Number(button.dataset.galleryScroll) * step, behavior: reduceMotion.matches ? 'instant' : 'smooth' });
+      var padding = parseFloat(getComputedStyle(track).paddingInlineStart) || 0;
+      var direction = Number(button.dataset.galleryScroll);
+      var positions = visiblePanels.map(function (panel) { return panel.offsetLeft - padding; });
+      var left = track.scrollLeft;
+      var position = direction > 0
+        ? positions.find(function (value) { return value > left + 1; })
+        : positions.reverse().find(function (value) { return value < left - 1; });
+      track.scrollTo({ left: position ?? (direction > 0 ? track.scrollWidth : 0), behavior: reduceMotion.matches ? 'instant' : 'smooth' });
     });
   });
 

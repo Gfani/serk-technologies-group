@@ -3,7 +3,6 @@ type GalleryPhoto = {
   caption?: string | null;
   altText: string;
   category: string;
-  imageFit?: string | null;
   imageUrl: string;
 };
 
@@ -13,10 +12,14 @@ function escapeHtml(value: string) {
   })[character]!);
 }
 
-function safeImageUrl(url: string) {
+export function galleryImageUrl(url: string) {
+  const path = url.split(/[?#]/, 1)[0];
+  if (path === '/wp-content/uploads/serk/serk-photo-warehouse.jpg') return '/images/cursor-motion/a0aed.png';
+  if (path === '/images/pill_lobby.jpg') return '/images/cursor-motion/97e24.png';
+
   const webUrl = /^(?:\/(?![\/\\])|https:\/\/)/i.test(url);
   const raster = /^data:image\/(?:jpeg|png|webp|gif|avif);base64,[\w+/]+={0,2}$/i.test(url);
-  return escapeHtml(webUrl || raster ? url : '/images/serk-photo-engineering.jpg');
+  return webUrl || raster ? url : '/images/serk-photo-engineering.jpg';
 }
 
 function categoryKey(category: string) {
@@ -45,8 +48,8 @@ export function renderGallery(items: GalleryPhoto[], requestedCategory = '', una
     const alt = escapeHtml(item.altText || item.title);
     return `<figure class="serk-photo-panel" data-photo-category="${escapeHtml(key)}"${visible ? '' : ' hidden'}>
       <button type="button" class="serk-photo-trigger" data-photo-title="${title}" data-photo-caption="${caption}" aria-label="View ${title}">
-        <span class="serk-photo-frame${item.imageFit === 'contain' ? ' serk-photo-contain' : ''}">
-          <img src="${safeImageUrl(item.imageUrl)}" alt="${alt}"${eager ? '' : ' loading="lazy"'} decoding="async">
+        <span class="serk-photo-frame">
+          <img src="${escapeHtml(galleryImageUrl(item.imageUrl))}" alt="${alt}"${eager ? '' : ' loading="lazy"'} decoding="async">
           <span class="serk-photo-title" aria-hidden="true">${title}</span>
         </span>
       </button>
