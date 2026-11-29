@@ -110,8 +110,8 @@ export function syncProjectsToHtml(projects: ProjectItem[]): boolean {
                     <p class="serk-ov-desc">${p.summary}</p>
                 </div>
                 <div class="serk-ov-actions">
-                    <a href="${ctaUrl}" class="elementor-button" style="padding: 8px 15px; font-size: 0.85rem; text-decoration: none; display: inline-block;">${ctaText}</a>
-                    <a href="/contact_us/?interest=${p.slug}" style="color: #0D4634; font-size: 0.84rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">Inquire &rarr;</a>
+                    <a href="${ctaUrl}" class="elementor-button" style="padding: 10px 18px; font-size: 0.85rem; text-decoration: none; display: inline-block; border-radius: 0;">${ctaText}</a>
+                    <a href="/contact_us/?interest=${p.slug}" style="color: #111111; font-size: 0.84rem; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 4px;">Inquire &rarr;</a>
                 </div>
             </div>
         </article>`;
@@ -646,8 +646,8 @@ export function syncSiteContentToHtml(content: any): boolean {
                     <p class="serk-ov-desc">${ins.excerpt || ''}</p>
                 </div>
                 <div class="serk-ov-actions">
-                    <span style="font-size:12px;color:#5B6761;">${ins.date || ''}</span>
-                    <a href="${url}" style="color:#0D4634;font-size:0.85rem;font-weight:600;text-decoration:none;margin-left:auto;">Read Article &rarr;</a>
+                    <span style="font-size:12px;color:#555555;">${ins.date || ''}</span>
+                    <a href="${url}" style="color:#111111;font-size:0.85rem;font-weight:600;text-decoration:none;margin-left:auto;">Read Article &rarr;</a>
                 </div>
             </div>
         </article>`;
