@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
 import { ArrowRight, Calendar, User } from 'lucide-react';
-import AnimatedHeaderBanner from '@/components/AnimatedHeaderBanner';
+import PageHeaderBanner from '@/components/PageHeaderBanner';
 
 export const metadata = {
   title: 'Engineering Insights & Articles | SERK Technologies Group',
@@ -60,7 +60,7 @@ export default async function InsightsPage() {
 
   return (
     <div className="w-full bg-[#F4F7F5] min-h-screen">
-      <AnimatedHeaderBanner title="Insights & Perspectives" />
+      <PageHeaderBanner title="Insights & Perspectives" />
       <div className="max-w-[1240px] mx-auto px-6 sm:px-8 py-8 lg:py-10">
         <div className="max-w-3xl mb-8">
           <p className="text-base sm:text-lg text-[#5B6761] leading-relaxed">

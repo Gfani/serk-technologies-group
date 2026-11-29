@@ -5,14 +5,14 @@
 
 :root {
   --serk-theme-bg: #FFFFFF;
-  --serk-theme-card-bg: #FFFFFF;
-  --serk-theme-primary: #0D4634;
-  --serk-theme-secondary: #2D735A;
-  --serk-theme-accent: #E3AB72;
-  --serk-theme-text: #101513;
-  --serk-theme-text-muted: #5B6761;
-  --serk-theme-border: #DEE6E0;
-  --serk-theme-radius: 8px;
+  --serk-theme-card-bg: #F5F5F5;
+  --serk-theme-primary: #111111;
+  --serk-theme-secondary: #333333;
+  --serk-theme-accent: #555555;
+  --serk-theme-text: #111111;
+  --serk-theme-text-muted: #555555;
+  --serk-theme-border: #D8D8D8;
+  --serk-theme-radius: 0px;
 }
 
 /* Base Body & Global Background */

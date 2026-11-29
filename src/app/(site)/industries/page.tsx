@@ -2,7 +2,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { industriesData } from '@/lib/industriesData';
-import AnimatedHeaderBanner from '@/components/AnimatedHeaderBanner';
+import PageHeaderBanner from '@/components/PageHeaderBanner';
 
 export const metadata = {
   title: 'Industry Verticals | SERK Technologies Group',
@@ -13,7 +13,7 @@ export const metadata = {
 export default function IndustriesPage() {
   return (
     <div className="w-full bg-[#F4F7F5] min-h-screen">
-      <AnimatedHeaderBanner title="Industry Sectors" />
+      <PageHeaderBanner title="Industry Sectors" />
       <div className="max-w-[1240px] mx-auto px-6 sm:px-8 py-8 lg:py-10">
         <div className="max-w-3xl mb-8">
           <p className="text-base sm:text-lg text-[#5B6761] leading-relaxed">

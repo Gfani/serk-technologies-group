@@ -1,7 +1,7 @@
 import React from 'react';
 import Image from 'next/image';
 import { getGalleryMedia } from '@/lib/db';
-import AnimatedHeaderBanner from '@/components/AnimatedHeaderBanner';
+import PageHeaderBanner from '@/components/PageHeaderBanner';
 
 export const metadata = {
   title: 'Media Gallery | SERK Technologies Group',
@@ -16,7 +16,7 @@ export default async function GalleryPage() {
 
   return (
     <div className="w-full bg-[#F4F7F5] min-h-screen">
-      <AnimatedHeaderBanner title="Media Gallery" />
+      <PageHeaderBanner title="Media Gallery" />
       <div className="max-w-[1240px] mx-auto px-6 sm:px-8 py-8 lg:py-10">
         <div className="max-w-3xl mb-8">
           <p className="text-base sm:text-lg text-[#5B6761] leading-relaxed">

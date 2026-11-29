@@ -80,10 +80,21 @@
       var lbCap = overlay.querySelector('.serk-lightbox-caption');
       var lbClose = overlay.querySelector('.serk-lightbox-close');
 
+      var activeTrigger;
+      var previousOverflow;
+
       function closeLb() {
         overlay.classList.remove('open');
-        document.body.style.overflow = '';
+        document.body.style.overflow = previousOverflow;
+        if (activeTrigger) activeTrigger.focus();
       }
+
+      overlay.addEventListener('keydown', function (event) {
+        if (event.key === 'Tab') {
+          event.preventDefault();
+          lbClose.focus();
+        }
+      });
 
       lbClose.addEventListener('click', closeLb);
       overlay.addEventListener('click', function (e) {
@@ -101,6 +112,8 @@
           lbImg.src = src;
           lbImg.alt = title;
           lbCap.innerHTML = '<strong>' + title + '</strong>' + (cap ? ' — ' + cap : '');
+          activeTrigger = trigger;
+          previousOverflow = document.body.style.overflow;
           overlay.classList.add('open');
           document.body.style.overflow = 'hidden';
           lbClose.focus();

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import MaturityBadge from '@/components/MaturityBadge';
 import { venturesData } from '@/lib/venturesData';
-import AnimatedHeaderBanner from '@/components/AnimatedHeaderBanner';
+import PageHeaderBanner from '@/components/PageHeaderBanner';
 
 export const metadata = {
   title: 'Digital Ventures & Incubations | SERK Technologies Group',
@@ -14,7 +14,7 @@ export const metadata = {
 export default function VenturesPage() {
   return (
     <div className="w-full bg-[#F4F7F5] min-h-screen">
-      <AnimatedHeaderBanner title="Digital Ventures" />
+      <PageHeaderBanner title="Digital Ventures" />
       <div className="max-w-[1240px] mx-auto px-6 sm:px-8 py-8 lg:py-10">
         <div className="max-w-3xl mb-8">
           <p className="text-base sm:text-lg text-[#5B6761] leading-relaxed">

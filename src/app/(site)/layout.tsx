@@ -13,16 +13,17 @@ export default async function SiteLayout({
 
   return (
     <div
-      className="flex flex-col min-h-screen transition-colors duration-200"
+      className="serk-public-app flex flex-col min-h-screen transition-colors duration-200"
       style={{
         backgroundColor: theme.surfaceColor || '#FFFFFF',
         color: theme.textColor || '#101513',
       }}
     >
+      <link rel="stylesheet" href="/wp-content/themes/royal-elementor-kit/serk-cursor-motion.css" />
       <ThemeInjector theme={theme} />
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[9999] focus:px-4 focus:py-2 focus:rounded-md focus:bg-[#0D4634] focus:text-white focus:text-xs focus:font-semibold focus:shadow-lg"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[9999] focus:px-4 focus:py-2 focus:bg-[#111111] focus:text-white focus:text-xs focus:font-semibold focus:shadow-lg"
       >
         Skip to main content
       </a>

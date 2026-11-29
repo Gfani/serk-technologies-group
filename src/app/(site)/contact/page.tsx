@@ -1,7 +1,7 @@
 import React from 'react';
 import ContactForm from '@/components/ContactForm';
 import { Mail, Phone, MapPin, Clock, ShieldCheck, CheckCircle2 } from 'lucide-react';
-import AnimatedHeaderBanner from '@/components/AnimatedHeaderBanner';
+import PageHeaderBanner from '@/components/PageHeaderBanner';
 import SmartContactLink from '@/components/SmartContactLink';
 
 export const metadata = {
@@ -13,7 +13,7 @@ export const metadata = {
 export default function ContactPage() {
   return (
     <div className="w-full">
-      <AnimatedHeaderBanner title="Contact Us" />
+      <PageHeaderBanner title="Contact Us" />
       {/* 1. HERO */}
       <section className="bg-white border-b border-[#DEE6E0] py-8 sm:py-10">
         <div className="max-w-[1240px] mx-auto px-6 sm:px-8">

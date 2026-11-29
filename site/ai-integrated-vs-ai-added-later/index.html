@@ -174,136 +174,78 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 <body class="wp-singular post-template-default single single-post postid-1171 single-format-standard wp-custom-logo wp-embed-responsive wp-theme-royal-elementor-kit elementor-default elementor-template-canvas elementor-kit-11 elementor-page elementor-page-1171">
 			<!-- SERK Structured 2-Row Global Header -->
 <header class="serk-header" id="serk-global-header">
-  <style id="serk-critical-header-css">
-    .serk-header { position: sticky; top: 0; left: 0; width: 100%; z-index: 9999; background: #FFFFFF; box-shadow: 0 1px 3px rgba(16,21,19,0.06); font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
-    .serk-header * { box-sizing: border-box; }
-    .serk-header-container { max-width: 1240px; margin: 0 auto; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; }
-    .serk-top-bar { height: 36px; background-color: #F4F7F5; border-bottom: 1px solid #DEE6E0; font-size: 12.5px; color: #5B6761; line-height: 36px; }
-    .serk-top-bar-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
-    .serk-top-bar-left, .serk-top-bar-right { display: flex; align-items: center; gap: 12px; }
-    .serk-top-bar a { color: #5B6761; text-decoration: none; font-size: 12.5px; font-weight: 500; display: inline-flex; align-items: center; }
-    .serk-top-bar a:hover { color: #101513; }
-    .serk-sep { color: #DEE6E0; font-size: 13px; user-select: none; }
-    .serk-main-nav { height: 68px; background-color: #FFFFFF; border-bottom: 1px solid #DEE6E0; }
-    .serk-main-nav-inner { height: 100%; display: flex; align-items: center; justify-content: space-between; }
-    .serk-brand-link { display: flex; align-items: center; text-decoration: none; }
-    .serk-header-logo { height: 38px; max-height: 38px; width: auto; max-width: 220px; display: block; object-fit: contain; }
-    .serk-nav-desktop { display: flex; align-items: center; }
-    .serk-menu { display: flex; align-items: center; list-style: none !important; margin: 0 !important; padding: 0 !important; gap: 28px; }
-    .serk-menu li { list-style: none !important; margin: 0 !important; padding: 0 !important; display: inline-block; }
-    .serk-nav-link { font-size: 14.5px; font-weight: 600; color: #101513; text-decoration: none !important; padding: 8px 0; position: relative; transition: color 0.2s; }
-    .serk-nav-link:hover, .serk-nav-link.active { color: #101513; }
-    .serk-nav-link.active::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 2px; background-color: #101513; border-radius: 2px; }
-    .serk-header-cta-wrap { display: flex; align-items: center; gap: 16px; }
-    .serk-btn-primary { background-color: #0D4634 !important; color: #FFFFFF !important; font-size: 13.5px; font-weight: 600; padding: 10px 20px; border-radius: 6px; text-decoration: none !important; display: inline-flex; align-items: center; border: 1px solid #0D4634; transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 140ms cubic-bezier(0.23, 1, 0.32, 1); }
-    .serk-btn-primary:hover { background-color: #2D735A !important; border-color: #2D735A; color: #FFFFFF !important; }
-    .serk-mobile-menu-toggle { display: none; background: none; border: 1px solid #DEE6E0; border-radius: 6px; padding: 8px 10px; cursor: pointer; flex-direction: column; gap: 4px; }
-    .serk-hamburger-bar { width: 18px; height: 2px; background-color: #101513; border-radius: 2px; display: block; }
-    .serk-mobile-drawer { display: none; }
-    @media (max-width: 900px) {
-      .serk-top-bar { display: none !important; }
-      .serk-nav-desktop { display: none !important; }
-      .serk-header-cta-wrap .serk-btn-primary { background-color: #0D4634 !important; color: #FFFFFF !important; font-size: 13.5px; font-weight: 600; padding: 10px 20px; border-radius: 6px; text-decoration: none !important; display: inline-flex; align-items: center; border: 1px solid #0D4634; transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 140ms cubic-bezier(0.23, 1, 0.32, 1); }
-      .serk-mobile-menu-toggle { display: flex !important; }
-      .serk-mobile-drawer { background-color: #FFFFFF; border-bottom: 1px solid #DEE6E0; padding: 16px 20px 24px; }
-      .serk-mobile-drawer.open { display: block !important; }
-      .serk-mobile-title { font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: #5B6761; margin-bottom: 12px; }
-      .serk-mobile-list { list-style: none !important; margin: 0 0 16px !important; padding: 0 !important; }
-      .serk-mobile-list li { margin: 0 0 10px !important; padding: 0 !important; list-style: none !important; }
-      .serk-mobile-list a { color: #101513; text-decoration: none !important; font-size: 15px; font-weight: 500; display: block; padding: 4px 0; }
-      .serk-mobile-contact { display: flex; flex-direction: column; gap: 8px; margin: 16px 0; font-size: 13px; color: #5B6761; }
-      .serk-mobile-contact a { color: #5B6761; text-decoration: none !important; }
-      .serk-btn-mobile { display: block !important; width: 100%; text-align: center; justify-content: center; margin-top: 12px; }
-    }
-  </style>
-  <!-- Row 1: Top Utility Bar (36px, #F4F7F5, 1px solid #DEE6E0) -->
-  <div class="serk-top-bar">
-    <div class="serk-header-container serk-top-bar-inner">
-      <div class="serk-top-bar-left">
-        <a href="/about_us/">About Us</a>
-        <span class="serk-sep">·</span>
-        <a href="/partners/">Partners</a>
-        <span class="serk-sep">·</span>
-        <a href="/gallery/">Gallery</a>
-        <span class="serk-sep">·</span>
-        <a href="/insight/">Insights</a>
-      </div>
-      <div class="serk-top-bar-right">
-        <a href="mailto:serktechgroup@gmail.com" class="serk-contact-link" aria-label="Email SERK Group">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px;vertical-align:-1px"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-          serktechgroup@gmail.com
-        </a>
-        <span class="serk-sep">·</span>
-        <a href="tel:+251 999 911 192" class="serk-contact-link" aria-label="Call SERK Group">
-          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right:5px;vertical-align:-1px"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-          +251 999 911 192
-        </a>
-        <span class="serk-sep">·</span>
-        <a href="/contact_us/">Contact Us</a>
+    <!-- Row 1: Top Utility Bar (36px) -->
+    <div class="serk-top-bar">
+      <div class="serk-header-container serk-top-bar-inner">
+        <nav class="serk-top-bar-left" aria-label="Company">
+          <a href="/about_us/">About Us</a>
+          <a href="/partners/">Partners</a>
+          <a href="/gallery/">Gallery</a>
+          <a href="/insight/">Insights</a>
+        </nav>
+        <div class="serk-top-bar-right">
+          <a href="mailto:serktechgroup@gmail.com" class="serk-contact-link" aria-label="Email SERK Group">serktechgroup@gmail.com</a>
+          <a href="tel:+251999911192" class="serk-contact-link" aria-label="Call SERK Group">+251 999 911 192</a>
+        </div>
       </div>
     </div>
-  </div>
-  <!-- Row 2: Main Navigation Bar (68px, #FFFFFF, 1px solid #DEE6E0) -->
-  <div class="serk-main-nav">
-    <div class="serk-header-container serk-main-nav-inner">
-      <a href="/" class="serk-brand-link" aria-label="SERK Technologies Group Home">
-        <img src="/wp-content/uploads/serk/serk-logo-wide.png?v=20261122-04" alt="SERK Technologies Group" class="serk-header-logo" width="200" height="38" style="height:38px;max-height:38px;width:auto;max-width:220px;display:block;object-fit:contain;">
-      </a>
-      <nav class="serk-nav-desktop" aria-label="Main Navigation">
-        <ul class="serk-menu">
-          <li><a href="/" class="serk-nav-link active">Home</a></li>
-          <li class="serk-menu-item-has-children">
-            <a href="/products/" class="serk-nav-link ">Products <svg style="display:inline-block;vertical-align:middle;margin-left:3px;" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg></a>
-            <ul class="serk-sub-menu">
-              <li><a href="/products/#sector-intelligence">Sector Intelligence (3)</a></li>
-              <li><a href="/products/#ai-security">AI &amp; Security (3)</a></li>
-              <li><a href="/products/#enterprise-operations">Enterprise &amp; Operations (4)</a></li>
-              <li><a href="/products/#solutions">Core Solutions (2)</a></li>
-              <li><a href="/products/#ventures">Digital Ventures (4)</a></li>
-              <li><a href="/products/#affiliated">Affiliated Businesses (4)</a></li>
-              <li><a href="/products/#future-innovation">Future Innovation (3)</a></li>
-            </ul>
-          </li>
-          <li><a href="/industries/" class="serk-nav-link ">Industries</a></li>
-          <li><a href="/services/" class="serk-nav-link ">Services</a></li>
-          <li><a href="/ventures/" class="serk-nav-link ">Ventures</a></li>
-        </ul>
-      </nav>
-      <div class="serk-header-cta-wrap">
-        <a href="/contact_us/" class="serk-btn-primary">Discuss Your Project</a>
-        <button class="serk-mobile-menu-toggle" id="serkMobileMenuToggle" aria-label="Toggle navigation menu" aria-expanded="false" onclick="var d=document.getElementById('serkMobileDrawer');if(d){var isBlock=window.getComputedStyle(d).display==='block';d.style.display=isBlock?'none':'block';d.classList.toggle('open');}">
-          <span class="serk-hamburger-bar"></span>
-          <span class="serk-hamburger-bar"></span>
-          <span class="serk-hamburger-bar"></span>
-        </button>
+    <!-- Row 2: Main Navigation Bar (68px) -->
+    <div class="serk-main-nav">
+      <div class="serk-header-container serk-main-nav-inner">
+        <a href="/" class="serk-brand-link" aria-label="SERK Technologies Group Home">
+          <img class="serk-header-logo" src="/wp-content/uploads/serk/serk-logo-wide.png?v=20261122-04" alt="">
+          <span class="serk-brand-wordmark">SERK <small>TECHNOLOGIES GROUP</small></span>
+        </a>
+        <nav class="serk-nav-desktop" aria-label="Main Navigation">
+          <ul class="serk-menu">
+            <li><a href="/" class="serk-nav-link">Home</a></li>
+            <li class="serk-menu-item-has-children">
+              <a href="/products/" class="serk-nav-link ">Products</a>
+              <ul class="serk-sub-menu">
+                <li><a href="/products/#sector-intelligence">Sector Intelligence (3)</a></li>
+                <li><a href="/products/#ai-security">AI &amp; Security (3)</a></li>
+                <li><a href="/products/#enterprise-operations">Enterprise &amp; Operations (4)</a></li>
+                <li><a href="/products/#solutions">Core Solutions (2)</a></li>
+                <li><a href="/products/#ventures">Digital Ventures (4)</a></li>
+                <li><a href="/products/#affiliated">Affiliated Businesses (4)</a></li>
+                <li><a href="/products/#future-innovation">Future Innovation (3)</a></li>
+              </ul>
+            </li>
+            <li><a href="/industries/" class="serk-nav-link ">Industries</a></li>
+            <li><a href="/services/" class="serk-nav-link ">Services</a></li>
+            <li><a href="/ventures/" class="serk-nav-link ">Ventures</a></li>
+          </ul>
+        </nav>
+        <div class="serk-header-cta-wrap">
+          <a href="/contact_us/" class="serk-btn-primary serk-header-project">Discuss your project <span aria-hidden="true">&rarr;</span></a>
+        </div>
       </div>
     </div>
-  </div>
-  <!-- Mobile Drawer: Collapses cleanly into a single accordion drawer containing both tiers -->
-  <div class="serk-mobile-drawer" id="serkMobileDrawer" style="display:none;">
+  <details class="serk-mobile-menu"><summary>Menu</summary>
+<nav aria-label="Mobile navigation" class="serk-mobile-drawer" id="serkMobileDrawer">
     <div class="serk-mobile-section">
-      <div class="serk-mobile-title">Core Navigation</div>
+      <div class="serk-mobile-title">Explore</div>
       <ul class="serk-mobile-list">
-        <li><a href="/" style="color:#101513;font-weight:700;">Home</a></li>
+        <li><a href="/">Home</a></li>
         <li class="serk-mobile-item-has-children">
-        <a href="/products/" style="color:#101513;font-weight:700;">Products</a>
-        <ul style="list-style:none;margin:4px 0 10px 12px;padding:0;border-left:2px solid #DEE6E0;">
-          <li><a href="/products/#sector-intelligence" style="font-size:13px;color:#5B6761;padding:2px 0 2px 10px;">Sector Intelligence</a></li>
-          <li><a href="/products/#ai-security" style="font-size:13px;color:#5B6761;padding:2px 0 2px 10px;">AI &amp; Security</a></li>
-          <li><a href="/products/#enterprise-operations" style="font-size:13px;color:#5B6761;padding:2px 0 2px 10px;">Enterprise &amp; Operations</a></li>
-          <li><a href="/products/#solutions" style="font-size:13px;color:#5B6761;padding:2px 0 2px 10px;">Core Solutions</a></li>
-          <li><a href="/products/#ventures" style="font-size:13px;color:#5B6761;padding:2px 0 2px 10px;">Digital Ventures</a></li>
-          <li><a href="/products/#affiliated" style="font-size:13px;color:#5B6761;padding:2px 0 2px 10px;">Affiliated Businesses</a></li>
-          <li><a href="/products/#future-innovation" style="font-size:13px;color:#5B6761;padding:2px 0 2px 10px;">Future Innovation</a></li>
+        <a href="/products/">Products</a>
+        <ul>
+          <li><a href="/products/#sector-intelligence">Sector Intelligence</a></li>
+          <li><a href="/products/#ai-security">AI &amp; Security</a></li>
+          <li><a href="/products/#enterprise-operations">Enterprise &amp; Operations</a></li>
+          <li><a href="/products/#solutions">Core Solutions</a></li>
+          <li><a href="/products/#ventures">Digital Ventures</a></li>
+          <li><a href="/products/#affiliated">Affiliated Businesses</a></li>
+          <li><a href="/products/#future-innovation">Future Innovation</a></li>
         </ul>
       </li>
-        <li><a href="/industries/" style="">Industries</a></li>
-        <li><a href="/services/" style="">Services</a></li>
-        <li><a href="/ventures/" style="">Ventures</a></li>
+        <li><a href="/industries/">Industries</a></li>
+        <li><a href="/services/">Services</a></li>
+        <li><a href="/ventures/">Ventures</a></li>
       </ul>
     </div>
-    <div class="serk-mobile-section" style="border-top:1px solid #DEE6E0;padding-top:16px;">
-      <div class="serk-mobile-title">Company &amp; Resources</div>
+    <div class="serk-mobile-section">
+      <div class="serk-mobile-title">Company</div>
       <ul class="serk-mobile-list">
         <li><a href="/about_us/">About Us</a></li>
         <li><a href="/partners/">Partners</a></li>
@@ -313,24 +255,16 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       </ul>
       <div class="serk-mobile-contact">
         <a href="mailto:serktechgroup@gmail.com">serktechgroup@gmail.com</a>
-        <a href="tel:+251 999 911 192">+251 999 911 192</a>
+        <a href="tel:+251999911192">+251 999 911 192</a>
       </div>
       <a href="/contact_us/" class="serk-btn-primary serk-btn-mobile">Discuss Your Project</a>
     </div>
-  </div>
+  </nav>
+</details>
 </header>
 <!-- SERK Orange Animated Page Header Banner -->
 <div class="serk-page-header-banner">
-  <div style="max-width: 1200px; margin: 0 auto; padding: 0 20px;">
-    <h2 class="wpr-advanced-text" style="text-align: center; margin: 0; padding: 0;">
-      <span class="wpr-anim-text wpr-anim-text-type-clip" data-anim-duration="1000,2000" data-anim-loop="yes">
-        <span class="wpr-anim-text-inner">
-          <b data-full-text="Insights &amp; Perspectives">Insights &amp; Perspectives</b>
-        </span>
-        <span class="wpr-anim-text-cursor">|</span>
-      </span>
-    </h2>
-  </div>
+  <h1>Insights &amp; Perspectives</h1>
 </div>
 
 
@@ -434,6 +368,7 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 				<!-- SERK Enterprise Elementor Footer (1175) -->
 <div data-elementor-type="wp-post" data-elementor-id="1175" class="elementor elementor-1175">
   <section class="elementor-section elementor-top-section elementor-element elementor-element-5b611c4 elementor-section-boxed elementor-section-height-default wpr-particle-no wpr-jarallax-no wpr-parallax-no wpr-sticky-section-no" data-id="5b611c4" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}" style="background-color: #101513; padding: 64px 0; margin-top: 0; margin-bottom: 0;">
+    <div class="serk-cm-footer-top"><strong>SERK</strong><p>Technology with purpose.<br>Innovation with integrity.</p></div>
     <div class="serk-footer-container" style="display: grid; grid-template-columns: 1fr 1fr 1fr 1.4fr; gap: 48px; max-width: 1200px; margin: 0 auto; padding: 0 32px; box-sizing: border-box;">
       
       <!-- Column 1: Brand & Visit Us -->

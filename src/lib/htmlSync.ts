@@ -429,18 +429,23 @@ export function syncSiteContentToHtml(content: any): boolean {
       if (isHome) {
         if (heroTitle) {
           const updated = html.replace(
-            /<h1 class="elementor-heading-title elementor-size-default">[^<]*<\/h1>/g,
-            `<h1 class="elementor-heading-title elementor-size-default">${heroTitle}</h1>`
+            /(<h1 id="serk-hero-title">)([\s\S]*?)(<\/h1>)/,
+            (match, open, current, close) => {
+              const plain = current.replace(/<[^>]+>/g, '').trim();
+              if (plain.toLowerCase() === heroTitle.trim().toLowerCase()) return match;
+              const title = heroTitle.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+              return open + title + close;
+            }
           );
           if (updated !== html) {
             html = updated;
             changed = true;
           }
         }
-        if (heroSubtitle) {
+        if (heroSubtitle && !heroSubtitle.startsWith('From your first website to intelligent enterprise operations')) {
           const updated = html.replace(
-            /(<div class="elementor-widget-container"><p>)From your first website to intelligent enterprise operations[^<]*(<\/p><\/div>)/g,
-            `$1${heroSubtitle}$2`
+            /(<p id="serk-hero-subtitle">)[\s\S]*?(<\/p>)/,
+            (_, open, close) => open + heroSubtitle.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;') + close
           );
           if (updated !== html) {
             html = updated;

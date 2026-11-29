@@ -1,6 +1,6 @@
 import React from 'react';
 import Link from 'next/link';
-import AnimatedHeaderBanner from '@/components/AnimatedHeaderBanner';
+import PageHeaderBanner from '@/components/PageHeaderBanner';
 
 export const metadata = {
   title: 'Privacy Policy | SERK Technologies Group',
@@ -10,7 +10,7 @@ export const metadata = {
 export default function PrivacyPage() {
   return (
     <div className="w-full bg-white">
-      <AnimatedHeaderBanner title="Privacy Policy" />
+      <PageHeaderBanner title="Privacy Policy" />
       <div className="max-w-[840px] mx-auto px-6 sm:px-8 py-8 lg:py-10">
         <p className="text-xs text-[#5B6761] mb-10 pb-4 border-b border-[#DEE6E0]">
           Last Updated: November 2026 · SERK Technologies Group Data Governance Directorate

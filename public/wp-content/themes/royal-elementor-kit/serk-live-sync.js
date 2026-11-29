@@ -146,6 +146,38 @@
         });
       }
 
+      var home = content.pages && content.pages.home;
+      var heroTitle = document.getElementById('serk-hero-title');
+      if (home && heroTitle) {
+        var defaultTitle = 'We engineer the systems behind better business.';
+        if (typeof home.heroTitle === 'string' && home.heroTitle.trim() &&
+            home.heroTitle.trim().toLowerCase() !== defaultTitle.toLowerCase()) {
+          heroTitle.textContent = home.heroTitle;
+        } else if (!heroTitle.querySelector('span')) {
+          heroTitle.replaceChildren();
+          ['We engineer', 'the systems behind', 'better business.'].forEach(function(line, index) {
+            if (index) heroTitle.append(' ');
+            var span = document.createElement('span');
+            span.textContent = line;
+            heroTitle.append(span);
+          });
+        }
+
+        var subtitle = document.getElementById('serk-hero-subtitle');
+        if (typeof home.heroSubtitle === 'string' && home.heroSubtitle.trim() &&
+            home.heroSubtitle.indexOf('From your first website to intelligent enterprise operations') !== 0) {
+          subtitle.textContent = home.heroSubtitle;
+        }
+
+        var heroCta = document.querySelector('[data-serk-hero-cta]');
+        if (typeof home.heroCtaLabel === 'string' && home.heroCtaLabel.trim()) {
+          heroCta.firstChild.textContent = home.heroCtaLabel.trim() + ' ';
+        }
+        if (typeof home.heroCtaUrl === 'string' && /^(?:\/(?!\/)|https?:\/\/)/i.test(home.heroCtaUrl)) {
+          heroCta.setAttribute('href', home.heroCtaUrl);
+        }
+      }
+
       // Homepage Clients Bar live sync
       if ((path === '/' || path === '/index.html') && Array.isArray(content.partners)) {
         var clientsGrid = document.querySelector('.serk-clients-grid');

@@ -181,10 +181,10 @@ export const DEFAULT_SITE_CONTENT: SiteContent = {
   },
   pages: {
     home: {
-      heroTitle: 'We Engineer the Systems Behind Better Business.',
+      heroTitle: 'We engineer the systems behind better business.',
       heroSubtitle:
-        'From your first website to intelligent enterprise operations, SERK Technologies Group designs and develops practical digital solutions for organizations ready to work smarter. We combine software engineering, thoughtful design, responsible AI and deep attention to real-world workflows — starting in Ethiopia, built for a wider world.',
-      heroCtaLabel: 'Discuss Your Project',
+        'Enterprise technology. Built for your reality.',
+      heroCtaLabel: 'Discuss your project',
       heroCtaUrl: '/contact_us/',
       whySerkHeading: 'Why Choose Serk Group?',
       whySerkSubtitle:

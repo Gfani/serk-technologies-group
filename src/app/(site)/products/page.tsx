@@ -1,7 +1,7 @@
 import React from 'react';
 import ProductsCatalog from '@/components/ProductsCatalog';
 import { getAllProjects } from '@/lib/db';
-import AnimatedHeaderBanner from '@/components/AnimatedHeaderBanner';
+import PageHeaderBanner from '@/components/PageHeaderBanner';
 
 export const metadata = {
   title: 'Products & Platforms Directory | SERK Technologies Group',
@@ -16,7 +16,7 @@ export default async function ProductsPage() {
 
   return (
     <div className="w-full bg-[#F4F7F5] min-h-screen">
-      <AnimatedHeaderBanner title="Products & Platforms" />
+      <PageHeaderBanner title="Products & Platforms" />
       <div className="max-w-[1240px] mx-auto px-6 sm:px-8 py-8 lg:py-10">
         <div className="max-w-3xl mb-8">
           <p className="text-base sm:text-lg text-[#5B6761] leading-relaxed">

@@ -133,17 +133,17 @@ export const THEME_PRESETS: ThemePreset[] = [
 
 export const DEFAULT_THEME: ThemeConfig = {
   id: 'default',
-  primaryColor: '#0D4634',
-  secondaryColor: '#2D735A',
-  accentColor: '#E3AB72',
+  primaryColor: '#111111',
+  secondaryColor: '#333333',
+  accentColor: '#555555',
   surfaceColor: '#FFFFFF',
-  surfaceAltColor: '#FFFFFF',
-  borderColor: '#DEE6E0',
-  textColor: '#101513',
-  textMutedColor: '#5B6761',
+  surfaceAltColor: '#F5F5F5',
+  borderColor: '#D8D8D8',
+  textColor: '#111111',
+  textMutedColor: '#555555',
   fontHeading: 'Inter',
-  fontBody: 'Inter',
-  borderRadius: '8px',
+  fontBody: 'Poppins',
+  borderRadius: '0px',
   headerLayout: 'TWO_ROW',
 };
 
