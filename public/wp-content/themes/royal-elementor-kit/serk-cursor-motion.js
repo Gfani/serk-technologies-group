@@ -1,11 +1,44 @@
-/* SERK Cursor Motion — Pointer Physics, 3D Tilt, Hero Cube & Scroll Reveal */
+/* SERK Cursor Motion — Pointer Physics, 3D Tilt, Hero Cube & Universal Scroll Reveal */
 (function () {
   if (typeof window === 'undefined' || typeof document === 'undefined') return;
+
+  function autoWireInnerPages() {
+    var body = document.body;
+    if (!body || body.classList.contains('home')) return;
+
+    // 1. Auto-attach scroll reveal to inner-page sections & cards
+    var targets = document.querySelectorAll(
+      'main .serk-ov-card, main .wpr-grid-item, main > section:not(:first-child), div[data-elementor-type="wp-page"] > .elementor-section:not(:first-child)'
+    );
+    targets.forEach(function (el) {
+      if (!el.classList.contains('serk-motion-reveal') && !el.closest('.serk-anim-header')) {
+        el.classList.add('serk-motion-reveal');
+      }
+    });
+
+    // 2. Auto-attach cursor depth & 3D tilt to inner-page cards & images
+    document.querySelectorAll('.serk-ov-card, .wpr-grid-item-inner').forEach(function (card) {
+      if (!card.hasAttribute('data-tilt')) {
+        card.setAttribute('data-tilt', '');
+      }
+    });
+
+    document.querySelectorAll('.serk-ov-media, .wpr-grid-media-wrap, .elementor-image').forEach(function (media) {
+      if (!media.classList.contains('serk-depth-media')) {
+        media.classList.add('serk-depth-media');
+      }
+      if (!media.hasAttribute('data-depth')) {
+        media.setAttribute('data-depth', '10');
+      }
+    });
+  }
 
   function initSerkCursorMotion() {
     var root = document.documentElement;
     var body = document.body;
     if (!body) return;
+
+    autoWireInnerPages();
 
     var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
@@ -26,7 +59,7 @@
             }
           });
         },
-        { rootMargin: '0px 0px -10% 0px', threshold: 0.06 }
+        { rootMargin: '0px 0px -8% 0px', threshold: 0.05 }
       );
       reveals.forEach(function (el) {
         observer.observe(el);
@@ -53,7 +86,7 @@
     var smoothScroll = window.scrollY || 0;
     var visible = 0;
 
-    var interactiveSelector = 'a, button, [role="button"], .serk-ov-card, .serk-cm-dir-row, .serk-client-box';
+    var interactiveSelector = 'a, button, [role="button"], .serk-ov-card, .serk-cm-dir-row, .serk-client-box, .wpr-grid-item-inner';
 
     document.addEventListener(
       'pointermove',
@@ -97,8 +130,8 @@
           var tRect = tilt.getBoundingClientRect();
           if (tRect.width > 0 && tRect.height > 0) {
             activeTilt = tilt;
-            tiltTarget.x = ((event.clientY - tRect.top) / tRect.height - 0.5) * -7;
-            tiltTarget.y = ((event.clientX - tRect.left) / tRect.width - 0.5) * 7;
+            tiltTarget.x = ((event.clientY - tRect.top) / tRect.height - 0.5) * -6;
+            tiltTarget.y = ((event.clientX - tRect.left) / tRect.width - 0.5) * 6;
           }
         } else {
           activeTilt = null;

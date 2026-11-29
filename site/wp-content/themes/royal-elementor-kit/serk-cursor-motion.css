@@ -1,6 +1,7 @@
-/* SERK Cursor Motion — Global Architectural Motion & 3D Depth System
-   Preserves SERK brand tokens (#101513, #FFFFFF, #E3AB72, #0D4634)
-   and respects prefers-reduced-motion + coarse pointers. */
+/* SERK Cursor Motion — Global Architectural UI & 3D Depth System
+   Applies the SERK Cursor Motion editorial design across ALL pages
+   while preserving SERK brand tokens (#101513, #FFFFFF, #E3AB72, #0D4634)
+   and respecting prefers-reduced-motion + coarse pointers. */
 
 /* 1. Cursor Halo */
 .serk-cursor-halo {
@@ -41,21 +42,23 @@
   transition: transform 220ms ease-out;
 }
 
-.serk-depth-media[data-tilt] {
-  transform: perspective(1100px) rotateX(var(--rx)) rotateY(var(--ry));
+.serk-depth-media[data-tilt],
+[data-tilt] {
+  transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transform-style: preserve-3d;
   will-change: transform;
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms cubic-bezier(0.22, 1, 0.36, 1), border-color 180ms ease-out;
 }
 
-.serk-depth-media[data-tilt]:hover {
-  box-shadow: 0 28px 70px rgba(16, 21, 19, 0.18);
+.serk-depth-media[data-tilt]:hover,
+[data-tilt]:hover {
+  box-shadow: 0 24px 60px rgba(16, 21, 19, 0.14);
 }
 
 /* 3. Scroll Reveal */
 .serk-motion-reveal {
   opacity: 0;
-  transform: translate3d(0, 40px, 0);
+  transform: translate3d(0, 36px, 0);
   transition: opacity 760ms cubic-bezier(0.22, 1, 0.36, 1), transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -64,7 +67,112 @@
   transform: translate3d(0, 0, 0);
 }
 
-/* 4. Reduced Motion & Touch Devices */
+/* 4. Architectural UI Design System Across ALL Inner Pages */
+body:not(.home) {
+  background-color: #FFFFFF;
+  color: #101513;
+  font-family: 'Poppins', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+body:not(.home) h1,
+body:not(.home) h2,
+body:not(.home) h3,
+body:not(.home) .elementor-heading-title,
+body:not(.home) .serk-ov-title {
+  font-family: 'Inter', 'Poppins', -apple-system, BlinkMacSystemFont, sans-serif;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+
+/* AnimatedHeaderBanner Architectural Dark Canvas */
+.serk-anim-header {
+  position: relative;
+  background-color: #050505 !important;
+  border-bottom: 1px solid #262A28 !important;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.serk-anim-header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.24;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.12) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: linear-gradient(90deg, transparent 20%, black);
+  -webkit-mask-image: linear-gradient(90deg, transparent 20%, black);
+}
+
+/* Architectural Cards & Surfaces on Inner Pages */
+body:not(.home) .serk-ov-card,
+body:not(.home) .wpr-grid-item-inner,
+body:not(.home) .serk-partner-card,
+body:not(.home) .serk-industry-card,
+body:not(.home) .serk-service-card,
+body:not(.home) .serk-venture-card {
+  background-color: #FFFFFF;
+  border: 1px solid #DEE6E0;
+  border-radius: 8px;
+  transition: border-color 180ms ease-out, box-shadow 220ms ease-out, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+body:not(.home) .serk-ov-card:hover,
+body:not(.home) .wpr-grid-item-inner:hover,
+body:not(.home) .serk-partner-card:hover,
+body:not(.home) .serk-industry-card:hover,
+body:not(.home) .serk-service-card:hover,
+body:not(.home) .serk-venture-card:hover {
+  border-color: #E3AB72;
+}
+
+/* Architectural Overview Bar & Category Pills */
+body:not(.home) .serk-overview-bar {
+  border-top: 1px solid #101513;
+  border-bottom: 1px solid #DEE6E0;
+  padding: 16px 0;
+}
+
+body:not(.home) .serk-view-toggle button,
+body:not(.home) .serk-filter-pill {
+  font-family: 'Poppins', sans-serif;
+  letter-spacing: 0.02em;
+  transition: background-color 160ms ease-out, border-color 160ms ease-out, color 160ms ease-out, transform 140ms ease-out;
+}
+
+body:not(.home) .serk-view-toggle button:hover,
+body:not(.home) .serk-filter-pill:hover {
+  transform: translate3d(0, -1px, 0);
+}
+
+/* Primary Buttons Across All Pages */
+body:not(.home) .elementor-button,
+body:not(.home) .serk-btn-primary {
+  background-color: #0D4634 !important;
+  color: #FFFFFF !important;
+  border-color: #0D4634 !important;
+  border-radius: 6px !important;
+  transition: background-color 180ms ease-out, transform 160ms ease-out !important;
+}
+
+body:not(.home) .elementor-button:hover,
+body:not(.home) .serk-btn-primary:hover {
+  background-color: #2D735A !important;
+  border-color: #2D735A !important;
+  transform: translate3d(0, -2px, 0);
+}
+
+/* Mobile Cleanup (Zero Overlap per GEMINI.md) */
+@media (max-width: 768px) {
+  .serk-anim-header::before {
+    display: none !important;
+  }
+}
+
+/* 5. Reduced Motion & Touch Devices */
 @media (prefers-reduced-motion: reduce), (pointer: coarse) {
   .serk-cursor-halo {
     display: none !important;
@@ -73,7 +181,8 @@
     transform: none !important;
     transition: none !important;
   }
-  .serk-depth-media[data-tilt] {
+  .serk-depth-media[data-tilt],
+  [data-tilt] {
     transform: none !important;
     transition: none !important;
   }
