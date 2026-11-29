@@ -131,6 +131,27 @@ body.home .serk-top-bar {
   border-radius: 0 !important;
 }
 
+.serk-header .serk-btn-primary,
+.serk-header-cta-wrap .serk-btn-primary {
+  background-color: #FFFFFF !important;
+  color: #101513 !important;
+  border: 1px solid #FFFFFF !important;
+  border-radius: 0 !important;
+  min-height: 46px;
+  padding: 0 22px !important;
+  font-size: 12.5px !important;
+  font-weight: 500 !important;
+  gap: 18px;
+}
+
+.serk-header .serk-btn-primary:hover,
+.serk-header-cta-wrap .serk-btn-primary:hover {
+  background-color: #ECECE8 !important;
+  border-color: #ECECE8 !important;
+  color: #101513 !important;
+  transform: translate3d(0, -2px, 0);
+}
+
 .serk-mobile-menu-toggle {
   border-color: rgba(255, 255, 255, 0.28) !important;
 }
