@@ -165,9 +165,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 	<script src="/wp-content/themes/royal-elementor-kit/serk-theme-sync.js"></script>
 	<link rel="stylesheet" id="serk-overview-css" href="/wp-content/themes/royal-elementor-kit/serk-overview.css">
 	<link rel="stylesheet" id="serk-cursor-motion-css" href="/wp-content/themes/royal-elementor-kit/serk-cursor-motion.css">
+  <link rel="stylesheet" href="/wp-content/themes/royal-elementor-kit/serk-gallery-portfolio.css">
 </head>
 
-<body class="wp-singular page-template-default page page-id-1892 wp-custom-logo wp-embed-responsive wp-theme-royal-elementor-kit elementor-default elementor-template-canvas elementor-kit-11 elementor-page elementor-page-1892">
+<body class="serk-gallery-page wp-singular page-template-default page page-id-1892 wp-custom-logo wp-embed-responsive wp-theme-royal-elementor-kit elementor-default elementor-template-canvas elementor-kit-11 elementor-page elementor-page-1892">
 			<!-- SERK Structured 2-Row Global Header -->
 <header class="serk-header" id="serk-global-header">
     <!-- Row 1: Top Utility Bar (36px) -->
@@ -259,170 +260,104 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 </details>
 </header>
 <!-- SERK Orange Animated Page Header Banner -->
-<div class="serk-page-header-banner">
-  <h1>Media Gallery</h1>
-</div>
-
-
-				
-<div data-elementor-type="wp-page" class="elementor elementor-custom-page">
-    <!-- Hero Section -->
-    <section class="elementor-section serk-page-intro elementor-top-section elementor-section-boxed" style="padding: 32px 20px 28px 20px; background: #FFFFFF; border-bottom: 1px solid #DEE6E0;">
-        <div class="elementor-container" style="max-width: 1200px; margin: 0 auto;">
-            <div style="max-width: 840px;">
-                <p style="font-size: 1.15rem; line-height: 1.7; color: #5B6761; margin: 0 0 24px 0;">Inside SERK Technologies Group: our headquarters in Mekelle, engineering studios, healthcare technology deployments, and infrastructure operations.</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Main Content -->
-    <main class="serk-gallery-main" style="padding: 60px 20px 100px 20px; background: #FCFCFE;">
-        <div style="max-width: 1200px; margin: 0 auto;">
-            
-<!-- Media Notice Banner -->
-<div class="serk-gallery-notice" style="background: #F8FAFC; border: 1px solid #DEE6E0; border-radius: 10px; padding: 24px 30px; margin-bottom: 40px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 20px;">
-    <div>
-        <span style="font-size: 0.8rem; font-weight: 700; color: #101513; letter-spacing: 0.08em; text-transform: uppercase;">Corporate Visual Archive · Status Notice</span>
-        <h3 style="font-size: 1.25rem; font-weight: 700; color: #101513; margin: 6px 0 4px 0;">Media Slots Reserved for Client Uploads</h3>
-        <p style="font-size: 0.92rem; color: #5B6761; margin: 0; max-width: 800px; line-height: 1.6;">Official photography slots are reserved below for upcoming company facilities, engineering workspaces, healthcare and civil deployments. As official media assets are received from the client, they will be cataloged directly into these verified positions.</p>
-    </div>
-    <div>
-        <a href="/contact_us/?interest=other" class="elementor-button" style="padding: 10px 20px; font-size: 0.88rem; text-decoration: none; display: inline-block;">Submit Media Asset</a>
-    </div>
-</div>
-
-<!-- Editorial Overview Controls & Gallery Grid (Gregor Collienne Style) -->
 <!-- SERK_GALLERY_START -->
-<div id="serk-gallery-overview-wrap">
-    <div class="serk-overview-bar">
-        <div class="serk-overview-meta">
-            <span class="serk-overview-count">8 Archive Items</span>
-            <span>&middot;</span>
-            <span>Click any visual to inspect full resolution</span>
+<main id="main-content" class="serk-photo-gallery">
+    <section class="serk-photo-track" data-gallery-track tabindex="0" aria-label="Gallery photographs">
+      <figure class="serk-photo-panel" data-photo-category="engineering">
+      <button type="button" class="serk-photo-trigger" data-photo-title="SERK Headquarters &amp; Reception" data-photo-caption="Mekelle corporate office, architecture lab, and client briefing space." aria-label="View SERK Headquarters &amp; Reception">
+        <span class="serk-photo-frame">
+          <img src="/wp-content/uploads/serk/serk-why-choose.jpg?v=20261122-02" alt="SERK Headquarters &amp; Reception" decoding="async">
+          <span class="serk-photo-title" aria-hidden="true">SERK Headquarters &amp; Reception</span>
+        </span>
+      </button>
+    </figure>
+      <figure class="serk-photo-panel" data-photo-category="engineering">
+      <button type="button" class="serk-photo-trigger" data-photo-title="Software &amp; AI Engineering Studio" data-photo-caption="Core software engineering teams collaborating on enterprise systems." aria-label="View Software &amp; AI Engineering Studio">
+        <span class="serk-photo-frame">
+          <img src="/images/serk-photo-engineering.jpg" alt="Software &amp; AI Engineering Studio" decoding="async">
+          <span class="serk-photo-title" aria-hidden="true">Software &amp; AI Engineering Studio</span>
+        </span>
+      </button>
+    </figure>
+      <figure class="serk-photo-panel" data-photo-category="healthcare">
+      <button type="button" class="serk-photo-trigger" data-photo-title="Hospital Ward &amp; Clinic Deployment" data-photo-caption="Clinical registration, laboratory ordering, and pharmacy dispensary sync." aria-label="View Hospital Ward &amp; Clinic Deployment">
+        <span class="serk-photo-frame">
+          <img src="/images/serk-photo-health.jpg" alt="Hospital Ward &amp; Clinic Deployment" decoding="async">
+          <span class="serk-photo-title" aria-hidden="true">Hospital Ward &amp; Clinic Deployment</span>
+        </span>
+      </button>
+    </figure>
+      <figure class="serk-photo-panel" data-photo-category="construction">
+      <button type="button" class="serk-photo-trigger" data-photo-title="Active Commercial Construction Site" data-photo-caption="Field supervision, structural BOQ estimating, and project controls." aria-label="View Active Commercial Construction Site">
+        <span class="serk-photo-frame">
+          <img src="/images/serk-photo-construction.jpg" alt="Active Commercial Construction Site" loading="lazy" decoding="async">
+          <span class="serk-photo-title" aria-hidden="true">Active Commercial Construction Site</span>
+        </span>
+      </button>
+    </figure>
+      <figure class="serk-photo-panel" data-photo-category="community">
+      <button type="button" class="serk-photo-trigger" data-photo-title="Retail &amp; Hospitality POS Counter" data-photo-caption="Live POS checkout and hospitality operations across partner venues." aria-label="View Retail &amp; Hospitality POS Counter">
+        <span class="serk-photo-frame">
+          <img src="/images/serk-photo-pos.jpg" alt="Retail &amp; Hospitality POS Counter" loading="lazy" decoding="async">
+          <span class="serk-photo-title" aria-hidden="true">Retail &amp; Hospitality POS Counter</span>
+        </span>
+      </button>
+    </figure>
+      <figure class="serk-photo-panel" data-photo-category="construction">
+      <button type="button" class="serk-photo-trigger" data-photo-title="Materials Warehouse &amp; Logistics Hub" data-photo-caption="Central building materials warehouse stock and distribution fleet." aria-label="View Materials Warehouse &amp; Logistics Hub">
+        <span class="serk-photo-frame">
+          <img src="/wp-content/uploads/serk/serk-photo-warehouse.jpg" alt="Materials Warehouse &amp; Logistics Hub" loading="lazy" decoding="async">
+          <span class="serk-photo-title" aria-hidden="true">Materials Warehouse &amp; Logistics Hub</span>
+        </span>
+      </button>
+    </figure>
+      <figure class="serk-photo-panel" data-photo-category="community">
+      <button type="button" class="serk-photo-trigger" data-photo-title="SERK Academy &amp; Workshops" data-photo-caption="Developer training cohorts, internships, and technical workshops." aria-label="View SERK Academy &amp; Workshops">
+        <span class="serk-photo-frame">
+          <img src="/images/pill_eng.jpg" alt="SERK Academy &amp; Workshops" loading="lazy" decoding="async">
+          <span class="serk-photo-title" aria-hidden="true">SERK Academy &amp; Workshops</span>
+        </span>
+      </button>
+    </figure>
+      <figure class="serk-photo-panel" data-photo-category="community">
+      <button type="button" class="serk-photo-trigger" data-photo-title="Client Summits &amp; Strategic Alliances" data-photo-caption="Enterprise leadership summits, partner MoUs, and technology showcases." aria-label="View Client Summits &amp; Strategic Alliances">
+        <span class="serk-photo-frame">
+          <img src="/images/pill_lobby.jpg" alt="Client Summits &amp; Strategic Alliances" loading="lazy" decoding="async">
+          <span class="serk-photo-title" aria-hidden="true">Client Summits &amp; Strategic Alliances</span>
+        </span>
+      </button>
+    </figure>
+    </section>
+    <div class="serk-photo-toolbar">
+      <h1>Gallery</h1>
+      <nav class="serk-photo-categories" data-gallery-categories aria-label="Photo categories">
+        <a href="/gallery" data-gallery-category="" aria-current="true">All</a>
+        <a href="/gallery?category=engineering" data-gallery-category="engineering">Engineering</a>
+        <a href="/gallery?category=healthcare" data-gallery-category="healthcare">Healthcare</a>
+        <a href="/gallery?category=construction" data-gallery-category="construction">Construction</a>
+        <a href="/gallery?category=community" data-gallery-category="community">Community</a>
+      </nav>
+      <div class="serk-photo-controls" role="group" aria-label="Scroll gallery">
+        <button type="button" data-gallery-scroll="-1" aria-label="Scroll to previous photos" disabled>&larr;</button>
+        <button type="button" data-gallery-scroll="1" aria-label="Scroll to next photos">&rarr;</button>
+      </div>
+    </div>
+    <p class="serk-photo-sr" data-gallery-status aria-live="polite"></p>
+    <dialog class="serk-photo-viewer" aria-labelledby="serk-photo-viewer-title">
+      <div class="serk-photo-viewer-inner">
+        <button type="button" class="serk-photo-close" data-gallery-close aria-label="Close photo" autofocus>&times;</button>
+        <div class="serk-photo-viewer-media"><img alt=""></div>
+        <div class="serk-photo-viewer-bar">
+          <div><h2 id="serk-photo-viewer-title"></h2><p data-gallery-caption></p></div>
+          <div class="serk-photo-controls">
+            <button type="button" data-gallery-step="-1" aria-label="Previous photo">&larr;</button>
+            <button type="button" data-gallery-step="1" aria-label="Next photo">&rarr;</button>
+          </div>
         </div>
-        <div class="serk-view-toggle" data-serk-view-toggle="#serk-gallery-grid" role="group" aria-label="Gallery layout view">
-            <button type="button" class="serk-view-btn is-active" data-view-mode="grid" aria-pressed="true">Grid</button>
-            <button type="button" class="serk-view-btn" data-view-mode="list" aria-pressed="false">List</button>
-        </div>
-    </div>
-    <div class="serk-filter-row" data-serk-filter-bar="#serk-gallery-grid" role="group" aria-label="Filter gallery by category">
-        <button type="button" class="serk-cat-pill active" data-filter-cat="all" aria-pressed="true">All</button>
-        <button type="button" class="serk-cat-pill" data-filter-cat="Engineering" aria-pressed="false">Engineering</button>
-        <button type="button" class="serk-cat-pill" data-filter-cat="Construction" aria-pressed="false">Construction</button>
-        <button type="button" class="serk-cat-pill" data-filter-cat="Healthcare" aria-pressed="false">Healthcare</button>
-        <button type="button" class="serk-cat-pill" data-filter-cat="Community" aria-pressed="false">Community</button>
-    </div>
-
-    <div id="serk-gallery-grid" class="serk-view-grid" style="margin-bottom: 60px;">
-        <article class="serk-ov-card" data-item-cat="Engineering">
-            <button type="button" class="serk-ov-media is-cover" data-serk-lightbox="/wp-content/uploads/serk/serk-why-choose.jpg?v=20261122-02" data-serk-title="SERK Headquarters &amp; Reception" data-serk-caption="Mekelle corporate office and engineering leadership hub." aria-label="View SERK Headquarters full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
-                <img src="/wp-content/uploads/serk/serk-why-choose.jpg?v=20261122-02" alt="SERK Headquarters &amp; Reception" loading="lazy">
-            </button>
-            <div class="serk-ov-body">
-                <div>
-                    <div class="serk-ov-top-meta"><span class="serk-ov-idx">01</span><span class="serk-badge serk-badge-production"><span>ENGINEERING</span></span></div>
-                    <h4 class="serk-ov-title">SERK Headquarters &amp; Reception</h4>
-                    <p class="serk-ov-desc" style="margin-bottom:0;">Mekelle corporate office, architecture lab, and client briefing space.</p>
-                </div>
-            </div>
-        </article>
-
-        <article class="serk-ov-card" data-item-cat="Engineering">
-            <button type="button" class="serk-ov-media is-cover" data-serk-lightbox="/images/serk-photo-engineering.jpg" data-serk-title="Software &amp; AI Engineering Studio" data-serk-caption="Core software engineering and multi-agent AI research studio." aria-label="View Software &amp; AI Engineering Studio full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
-                <img src="/images/serk-photo-engineering.jpg" alt="Software &amp; AI Engineering Studio" loading="lazy">
-            </button>
-            <div class="serk-ov-body">
-                <div>
-                    <div class="serk-ov-top-meta"><span class="serk-ov-idx">02</span><span class="serk-badge serk-badge-production"><span>ENGINEERING</span></span></div>
-                    <h4 class="serk-ov-title">Software &amp; AI Engineering Studio</h4>
-                    <p class="serk-ov-desc" style="margin-bottom:0;">Core software engineering teams collaborating on enterprise systems.</p>
-                </div>
-            </div>
-        </article>
-
-        <article class="serk-ov-card" data-item-cat="Healthcare">
-            <button type="button" class="serk-ov-media is-cover" data-serk-lightbox="/images/serk-photo-health.jpg" data-serk-title="Hospital Ward &amp; Clinic Deployment" data-serk-caption="SERK Health OS clinical workflow deployment." aria-label="View Hospital Ward &amp; Clinic Deployment full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
-                <img src="/images/serk-photo-health.jpg" alt="Hospital Ward &amp; Clinic Deployment" loading="lazy">
-            </button>
-            <div class="serk-ov-body">
-                <div>
-                    <div class="serk-ov-top-meta"><span class="serk-ov-idx">03</span><span class="serk-badge serk-badge-production"><span>HEALTHCARE</span></span></div>
-                    <h4 class="serk-ov-title">Hospital Ward &amp; Clinic Deployment</h4>
-                    <p class="serk-ov-desc" style="margin-bottom:0;">Clinical registration, laboratory ordering, and pharmacy dispensary sync.</p>
-                </div>
-            </div>
-        </article>
-
-        <article class="serk-ov-card" data-item-cat="Construction">
-            <button type="button" class="serk-ov-media is-cover" data-serk-lightbox="/images/serk-photo-construction.jpg" data-serk-title="Active Commercial Construction Site" data-serk-caption="Civil infrastructure and BOQ takeoff field deployment." aria-label="View Active Commercial Construction Site full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
-                <img src="/images/serk-photo-construction.jpg" alt="Active Commercial Construction Site" loading="lazy">
-            </button>
-            <div class="serk-ov-body">
-                <div>
-                    <div class="serk-ov-top-meta"><span class="serk-ov-idx">04</span><span class="serk-badge serk-badge-production"><span>CONSTRUCTION</span></span></div>
-                    <h4 class="serk-ov-title">Active Commercial Construction Site</h4>
-                    <p class="serk-ov-desc" style="margin-bottom:0;">Field supervision, structural BOQ estimating, and project controls.</p>
-                </div>
-            </div>
-        </article>
-
-        <article class="serk-ov-card" data-item-cat="Community">
-            <button type="button" class="serk-ov-media is-cover" data-serk-lightbox="/images/serk-photo-pos.jpg" data-serk-title="Retail &amp; Hospitality POS Counter" data-serk-caption="High-velocity POS counter and multi-branch inventory sync." aria-label="View Retail &amp; Hospitality POS Counter full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
-                <img src="/images/serk-photo-pos.jpg" alt="Retail &amp; Hospitality POS Counter" loading="lazy">
-            </button>
-            <div class="serk-ov-body">
-                <div>
-                    <div class="serk-ov-top-meta"><span class="serk-ov-idx">05</span><span class="serk-badge serk-badge-production"><span>COMMUNITY</span></span></div>
-                    <h4 class="serk-ov-title">Retail &amp; Hospitality POS Counter</h4>
-                    <p class="serk-ov-desc" style="margin-bottom:0;">Live POS checkout and hospitality operations across partner venues.</p>
-                </div>
-            </div>
-        </article>
-
-        <article class="serk-ov-card" data-item-cat="Construction">
-            <button type="button" class="serk-ov-media is-cover" data-serk-lightbox="/wp-content/uploads/serk/serk-photo-warehouse.jpg" data-serk-title="Materials Warehouse &amp; Logistics Hub" data-serk-caption="Central building materials stock and fleet dispatch." aria-label="View Materials Warehouse full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
-                <img src="/wp-content/uploads/serk/serk-photo-warehouse.jpg" alt="Materials Warehouse &amp; Logistics Hub" loading="lazy">
-            </button>
-            <div class="serk-ov-body">
-                <div>
-                    <div class="serk-ov-top-meta"><span class="serk-ov-idx">06</span><span class="serk-badge serk-badge-production"><span>CONSTRUCTION</span></span></div>
-                    <h4 class="serk-ov-title">Materials Warehouse &amp; Logistics Hub</h4>
-                    <p class="serk-ov-desc" style="margin-bottom:0;">Central building materials warehouse stock and distribution fleet.</p>
-                </div>
-            </div>
-        </article>
-
-        <article class="serk-ov-card" data-item-cat="Community">
-            <button type="button" class="serk-ov-media is-cover" data-serk-lightbox="/images/pill_eng.jpg" data-serk-title="SERK Academy &amp; Workshops" data-serk-caption="Developer training cohorts and technical hackathons." aria-label="View SERK Academy &amp; Workshops full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
-                <img src="/images/pill_eng.jpg" alt="SERK Academy &amp; Workshops" loading="lazy">
-            </button>
-            <div class="serk-ov-body">
-                <div>
-                    <div class="serk-ov-top-meta"><span class="serk-ov-idx">07</span><span class="serk-badge serk-badge-production"><span>COMMUNITY</span></span></div>
-                    <h4 class="serk-ov-title">SERK Academy &amp; Workshops</h4>
-                    <p class="serk-ov-desc" style="margin-bottom:0;">Developer training cohorts, internships, and technical workshops.</p>
-                </div>
-            </div>
-        </article>
-
-        <article class="serk-ov-card" data-item-cat="Community">
-            <button type="button" class="serk-ov-media is-cover" data-serk-lightbox="/images/pill_lobby.jpg" data-serk-title="Client Summits &amp; Strategic Alliances" data-serk-caption="Enterprise leadership summits and partner alliances." aria-label="View Client Summits full size" style="border:none;border-bottom:1px solid #DEE6E0;cursor:zoom-in;">
-                <img src="/images/pill_lobby.jpg" alt="Client Summits &amp; Strategic Alliances" loading="lazy">
-            </button>
-            <div class="serk-ov-body">
-                <div>
-                    <div class="serk-ov-top-meta"><span class="serk-ov-idx">08</span><span class="serk-badge serk-badge-production"><span>COMMUNITY</span></span></div>
-                    <h4 class="serk-ov-title">Client Summits &amp; Strategic Alliances</h4>
-                    <p class="serk-ov-desc" style="margin-bottom:0;">Enterprise leadership summits, partner MoUs, and technology showcases.</p>
-                </div>
-            </div>
-        </article>
-    </div>
-</div>
+      </div>
+    </dialog>
+  </main>
 <!-- SERK_GALLERY_END -->
-        </div>
-    </main>
-</div>
 <!-- SERK Enterprise Elementor Footer (1175) -->
 <div data-elementor-type="wp-post" data-elementor-id="1175" class="elementor elementor-1175">
   <section class="elementor-section elementor-top-section elementor-element elementor-element-5b611c4 elementor-section-boxed elementor-section-height-default wpr-particle-no wpr-jarallax-no wpr-parallax-no wpr-sticky-section-no" data-id="5b611c4" data-element_type="section" data-settings="{&quot;background_background&quot;:&quot;classic&quot;}" style="background-color: #101513; padding: 64px 0; margin-top: 0; margin-bottom: 0;">
@@ -592,7 +527,7 @@ var e="script#wp-emoji-settings",t=document.querySelector(e);if(!(t instanceof H
 <script src="/wp-content/themes/royal-elementor-kit/serk-anim-header.js"></script>
 
 <script src="/wp-content/themes/royal-elementor-kit/serk-smart-contact.js"></script>
-	<script src="/wp-content/themes/royal-elementor-kit/serk-overview-ui.js"></script>
+	<script src="/wp-content/themes/royal-elementor-kit/serk-gallery-portfolio.js"></script>
 	<script src="/wp-content/themes/royal-elementor-kit/serk-cursor-motion.js"></script>
 </body>
 </html>
