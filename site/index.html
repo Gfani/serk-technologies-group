@@ -379,9 +379,9 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       display: inline-flex;
       align-items: center;
       justify-content: space-between;
-      gap: 24px;
-      padding: 0 20px;
-      font-size: 12.5px;
+      gap: 28px;
+      padding: 0 18px;
+      font-size: 12px;
       font-weight: 500;
       color: #101513 !important;
       background: #FFFFFF !important;
@@ -418,7 +418,8 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
     /* 1. HERO (Architectural Dark Canvas + 3D Cube + Angled Photo; NO eyebrow above H1 per GEMINI.md) */
     .serk-cm-hero {
-      min-height: min(88svh, 820px);
+      height: 100svh;
+      min-height: 760px;
       position: relative;
       color: #FFFFFF;
       background: #050505;
@@ -472,10 +473,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       --scroll-depth: 0px;
       position: absolute;
       z-index: 3;
-      width: 260px;
-      height: 260px;
-      right: 15vw;
-      top: 26%;
+      width: 280px;
+      height: 280px;
+      right: 17vw;
+      top: 31%;
       perspective: 900px;
       transform: translate3d(0, var(--scroll-depth), 0);
       will-change: transform;
@@ -483,15 +484,15 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     }
     .serk-hero-photo-stack {
       position: absolute;
-      inset: -95px -115px;
+      inset: -115px -135px;
       transform-style: preserve-3d;
       transform: rotateX(calc(var(--global-rx, 0deg) * 0.3)) rotateY(calc(var(--global-ry, 0deg) * 0.35));
     }
     .serk-photo-plane {
       position: absolute;
       display: block;
-      width: 120px;
-      height: 160px;
+      width: 130px;
+      height: 172px;
       border: 1px solid rgba(255, 255, 255, 0.65);
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.48);
       overflow: hidden;
@@ -508,10 +509,10 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
 
     .serk-system-cube {
       position: absolute;
-      width: 140px;
-      height: 140px;
-      left: 60px;
-      top: 60px;
+      width: 148px;
+      height: 148px;
+      left: 66px;
+      top: 62px;
       transform-style: preserve-3d;
       transform: rotateX(calc(-22deg + var(--global-rx, 0deg))) rotateY(calc(36deg + var(--global-ry, 0deg)));
       transition: transform 80ms linear;
@@ -535,19 +536,19 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       margin-top: 8px;
       font: 500 7.5px 'Poppins', sans-serif;
       letter-spacing: 0.12em;
-      color: #E3AB72;
+      color: rgba(255, 255, 255, 0.85);
     }
-    .serk-cube-front { transform: translateZ(70px); }
-    .serk-cube-back { transform: rotateY(180deg) translateZ(70px); background: #FFFFFF; color: #101513; }
+    .serk-cube-front { transform: translateZ(74px); }
+    .serk-cube-back { transform: rotateY(180deg) translateZ(74px); background: #FFFFFF; color: #101513; }
     .serk-cube-back small { color: #0D4634; }
-    .serk-cube-right { transform: rotateY(90deg) translateZ(70px); font-size: 11px; }
-    .serk-cube-left { transform: rotateY(-90deg) translateZ(70px); font-size: 11px; }
-    .serk-cube-top { transform: rotateX(90deg) translateZ(70px); font-size: 9px; }
-    .serk-cube-bottom { transform: rotateX(-90deg) translateZ(70px); font-size: 9px; }
+    .serk-cube-right { transform: rotateY(90deg) translateZ(74px); font-size: 11px; }
+    .serk-cube-left { transform: rotateY(-90deg) translateZ(74px); font-size: 11px; }
+    .serk-cube-top { transform: rotateX(90deg) translateZ(74px); font-size: 9px; }
+    .serk-cube-bottom { transform: rotateX(-90deg) translateZ(74px); font-size: 9px; }
 
     .serk-orbit {
       position: absolute;
-      border: 1px solid rgba(227, 171, 114, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.55);
       border-radius: 50%;
       inset: 14px;
       transform: rotateX(68deg) rotateZ(18deg);
@@ -567,48 +568,53 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       position: relative;
       z-index: 4;
       width: 100%;
-      max-width: 1280px;
+      max-width: 1360px;
       margin: 0 auto;
-      padding: 64px max(4vw, 24px) 56px;
+      padding: 148px max(5vw, 24px) 55px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
       box-sizing: border-box;
     }
+    .serk-cm-hero-index {
+      display: block;
+      color: #D0D0D0;
+      font: 500 11px/1.5 'Poppins', sans-serif;
+      letter-spacing: 0.02em;
+      margin-bottom: 0;
+    }
     .serk-cm-hero h1 {
-      font-size: clamp(2.9rem, 7.4vw, 6.75rem);
+      font-size: clamp(3.2rem, 7.8vw, 7.2rem);
       line-height: 0.94;
       letter-spacing: -0.055em;
-      max-width: 1040px;
+      max-width: 1050px;
       color: #FFFFFF;
-      margin: 28px 0 0 0;
+      margin: 40px 0 0 0;
     }
     .serk-cm-hero-support {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
-      gap: 32px;
+      grid-template-columns: 2fr 1fr;
+      gap: 30px;
       align-items: start;
       margin-top: auto;
-      padding-top: 40px;
     }
     .serk-cm-hero-support b {
       display: block;
-      font-size: clamp(1rem, 1.4vw, 1.35rem);
+      font-size: clamp(1rem, 1.35vw, 1.25rem);
       font-weight: 500;
       color: #FFFFFF;
-      margin: 0;
+      margin-bottom: 10px;
     }
     .serk-cm-hero-support p {
-      color: #E2E2E2;
-      font-size: 13px;
-      line-height: 1.6;
+      color: #D2D8D5;
+      font-size: 13.5px;
+      line-height: 1.65;
       margin: 0;
     }
     .serk-cm-hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 18px;
-      margin-top: 38px;
+      margin-top: 48px;
     }
 
     /* 2. SECTOR STRIP */
@@ -1098,14 +1104,15 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
     </div>
 
     <div class="serk-cm-hero-content">
-      <h1 class="elementor-heading-title elementor-size-default serk-cm-h1">We Engineer the Systems Behind Better Business.</h1>
+      <span class="serk-cm-hero-index">01 / CONNECTED BY DESIGN</span>
+      <h1 class="elementor-heading-title elementor-size-default serk-cm-h1">We engineer<br />the systems behind<br />better business.</h1>
       <div class="serk-cm-hero-support">
         <b>Enterprise technology. Built for your reality.</b>
-        <p>From your first website to intelligent enterprise operations, SERK Technologies Group designs and develops practical digital solutions for organizations ready to work smarter — starting in Ethiopia, built for a wider world.</p>
+        <p>From intelligent construction to connected healthcare.<br />One technology family. A stronger way forward.</p>
       </div>
       <div class="serk-cm-hero-actions">
-        <a href="/contact_us/" class="serk-cm-btn-light">Discuss Your Project &rarr;</a>
-        <a href="/products/" class="serk-cm-btn-light">Explore 23+ Platforms &rarr;</a>
+        <a href="/contact_us/" class="serk-cm-btn-light">Discuss your project <span>&rarr;</span></a>
+        <a href="/products/" class="serk-cm-btn-light">Explore 23+ platforms <span>&rarr;</span></a>
       </div>
     </div>
   </section>
