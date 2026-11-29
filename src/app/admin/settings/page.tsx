@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import AdminCredentialsForm from '@/components/AdminCredentialsForm';
+import { DEFAULT_SITE_CONTENT } from '@/lib/siteContentDefaults';
 import { Settings, Download, Upload, CheckCircle2, Save, Building, ShieldCheck, Mail, Phone, MapPin } from 'lucide-react';
 
 export default function AdminSettingsPage() {
@@ -10,17 +11,7 @@ export default function AdminSettingsPage() {
   const [savingSettings, setSavingSettings] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
 
-  const [siteInfo, setSiteInfo] = useState({
-    name: 'SERK Technologies Group',
-    tagline: 'Innovation with Integrity',
-    email: 'serktechgroup@gmail.com',
-    phone: '+251 999 911 192',
-    address: 'Mekelle, Tigray, Ethiopia',
-    jurisdiction: 'Sovereign Digital Systems',
-    workingHours: 'Mon - Sat: 8:30 AM - 6:00 PM (EAT)',
-    linkedinUrl: 'https://linkedin.com',
-    telegramUrl: 'https://t.me/serktech',
-  });
+  const [siteInfo, setSiteInfo] = useState(DEFAULT_SITE_CONTENT.siteInfo);
 
   useEffect(() => {
     fetch('/api/admin/content')
@@ -203,9 +194,10 @@ export default function AdminSettingsPage() {
           </div>
 
           <div>
-            <label className="block font-semibold text-[#111111] mb-1">Official LinkedIn URL</label>
+            <label htmlFor="official-linkedin-url" className="block font-semibold text-[#111111] mb-1">Official LinkedIn URL</label>
             <input
-              type="text"
+              id="official-linkedin-url"
+              type="url"
               value={siteInfo.linkedinUrl}
               onChange={(e) => setSiteInfo({ ...siteInfo, linkedinUrl: e.target.value })}
               className="w-full px-3 py-2 border border-[#D8D8D8] rounded-none text-xs text-[#111111]"

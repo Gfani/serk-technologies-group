@@ -6,11 +6,12 @@ import {
   BrandingConfig,
 } from './types';
 
-const DEFAULT_LINKEDIN_URL = 'https://linkedin.com';
+const DEFAULT_LINKEDIN_URL = 'https://www.linkedin.com/in/serk-group';
 
 export function getLinkedInUrl(value: unknown): string {
   if (typeof value === 'string') {
     const candidate = value.trim();
+    if (candidate === 'https://linkedin.com' || candidate === 'https://linkedin.com/') return DEFAULT_LINKEDIN_URL;
     try {
       const url = new URL(candidate);
       if (/^https?:$/.test(url.protocol) &&

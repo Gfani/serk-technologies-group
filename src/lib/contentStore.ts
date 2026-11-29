@@ -10,7 +10,7 @@ import {
   InsightItem,
   BrandingConfig,
 } from './types';
-import { SiteContent, DEFAULT_SITE_CONTENT } from './siteContentDefaults';
+import { SiteContent, DEFAULT_SITE_CONTENT, getLinkedInUrl } from './siteContentDefaults';
 import { syncProjectsToHtml, syncSiteContentToHtml } from './htmlSync';
 
 export { DEFAULT_SITE_CONTENT };
@@ -32,6 +32,7 @@ function mergeWithDefaults(parsed: any): SiteContent {
     siteInfo: {
       ...DEFAULT_SITE_CONTENT.siteInfo,
       ...(parsed.siteInfo || {}),
+      linkedinUrl: getLinkedInUrl(parsed.siteInfo?.linkedinUrl),
     },
     header: {
       ...DEFAULT_SITE_CONTENT.header,
