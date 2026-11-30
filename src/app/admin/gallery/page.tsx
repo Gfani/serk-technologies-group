@@ -28,8 +28,8 @@ export default function AdminGalleryPage() {
   const [editor, setEditor] = useState<{ item?: GalleryMediaItem } | null>(null);
   const [pending, setPending] = useState(false);
   const [selectedCategory, setSelectedCategory] = useState('');
-  const formTitle = useRef<HTMLInputElement>(null);
-  const categories = [...new Set([...suggestedCategories, ...items.map(item => item.category)])];
+  const imageInput = useRef<HTMLInputElement>(null);
+  const categories = [...new Set([...suggestedCategories, ...items.map(item => item.category).filter(Boolean)])];
 
   async function load() {
     setLoading(true);
@@ -47,7 +47,7 @@ export default function AdminGalleryPage() {
   }
 
   useEffect(() => { void load(); }, []);
-  useEffect(() => { if (editor) formTitle.current?.focus(); }, [editor]);
+  useEffect(() => { if (editor) imageInput.current?.focus(); }, [editor]);
 
   function openEditor(item?: GalleryMediaItem) {
     setError('');
@@ -98,7 +98,8 @@ export default function AdminGalleryPage() {
   }
 
   async function remove(item: GalleryMediaItem) {
-    if (pending || !window.confirm('Remove “' + item.title + '” from the public gallery?')) return;
+    const name = item.title ? '“' + item.title + '”' : 'this photo';
+    if (pending || !window.confirm('Remove ' + name + ' from the public gallery?')) return;
     setPending(true);
     setError('');
     setMessage('');
@@ -135,18 +136,22 @@ export default function AdminGalleryPage() {
         <form key={item?.id ?? 'new'} className="space-y-4 border border-[#D8D8D8] bg-white p-5" onSubmit={save}>
           <h2 className="text-lg font-semibold">{item ? 'Edit gallery item' : 'Add image'}</h2>
           <fieldset className="grid min-w-0 gap-4 sm:grid-cols-2" disabled={pending}>
-            <label className="studio-field">
-              Title
-              <input ref={formTitle} className="admin-field-input" name="title" defaultValue={item?.title} required maxLength={160} />
+            <label className="studio-field sm:col-span-2">
+              {item ? 'Replacement image (optional)' : 'Image file'}
+              <input ref={imageInput} className="admin-field-input text-sm" type="file" name="image" accept={imageTypes} required={!item} />
             </label>
             <label className="studio-field">
-              Category
-              <select className="admin-field-input" value={selectedCategory} onChange={event => setSelectedCategory(event.target.value)} required>
-                <option value="" disabled>Select a category</option>
+              Title (optional)
+              <input className="admin-field-input" name="title" defaultValue={item?.title} maxLength={160} />
+            </label>
+            <div className="studio-field">
+              <label htmlFor="gallery-category">Category (optional)</label>
+              <select id="gallery-category" className="admin-field-input" value={selectedCategory} onChange={event => setSelectedCategory(event.target.value)}>
+                <option value="">No category</option>
                 {categories.map(category => <option key={category} value={category}>{category}</option>)}
                 <option value={customCategory}>Other category…</option>
               </select>
-            </label>
+            </div>
             {selectedCategory === customCategory && (
               <label className="studio-field sm:col-span-2">
                 Category name
@@ -154,16 +159,12 @@ export default function AdminGalleryPage() {
               </label>
             )}
             <label className="studio-field sm:col-span-2">
-              Caption
+              Caption (optional)
               <textarea className="admin-field-input" name="caption" defaultValue={item?.caption ?? ''} maxLength={1000} rows={2} />
             </label>
             <label className="studio-field">
-              Alternative text
+              Alternative text (optional)
               <input className="admin-field-input" name="altText" defaultValue={item?.altText} maxLength={250} />
-            </label>
-            <label className="studio-field">
-              {item ? 'Replacement image (optional)' : 'Image file'}
-              <input className="admin-field-input text-sm" type="file" name="image" accept={imageTypes} required={!item} />
             </label>
             <label className="studio-field">
               Sort order
@@ -189,20 +190,20 @@ export default function AdminGalleryPage() {
       {!loading && !loadError && !items.length && <p className="text-sm">The gallery is empty. Add an image to get started.</p>}
       {!loading && !loadError && (
         <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {items.map(item => (
+          {items.map((item, index) => (
             <article key={item.id} className="min-w-0 border border-[#D8D8D8] bg-white">
               <img src={galleryImageUrl(item.imageUrl)} alt={item.altText} loading="lazy"
                 className="h-40 w-full bg-[#F5F5F5] object-contain" />
               <div className="space-y-3 p-4">
                 <div>
-                  <h2 className="break-words text-sm font-semibold">{item.title}</h2>
-                  <p className="break-words text-xs text-[#595959]">{item.category} · {item.isVisible ? 'Published' : 'Hidden'}</p>
+                  {item.title && <h2 className="break-words text-sm font-semibold">{item.title}</h2>}
+                  <p className="break-words text-xs text-[#595959]">{[item.category, item.isVisible ? 'Published' : 'Hidden'].filter(Boolean).join(' · ')}</p>
                 </div>
                 <div className="flex flex-wrap gap-2">
-                  <button type="button" className="studio-button" disabled={pending} aria-label={'Edit ' + item.title} onClick={() => openEditor(item)}>
+                  <button type="button" className="studio-button" disabled={pending} aria-label={'Edit ' + (item.title || `photo ${index + 1}`)} onClick={() => openEditor(item)}>
                     <Pencil size={14} aria-hidden="true" /> Edit
                   </button>
-                  <button type="button" className="studio-button" disabled={pending} aria-label={'Delete ' + item.title} onClick={() => remove(item)}>
+                  <button type="button" className="studio-button" disabled={pending} aria-label={'Delete ' + (item.title || `photo ${index + 1}`)} onClick={() => remove(item)}>
                     <Trash2 size={14} aria-hidden="true" /> Delete
                   </button>
                 </div>

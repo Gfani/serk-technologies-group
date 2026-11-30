@@ -39,18 +39,18 @@ export function renderGallery(items: GalleryPhoto[], requestedCategory = '', una
     return `<a href="${href}" data-gallery-category="${escapeHtml(key)}"${key === active ? ' aria-current="true"' : ''}>${escapeHtml(label)}</a>`;
   });
   let visibleImages = 0;
-  const panels = items.map(item => {
+  const panels = items.map((item, index) => {
     const key = categoryKey(item.category);
     const visible = !active || active === key;
     const eager = visible && visibleImages++ < 3;
     const title = escapeHtml(item.title);
     const caption = escapeHtml(item.caption || '');
     const alt = escapeHtml(item.altText || item.title);
+    const label = title || alt || `photo ${index + 1}`;
     return `<figure class="serk-photo-panel" data-photo-category="${escapeHtml(key)}"${visible ? '' : ' hidden'}>
-      <button type="button" class="serk-photo-trigger" data-photo-title="${title}" data-photo-caption="${caption}" aria-label="View ${title}">
+      <button type="button" class="serk-photo-trigger" data-photo-title="${title}" data-photo-caption="${caption}" aria-label="View ${label}">
         <span class="serk-photo-frame">
           <img src="${escapeHtml(galleryImageUrl(item.imageUrl))}" alt="${alt}"${eager ? '' : ' loading="lazy"'} decoding="async">
-          <span class="serk-photo-title" aria-hidden="true">${title}</span>
         </span>
       </button>
     </figure>`;
@@ -71,12 +71,12 @@ export function renderGallery(items: GalleryPhoto[], requestedCategory = '', una
       </div>` : ''}
     </div>
     ${items.length ? `<p class="serk-photo-sr" data-gallery-status aria-live="polite"></p>
-    <dialog class="serk-photo-viewer" aria-labelledby="serk-photo-viewer-title">
+    <dialog class="serk-photo-viewer" aria-label="Photo viewer">
       <div class="serk-photo-viewer-inner">
         <button type="button" class="serk-photo-close" data-gallery-close aria-label="Close photo" autofocus>&times;</button>
         <div class="serk-photo-viewer-media"><img alt=""></div>
         <div class="serk-photo-viewer-bar">
-          <div><h2 id="serk-photo-viewer-title"></h2><p data-gallery-caption></p></div>
+          <div data-gallery-notes hidden><h2 id="serk-photo-viewer-title" hidden></h2><p data-gallery-caption hidden></p></div>
           <div class="serk-photo-controls">
             <button type="button" data-gallery-step="-1" aria-label="Previous photo">&larr;</button>
             <button type="button" data-gallery-step="1" aria-label="Next photo">&rarr;</button>

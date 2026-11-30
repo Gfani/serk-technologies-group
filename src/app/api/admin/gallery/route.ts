@@ -27,13 +27,13 @@ async function save(req: NextRequest, editing: boolean) {
   const title = typeof body?.title === 'string' ? body.title.trim() : '';
   const caption = typeof body?.caption === 'string' ? body.caption.trim() : '';
   const altText = typeof body?.altText === 'string' ? body.altText.trim() : '';
-  const category = typeof body?.category === 'string' ? body.category.trim() : 'General';
+  const category = typeof body?.category === 'string' ? body.category.trim() : '';
   const imageFit = body?.imageFit ?? 'contain';
   const sortOrder = body?.sortOrder ?? 0;
   const isVisible = body?.isVisible ?? true;
   const image = body?.base64Image;
 
-  if ((editing && !id) || !title || !category || category.toLowerCase() === 'all' || title.length > 160 || category.length > 60 ||
+  if ((editing && !id) || category.toLowerCase() === 'all' || title.length > 160 || category.length > 60 ||
       caption.length > 1000 || altText.length > 250 || !Number.isInteger(sortOrder) ||
       sortOrder < 0 || sortOrder > 2147483647 || typeof isVisible !== 'boolean' || !['contain', 'cover'].includes(imageFit)) {
     return respondError('Check the title, category, display options, and sort order.', 400);
@@ -47,13 +47,16 @@ async function save(req: NextRequest, editing: boolean) {
       return respondError('This gallery item no longer exists.', 404);
     }
 
-    const data = { title, caption: caption || null, altText: altText || title, category, imageFit, sortOrder, isVisible };
+    const data = { title, caption: caption || null, altText, category, imageFit, sortOrder, isVisible };
     const uploaded = image ? await uploadImageToCloudinary(image, 'serk-gallery') : null;
     const asset = uploaded ? { imageUrl: uploaded.secure_url, cloudinaryPublicId: uploaded.public_id } : undefined;
-    const item = editing
-      ? await prisma.galleryItem.update({ where: { id }, data: { ...data, ...asset } })
-      : await prisma.galleryItem.create({ data: { ...data, ...(asset ?? { imageUrl: '/images/serk-photo-engineering.jpg' }) } });
-    return NextResponse.json({ success: true, item }, { status: editing ? 200 : 201 });
+    if (editing) {
+      const item = await prisma.galleryItem.update({ where: { id }, data: { ...data, ...asset } });
+      return NextResponse.json({ success: true, item });
+    }
+    if (!asset) return respondError('Choose an image to upload.', 400);
+    const item = await prisma.galleryItem.create({ data: { ...data, ...asset } });
+    return NextResponse.json({ success: true, item }, { status: 201 });
   } catch (error) {
     if (error instanceof Prisma.PrismaClientKnownRequestError && error.code === 'P2025') {
       return respondError('This gallery item no longer exists.', 404);

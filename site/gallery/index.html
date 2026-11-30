@@ -267,7 +267,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       <button type="button" class="serk-photo-trigger" data-photo-title="SERK Headquarters &amp; Reception" data-photo-caption="Mekelle corporate office, architecture lab, and client briefing space." aria-label="View SERK Headquarters &amp; Reception">
         <span class="serk-photo-frame">
           <img src="/wp-content/uploads/serk/serk-why-choose.jpg?v=20261122-02" alt="SERK Headquarters &amp; Reception" decoding="async">
-          <span class="serk-photo-title" aria-hidden="true">SERK Headquarters &amp; Reception</span>
         </span>
       </button>
     </figure>
@@ -275,7 +274,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       <button type="button" class="serk-photo-trigger" data-photo-title="Software &amp; AI Engineering Studio" data-photo-caption="Core software engineering teams collaborating on enterprise systems." aria-label="View Software &amp; AI Engineering Studio">
         <span class="serk-photo-frame">
           <img src="/images/serk-photo-engineering.jpg" alt="Software &amp; AI Engineering Studio" decoding="async">
-          <span class="serk-photo-title" aria-hidden="true">Software &amp; AI Engineering Studio</span>
         </span>
       </button>
     </figure>
@@ -283,7 +281,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       <button type="button" class="serk-photo-trigger" data-photo-title="Hospital Ward &amp; Clinic Deployment" data-photo-caption="Clinical registration, laboratory ordering, and pharmacy dispensary sync." aria-label="View Hospital Ward &amp; Clinic Deployment">
         <span class="serk-photo-frame">
           <img src="/images/serk-photo-health.jpg" alt="Hospital Ward &amp; Clinic Deployment" decoding="async">
-          <span class="serk-photo-title" aria-hidden="true">Hospital Ward &amp; Clinic Deployment</span>
         </span>
       </button>
     </figure>
@@ -291,7 +288,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       <button type="button" class="serk-photo-trigger" data-photo-title="Active Commercial Construction Site" data-photo-caption="Field supervision, structural BOQ estimating, and project controls." aria-label="View Active Commercial Construction Site">
         <span class="serk-photo-frame">
           <img src="/images/serk-photo-construction.jpg" alt="Active Commercial Construction Site" loading="lazy" decoding="async">
-          <span class="serk-photo-title" aria-hidden="true">Active Commercial Construction Site</span>
         </span>
       </button>
     </figure>
@@ -299,7 +295,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       <button type="button" class="serk-photo-trigger" data-photo-title="Retail &amp; Hospitality POS Counter" data-photo-caption="Live POS checkout and hospitality operations across partner venues." aria-label="View Retail &amp; Hospitality POS Counter">
         <span class="serk-photo-frame">
           <img src="/images/serk-photo-pos.jpg" alt="Retail &amp; Hospitality POS Counter" loading="lazy" decoding="async">
-          <span class="serk-photo-title" aria-hidden="true">Retail &amp; Hospitality POS Counter</span>
         </span>
       </button>
     </figure>
@@ -307,7 +302,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       <button type="button" class="serk-photo-trigger" data-photo-title="Materials Warehouse &amp; Logistics Hub" data-photo-caption="Central building materials warehouse stock and distribution fleet." aria-label="View Materials Warehouse &amp; Logistics Hub">
         <span class="serk-photo-frame">
           <img src="/images/cursor-motion/a0aed.png" alt="Materials Warehouse &amp; Logistics Hub" loading="lazy" decoding="async">
-          <span class="serk-photo-title" aria-hidden="true">Materials Warehouse &amp; Logistics Hub</span>
         </span>
       </button>
     </figure>
@@ -315,7 +309,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       <button type="button" class="serk-photo-trigger" data-photo-title="SERK Academy &amp; Workshops" data-photo-caption="Developer training cohorts, internships, and technical workshops." aria-label="View SERK Academy &amp; Workshops">
         <span class="serk-photo-frame">
           <img src="/images/pill_eng.jpg" alt="SERK Academy &amp; Workshops" loading="lazy" decoding="async">
-          <span class="serk-photo-title" aria-hidden="true">SERK Academy &amp; Workshops</span>
         </span>
       </button>
     </figure>
@@ -323,7 +316,6 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       <button type="button" class="serk-photo-trigger" data-photo-title="Client Summits &amp; Strategic Alliances" data-photo-caption="Enterprise leadership summits, partner MoUs, and technology showcases." aria-label="View Client Summits &amp; Strategic Alliances">
         <span class="serk-photo-frame">
           <img src="/images/cursor-motion/97e24.png" alt="Client Summits &amp; Strategic Alliances" loading="lazy" decoding="async">
-          <span class="serk-photo-title" aria-hidden="true">Client Summits &amp; Strategic Alliances</span>
         </span>
       </button>
     </figure>
@@ -343,12 +335,12 @@ img:is([sizes=auto i],[sizes^="auto," i]){contain-intrinsic-size:3000px 1500px}
       </div>
     </div>
     <p class="serk-photo-sr" data-gallery-status aria-live="polite"></p>
-    <dialog class="serk-photo-viewer" aria-labelledby="serk-photo-viewer-title">
+    <dialog class="serk-photo-viewer" aria-label="Photo viewer">
       <div class="serk-photo-viewer-inner">
         <button type="button" class="serk-photo-close" data-gallery-close aria-label="Close photo" autofocus>&times;</button>
         <div class="serk-photo-viewer-media"><img alt=""></div>
         <div class="serk-photo-viewer-bar">
-          <div><h2 id="serk-photo-viewer-title"></h2><p data-gallery-caption></p></div>
+          <div data-gallery-notes hidden><h2 id="serk-photo-viewer-title" hidden></h2><p data-gallery-caption hidden></p></div>
           <div class="serk-photo-controls">
             <button type="button" data-gallery-step="-1" aria-label="Previous photo">&larr;</button>
             <button type="button" data-gallery-step="1" aria-label="Next photo">&rarr;</button>

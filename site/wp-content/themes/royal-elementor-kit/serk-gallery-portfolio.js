@@ -14,6 +14,7 @@
   var viewerImage = viewer.querySelector('img');
   var viewerTitle = viewer.querySelector('h2');
   var viewerCaption = viewer.querySelector('[data-gallery-caption]');
+  var viewerNotes = viewer.querySelector('[data-gallery-notes]');
   var viewerButtons = viewer.querySelectorAll('[data-gallery-step]');
   var focusedPhoto;
   var viewerIndex = 0;
@@ -98,6 +99,9 @@
     viewerImage.alt = photo.alt;
     viewerTitle.textContent = trigger.dataset.photoTitle;
     viewerCaption.textContent = trigger.dataset.photoCaption;
+    viewerTitle.hidden = !viewerTitle.textContent;
+    viewerCaption.hidden = !viewerCaption.textContent;
+    viewerNotes.hidden = viewerTitle.hidden && viewerCaption.hidden;
     var focusedControl = document.activeElement;
     viewerButtons[0].disabled = index === 0;
     viewerButtons[1].disabled = index === visiblePanels.length - 1;
