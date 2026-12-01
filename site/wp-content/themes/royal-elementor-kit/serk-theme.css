@@ -27,10 +27,10 @@
   --serk-muted: var(--serk-theme-text-muted, #5B6761);
   
   /* Primary Action & Accent tokens */
-  --serk-deep-forest: var(--serk-theme-primary, #0D4634);
-  --serk-light-green: var(--serk-theme-secondary, #2D735A);
-  --serk-accent: var(--serk-theme-accent, #E3AB72);
-  --serk-warning: #5B6761;
+  --serk-deep-forest: var(--serk-theme-primary, #111111);
+  --serk-light-green: var(--serk-theme-secondary, #333333);
+  --serk-accent: var(--serk-theme-accent, #555555);
+  --serk-warning: #555555;
 
   /* Typography (Preserved exactly) */
   --serk-font-serif: var(--serk-theme-font-heading, Inter), Arial, sans-serif;
@@ -331,14 +331,14 @@ section[data-id="e959569"],
 
 .elementor-1175 .serk-footer-heading-visitus,
 .elementor-element-5b611c4 .serk-footer-heading-visitus {
-  color: #E3AB72 !important;
+  color: #FFFFFF !important;
 }
 
 .elementor-1175 .serk-footer-address,
 .elementor-element-5b611c4 .serk-footer-address,
 .elementor-1175 p,
 .elementor-element-5b611c4 p {
-  color: #9AB4A9 !important;
+  color: #BDBDBD !important;
 }
 
 .elementor-1175 .serk-footer-link,
@@ -348,7 +348,7 @@ section[data-id="e959569"],
 .serk-footer-link,
 .elementor-element-3bf3c57 .elementor-heading-title a,
 .elementor-element-7e0acc4 .elementor-heading-title a {
-  color: #CDE5DC !important;
+  color: #BDBDBD !important;
   font-size: 0.92rem !important;
   font-weight: 500 !important;
   text-decoration: none !important;
@@ -366,23 +366,23 @@ section[data-id="e959569"],
 }
 
 .serk-footer-social-btn {
-  background-color: rgba(227, 171, 114, 0.08) !important;
-  border: 1px solid #E3AB72 !important;
-  color: #E3AB72 !important;
+  background-color: transparent !important;
+  border: 1px solid rgba(255, 255, 255, 0.22) !important;
+  color: #FFFFFF !important;
 }
 .serk-footer-social-btn:hover {
-  background-color: #E3AB72 !important;
-  color: #101513 !important;
+  background-color: #FFFFFF !important;
+  color: #101010 !important;
 }
 
 .serk-copyright-left,
 .elementor-element-e959569 p,
 .serk-footer-bottom p {
-  color: #9AB4A9 !important;
+  color: #888888 !important;
 }
 
 .serk-copyright-tagline {
-  color: #E3AB72 !important;
+  color: #FFFFFF !important;
 }
 
 .serk-copyright-link,
@@ -1052,9 +1052,9 @@ html, body {
 }
 
 .serk-cat-pill:hover {
-  background-color: #0D4634;
+  background-color: #111111;
   color: #FFFFFF !important;
-  border-color: #0D4634;
+  border-color: #111111;
   transform: translateY(-1px);
 }
 
@@ -1069,8 +1069,8 @@ html, body {
   left: 0;
   min-width: 250px;
   background-color: #FFFFFF;
-  border: 1px solid #DEE6E0;
-  border-radius: 8px;
+  border: 1px solid #D8D8D4;
+  border-radius: 0px;
   box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1), 0 8px 10px -6px rgba(0, 0, 0, 0.05);
   padding: 8px 0;
   list-style: none !important;
@@ -1101,14 +1101,14 @@ html, body {
 }
 
 .serk-sub-menu a:hover {
-  background-color: #F4F7F5;
-  color: #0D4634;
+  background-color: #F5F5F2;
+  color: #111111;
   padding-left: 22px;
 }
 
 
 /* ==========================================================================
-   SERK ORANGE BRAND SYSTEM & ANIMATED PAGE HEADERS
+   SERK MONOCHROME ARCHITECTURAL PAGE HEADERS
    ========================================================================== */
 
 /* Universal Animated Page Header Banner */
@@ -1117,7 +1117,7 @@ html, body {
   background: #FFFFFF;
   padding: 44px 20px 22px 20px;
   text-align: center;
-  border-bottom: 1px solid #DEE6E0;
+  border-bottom: 1px solid #D8D8D4;
   position: relative;
   box-sizing: border-box;
   overflow: hidden;
@@ -1130,25 +1130,25 @@ html, body {
   text-align: center !important;
 }
 
-/* Master Animated Text in Brand Orange (#E3AB72) for Page Headers */
+/* Master Animated Text in Architectural Monochrome (#111111) for Page Headers */
 .serk-page-header-banner .wpr-anim-text,
 .serk-page-header-banner .wpr-anim-text b,
 .serk-page-header-banner .wpr-anim-text-inner b,
 .serk-page-header-banner h2,
 .serk-page-header-banner h3 {
-  color: #E3AB72 !important;
-  font-family: var(--serk-font-serif, 'Playfair Display', Georgia, serif) !important;
+  color: #111111 !important;
+  font-family: var(--serk-font-serif, 'Inter', sans-serif) !important;
   font-size: 52px !important;
   font-weight: 700 !important;
-  letter-spacing: -0.5px !important;
-  line-height: 1.2 !important;
+  letter-spacing: -0.04em !important;
+  line-height: 1.12 !important;
   display: inline-block !important;
 }
 
-/* Blinking Cursor in Brand Orange */
+/* Blinking Cursor */
 .serk-page-header-banner .wpr-anim-text-cursor {
-  color: #E3AB72 !important;
-  font-family: var(--serk-font-serif, 'Playfair Display', Georgia, serif) !important;
+  color: #111111 !important;
+  font-family: var(--serk-font-serif, 'Inter', sans-serif) !important;
   font-size: 52px !important;
   font-weight: 300 !important;
   margin-left: 2px !important;
@@ -1177,67 +1177,67 @@ html, body {
 }
 
 /* ==========================================================================
-   APPLY THE ORANGE BRAND SYSTEM ACROSS ALL PAGES
+   APPLY THE ARCHITECTURAL MONOCHROME SYSTEM ACROSS ALL PAGES
    ========================================================================== */
 
 /* 1. Brand Highlighted Text & SVG Underlines */
 .wpr-highlighted-text,
 .wpr-highlighted-text-inner {
-  color: #E3AB72 !important;
+  color: #111111 !important;
   font-weight: 600 !important;
 }
 
 .wpr-highlighted-text svg path {
-  stroke: #E3AB72 !important;
+  stroke: #111111 !important;
   stroke-width: 9 !important;
 }
 
-/* 2. Navigation Brand Orange Accents */
+/* 2. Navigation Accents */
 .serk-menu > li.active > a,
 .serk-menu > li > a:hover {
-  color: #E3AB72 !important;
+  color: #FFFFFF !important;
 }
 
 .serk-top-bar a:hover {
-  color: #E3AB72 !important;
+  color: #FFFFFF !important;
 }
 
 .serk-sub-menu a:hover {
-  color: #E3AB72 !important;
-  background-color: rgba(227, 171, 114, 0.08) !important;
+  color: #111111 !important;
+  background-color: #F5F5F2 !important;
 }
 
 /* 3. Category Filter Tabs / Pills on Products Page */
 .serk-cat-pill.active,
 .serk-cat-pill:hover {
-  background-color: rgba(227, 171, 114, 0.12) !important;
-  color: #101513 !important;
-  border-color: #E3AB72 !important;
+  background-color: #111111 !important;
+  color: #FFFFFF !important;
+  border-color: #111111 !important;
 }
 
 /* 4. Feature Icons & Checkmark Badges */
 .elementor-icon-list-icon svg,
 .elementor-icon-list-icon i {
-  color: #E3AB72 !important;
-  fill: #E3AB72 !important;
+  color: #111111 !important;
+  fill: #111111 !important;
 }
 
-/* 5. Maturity Governance Badges in Warm Brand Amber */
+/* 5. Maturity Governance Badges */
 .serk-maturity-badge {
-  background: rgba(227, 171, 114, 0.12) !important;
-  color: #B26A25 !important;
-  border: 1px solid rgba(227, 171, 114, 0.35) !important;
+  background: #F5F5F2 !important;
+  color: #111111 !important;
+  border: 1px solid #D8D8D4 !important;
   font-weight: 600 !important;
 }
 
 /* 6. Form Focus Rings */
 input:focus, textarea:focus, select:focus {
-  border-color: #E3AB72 !important;
-  outline-color: #E3AB72 !important;
-  box-shadow: 0 0 0 3px rgba(227, 171, 114, 0.2) !important;
+  border-color: #111111 !important;
+  outline-color: #111111 !important;
+  box-shadow: 0 0 0 2px rgba(17, 17, 17, 0.14) !important;
 }
 
 /* 7. Button Accents */
 .serk-cta-btn:hover {
-  box-shadow: 0 0 0 2px #E3AB72, 0 4px 14px rgba(227, 171, 114, 0.28) !important;
+  box-shadow: none !important;
 }

@@ -461,7 +461,7 @@ export function syncSiteContentToHtml(content: any): boolean {
           const cat = p.category || 'PARTNER';
           const collab = p.collabText || 'Active Portfolio Collaboration • Verified Partner';
           const website = p.websiteUrl && p.websiteUrl !== '#'
-            ? `<a href="${p.websiteUrl}" target="_blank" rel="noopener noreferrer" style="color: #0D4634; font-weight: 600; text-decoration: none;">Visit Website &rarr;</a>`
+            ? `<a href="${p.websiteUrl}" target="_blank" rel="noopener noreferrer" style="color: #111111; font-weight: 600; text-decoration: none;">Visit Website &rarr;</a>`
             : '';
 
           const isCover = p.imageFit === 'cover';
@@ -620,11 +620,11 @@ ${insCards}
         const updatedBtn = html
           .replace(
             /\.serk-btn-primary\s*\{[^}]*\}/g,
-            '.serk-btn-primary { background-color: #0D4634 !important; color: #FFFFFF !important; font-size: 13.5px; font-weight: 600; padding: 10px 20px; border-radius: 6px; text-decoration: none !important; display: inline-flex; align-items: center; border: 1px solid #0D4634; transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 140ms cubic-bezier(0.23, 1, 0.32, 1); }'
+            '.serk-btn-primary { background-color: #111111 !important; color: #FFFFFF !important; font-size: 13.5px; font-weight: 600; padding: 10px 20px; border-radius: 0px; text-decoration: none !important; display: inline-flex; align-items: center; border: 1px solid #111111; transition: background-color 180ms cubic-bezier(0.23, 1, 0.32, 1), border-color 180ms cubic-bezier(0.23, 1, 0.32, 1), transform 140ms cubic-bezier(0.23, 1, 0.32, 1); }'
           )
           .replace(
             /\.serk-btn-primary:hover\s*\{[^}]*\}/g,
-            '.serk-btn-primary:hover { background-color: #2D735A !important; border-color: #2D735A; color: #FFFFFF !important; }'
+            '.serk-btn-primary:hover { background-color: #333333 !important; border-color: #333333; color: #FFFFFF !important; }'
           )
           .replace(
             /transition: all 0\.2s ease;/g,
