@@ -1083,3 +1083,11 @@ body .serk-form input:not([type="checkbox"]), body .serk-form select, body .serk
   background-color: var(--serk-theme-card-bg, #fff) !important;
   color: var(--serk-theme-text, #111) !important;
 }
+
+/* Monochrome architectural treatment for legacy SVG illustrations & insight thumbnails */
+img[src*="/wp-content/uploads/serk/"][src$=".svg"],
+.serk-insight-thumb img,
+.serk-ov-media img[src$=".svg"] {
+  filter: grayscale(1) contrast(1.06) !important;
+  border-radius: 0 !important;
+}
