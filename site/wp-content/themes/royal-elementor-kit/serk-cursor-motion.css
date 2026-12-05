@@ -723,7 +723,8 @@ section[data-id="e959569"],
   object-fit: cover;
   object-position: center;
   filter: brightness(.68);
-  clip-path: polygon(8% 0, 100% 0, 100% 100%, 0 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 28%, black 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 28%, black 100%);
 }
 .serk-figma-hero::before {
   content: "";
