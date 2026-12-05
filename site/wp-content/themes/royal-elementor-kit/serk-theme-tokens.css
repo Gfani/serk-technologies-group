@@ -103,19 +103,19 @@ a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible
 .serk-nav-link:hover, .serk-nav-link.active {
   color: var(--serk-theme-primary) !important;
 }
-.elementor-heading-title:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.elementor-location-footer *):not([data-serk-keep-dark] *),
-h1:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.elementor-location-footer *):not([data-serk-keep-dark] *),
-h2:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.elementor-location-footer *):not([data-serk-keep-dark] *),
-h3:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.elementor-location-footer *):not([data-serk-keep-dark] *),
-h4:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.elementor-location-footer *):not([data-serk-keep-dark] *),
-h5:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.elementor-location-footer *):not([data-serk-keep-dark] *),
-h6:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.elementor-location-footer *):not([data-serk-keep-dark] *) {
+.elementor-heading-title:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.serk-page-header-banner *):not(.elementor-location-footer *):not([data-serk-keep-dark] *),
+h1:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.serk-page-header-banner *):not(.elementor-location-footer *):not([data-serk-keep-dark] *),
+h2:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.serk-page-header-banner *):not(.elementor-location-footer *):not([data-serk-keep-dark] *),
+h3:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.serk-page-header-banner *):not(.elementor-location-footer *):not([data-serk-keep-dark] *),
+h4:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.serk-page-header-banner *):not(.elementor-location-footer *):not([data-serk-keep-dark] *),
+h5:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.serk-page-header-banner *):not(.elementor-location-footer *):not([data-serk-keep-dark] *),
+h6:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.serk-page-header-banner *):not(.elementor-location-footer *):not([data-serk-keep-dark] *) {
   color: var(--serk-theme-text) !important;
   text-wrap: balance;
 }
-p:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.elementor-location-footer *):not([data-serk-keep-dark] *),
-span:not(.serk-badge *):not(.elementor-button *):not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.elementor-location-footer *):not([data-serk-keep-dark] *),
-li:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.elementor-location-footer *):not([data-serk-keep-dark] *) {
+p:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.serk-page-header-banner *):not(.elementor-location-footer *):not([data-serk-keep-dark] *),
+span:not(.serk-badge *):not(.elementor-button *):not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.serk-page-header-banner *):not(.elementor-location-footer *):not([data-serk-keep-dark] *),
+li:not(.serk-dark-sec *):not(.serk-cm-hero *):not(.serk-cm-section-dark *):not(.serk-cm-cta *):not(.serk-cm-footer *):not(.serk-page-header-banner *):not(.elementor-location-footer *):not([data-serk-keep-dark] *) {
   color: var(--serk-theme-text-muted) !important;
 }
 
